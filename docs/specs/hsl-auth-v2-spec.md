@@ -95,7 +95,7 @@ sequenceDiagram
     participant B as Respondente B
     Note over A: nA ← Rand(32), tA ← agora<br/>pendente[nA] = (desafio, B)
     A->>B: 1. Challenge(algA, idA, slotA, nA, tA)
-    Note over B: verifica algA, par registrado, slotA,<br/>|agora − tA| ≤ W, (idA, nA) não visto<br/>nB ← Rand(32), T ← transcript(...)<br/>σB ← Sign(skB, CT(L_RESP, T))
+    Note over B: verifica algA, par registrado, slotA,<br/>|agora − tA| ≤ W, (idA, H(M1)) não visto<br/>nB ← Rand(32), T ← transcript(...)<br/>σB ← Sign(skB, CT(L_RESP, T))
     B->>A: 2. Response(algB, idB, slotB, nA, nB, σB)
     Note over A: localiza pendente[nA], confere idB esperado,<br/>algB, slotB e |σB|<br/>Verify(pkB, CT(L_RESP, T), σB)<br/>σA ← Sign(skA, CT(L_VER, T ‖ lp(σB)))<br/>A aceita
     A->>B: 3. Verify(nB, σA)
