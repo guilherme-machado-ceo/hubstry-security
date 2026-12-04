@@ -23,10 +23,11 @@ class Clock:
 class Node:
     def __init__(self, name, settings):
         from hsl import hsl_auth_v2 as hsl
+        from pqc_provider import Keypair
 
         backend, _ = provider()
         public = {key: bytes.fromhex(value["pk_hex"]) for key, value in settings["registry"].items()}
-        key = hsl._pqc.Keypair(public.pop(name), settings["key_path"].read_bytes())
+        key = Keypair(public.pop(name), settings["key_path"].read_bytes())
         self.clock = Clock()
         self.events = Events(settings["path"], name, settings["id"], self.clock)
         self.engine = hsl.HSLAuthV2Engine(name, key, public, provider=backend, clock=self.clock)

@@ -38,17 +38,17 @@ def _matching_session(events, initiator):
             and (right["node_id"], right["peer_id"]) == ("B", initiator))
 
 
-def _wire_evidence(events):
-    frames = Counter(
-        (e["node_id"], e["kind"], e["msg_type"], e["msg_sha256"])
-        for e in events if e["kind"] in {"rx", "tx"}
-    )
-    for number in (1, 2, 3):
-        counts = [count for (*_, kind, _digest), count in frames.items() if kind == number]
-        hashes = {digest for (*_, kind, digest) in frames if kind == number}
-        if counts != [1, 1, 1, 1] or len(hashes) != 1:
-            return False
-    return True
+def _message_forwarded(frames, number, sender, receiver):
+    message = [e for e in frames if e["msg_type"] == number]
+    route = Counter((e["node_id"], e["kind"]) for e in message)
+    expected = Counter([(sender, "tx"), ("proxy", "rx"), ("proxy", "tx"), (receiver, "rx")])
+    return route == expected and len({e["msg_sha256"] for e in message}) == 1
+
+
+def _wire_evidence(events, initiator):
+    frames = [e for e in events if e["kind"] in {"rx", "tx"}]
+    return all(_message_forwarded(frames, number, sender, receiver)
+               for number, sender, receiver in ((1, initiator, "B"), (2, "B", initiator), (3, initiator, "B")))
 
 
 def _occupancy_evidence(events, count):
@@ -117,7 +117,7 @@ def _validate_operations(operations, events, spec):
             return result
         if not _matching_session(operation, spec["initiator"]):
             return _result("FAIL", "participants disagree on the session")
-        if not _wire_evidence(operation):
+        if not _wire_evidence(operation, spec["initiator"]):
             return _result("INCONCLUSIVE", "missing frame correlation")
         session_ids.update(e["session_id_hex"] for e in operation if e["kind"] == "accept")
     if len(session_ids) != spec["count"]:
