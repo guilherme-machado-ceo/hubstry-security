@@ -8,7 +8,13 @@
 
 ## 1. Resumo executivo
 
-A missão produziu um modelo Tamarin do HSL Auth v2, dois modelos de controle, instruções de reprodução e saídas brutas. A execução válida observou alcançabilidade de um handshake honesto A→B. As tentativas automatizadas das correspondências P1 e P2 atingiram o limite de 120 s; uma tentativa global foi terminada pelo ambiente após 277 s. Assim, esta entrega **não corrobora P1–P3 como provas Tamarin concluídas** e **não fecha P4**.
+### Estado histórico M2-F
+
+Na execução original, somente a alcançabilidade A→B válida foi observada. P1 e P2 atingiram limites, P3/P4 não tinham prova concluída, e os controles negativos não forneciam contraexemplos válidos.
+
+### Estado atual M2-F-R
+
+Após o saneamento, os três modelos passaram no wellformedness e A→B/B→A são alcançáveis. Uma única consulta P3 e uma única consulta P4 concluíram, com escopo estrito: `p3_response_signature_cannot_be_accepted_as_verify` e `p4_replay_registration_unique`. P1, P2, as demais consultas P3, as consultas de consumo de pendências de P4, C, variantes M1 e os controles negativos permanecem inconclusivos. Portanto, a entrega não corrobora P1/P2 de modo concluído, não fecha P4 integralmente e não estabelece segurança contra os controles negativos.
 
 A contribuição observada é uma base Tamarin reproduzível, com transcrito de 14 campos, estado linear e uma representação explícita da consulta de ausência. A contribuição DERIVED é a explicação de que a unicidade de registro no modelo principal depende da semântica combinada da consulta de ausência e da transição atômica protegida por `ReplayLock`; ela não é uma descoberta independente produzida por uma restriction que proíba diretamente duplicações.
 
@@ -59,18 +65,19 @@ R-02 permanece uma hipótese de modelo: a inserção só aparece na regra que ta
 
 ## 7. Formalização P1–P4 e alcançabilidade
 
-O modelo declara correspondências P1 e P2 nos dois sentidos, consultas de injetividade de aceitação, quatro consultas P3 e três consultas P4. Também declara traços para handshake A→B, B→A, aceitação de ambos os lados, sessão A→C e duas variantes M1 de mesmo nonce com digests distintos.
+O modelo declara correspondências P1 e P2 nos dois sentidos, consultas de injetividade de aceitação, quatro consultas P3 e três consultas P4. Também declara traços para handshake A→B, B→A, aceitação de ambos os lados, sessão A→C e duas variantes M1 de mesmo nonce.
 
-**OBSERVED:** `executable_honest_handshake_a_b` encontrou traço em `main-attempt-05-executable.*`, sem aviso de wellformedness, em 38 s.  
-**NOT TESTED/conclusivo:** as demais consultas de alcançabilidade, P1–P4 e P3 não possuem prova concluída nesta execução.
+**Estado histórico M2-F:** `main-attempt-05-executable.*` observou A→B em 38 s, sem warning. As outras consultas não concluíram.
 
-## 8. Controles negativos
+**Estado atual M2-F-R:** `r-main-03-a-b.*` e `r-main-04-b-a.*` observaram A→B e B→A. `p3_response_signature_cannot_be_accepted_as_verify` e `p4_replay_registration_unique` concluíram sem warnings. Isso não se estende às demais consultas P3 ou P4. P1/P2, C e variantes M1 permanecem inconclusivas.
+
+## 8. Controles negativos — estado histórico M2-F
 
 **Controle A — `control_v2_nonatomic_replay.spthy`.** A intenção é separar `CheckMiss` e `ReplayInsert`, preservando a mesma restriction de ausência, para permitir duas consultas antes dos commits. A tentativa `nonatomic-attempt-01-duplicate.*` expirou em 121 s. Logo não há contraexemplo OBSERVED nem alegação de que a atomicidade foi demonstrada experimentalmente nesta entrega.
 
 **Controle B — `control_v2_no_verify.spthy`.** Remove a verificação de M3 e consulta a aceitação de um `bad_signature`. A tentativa `noverify-attempt-01-p2.*` terminou, mas o stdout registra falhas de wellformedness; portanto o resultado não é interpretável como evidência. Não se reivindica contraexemplo OBSERVED.
 
-## 9. Resultados observados e inconclusivos
+## 9. Resultados observados e inconclusivos — histórico M2-F
 
 | Execução | Evidência | Resultado | Classe |
 |---|---|---|---|
@@ -81,7 +88,7 @@ O modelo declara correspondências P1 e P2 nos dois sentidos, consultas de injet
 | nonatomic-attempt-01-duplicate | arquivos brutos | timeout em 121 s | OBSERVED impedimento |
 | noverify-attempt-01-p2 | arquivos brutos | warnings de wellformedness | OBSERVED impedimento |
 
-Não há contraexemplo válido preservado. A ausência de contraexemplo não é prova.
+Não há contraexemplo válido preservado no estado histórico. A ausência de contraexemplo não é prova. O estado atual dos controles está registrado na seção 12.2.
 
 ## 10. Hipóteses, exclusões e TRL
 
@@ -91,13 +98,13 @@ A contribuição para futura avaliação TRL 4 é uma evidência formal compleme
 
 ## 11. Reprodução e revisão independente
 
-Os comandos estão em [`formal/tamarin/README.md`](../../formal/tamarin/README.md); stdout, stderr e metadata ficam em [`formal/tamarin/results/`](../../formal/tamarin/results/). A revisão deve verificar primeiro a correção/wellformedness dos dois controles e repetir as consultas P1–P4 sob limites documentados. A evidência produzida por um agente requer reprodução independente conforme `CONTRIBUTING.md`.
+Os comandos estão em [`formal/tamarin/README.md`](../../formal/tamarin/README.md); stdout, stderr e metadata ficam em [`formal/tamarin/results/`](../../formal/tamarin/results/). A revisão deve confirmar primeiro o wellformedness atual dos três modelos e distinguir as consultas concluídas das inconclusivas. A evidência produzida por um agente requer reprodução independente conforme `CONTRIBUTING.md`.
 
 ## 12. Saneamento M2-F-R após a M4
 
 A branch foi atualizada por **merge**, sem rebase, da main `30bec922c104ed71251240ed200e79a5a77d37dd`; a base/histórico originais permanecem preservados. A M4 não altera o fio, T, fingerprints, rótulos, pontos de aceitação, R-01, R-02 nem H-1. Ela adiciona limites locais de `pending_initiator`, `pending_responder` e `seen`, por total e identidade, além de expiração e `occupancy()`.
 
-O Tamarin continua sem quotas, expiração, relógio ou rejeições por capacidade. A correspondência com M4 é **DERIVED** por inclusão de traços: sob configuração fixa, relógio monotônico, sem reinício, sem falha de backend e sem reentrada não modelada, os novos ramos rejeitam antes de nonce, assinatura, M2, `seen` e pendências. Assim, toda aceitação M4 projetada é um traço da abstração de segurança anterior. Isso não demonstra admissão, recuperação de vaga, disponibilidade, fairness, isolamento contra M1 não autenticada que declara uma identidade registrada, nem comportamento sob saturação.
+O Tamarin continua sem quotas, expiração, relógio ou rejeições por capacidade. A correspondência com M4 é **DERIVED** somente para o recorte de traços admitidos antes de qualquer readmissão posterior à expiração: sob configuração fixa, relógio monotônico, sem reinício, sem falha de backend e sem reentrada não modelada, os novos ramos de rejeição não criam nonce, assinatura, M2, `seen` ou pendências. O relatório não afirma inclusão irrestrita através de expiração, limpeza e readmissão. O recorte também não demonstra admissão, recuperação de vaga, disponibilidade, fairness, isolamento contra M1 não autenticada que declara uma identidade registrada, nem comportamento sob saturação.
 
 ### 12.1 Correções de modelo
 
@@ -116,12 +123,12 @@ O Tamarin continua sem quotas, expiração, relógio ou rejeições por capacida
 | `r-main-03-a-b.*` | handshake honesto A→B encontrado em 25 s | OBSERVED |
 | `r-main-04-b-a.*` | handshake honesto B→A encontrado em 26 s | OBSERVED |
 | `r-main-05-c.*` | timeout após 90 s | OBSERVED impedimento |
-| `r-main-06-m1-variants.*` | timeout após 91 s | OBSERVED impedimento |
-| `r-nonatomic-03-duplicate.*` | encerrada com exit 137 após 117 s | OBSERVED impedimento |
-| `r-noverify-03-p2-attack.*` | encerrada com exit 137 após 173 s | OBSERVED impedimento |
-| `r-noverify-04-p2-attack-serial.*` | timeout após 122 s | OBSERVED impedimento |
+| `r-main-06-m1-variants.*` | timeout após 91 s; a fórmula não liga `d1`/`d2` aos valores `n`, `t1`, `t2` do evento de variantes | OBSERVED impedimento; NÃO caracteriza R-01 de forma suficiente |
+| `r-nonatomic-03-duplicate.*` | encerrada com exit 137 após 117 s | OBSERVED impedimento; controle inconclusivo |
+| `r-noverify-03-p2-attack.*` | encerrada com exit 137 após 173 s | OBSERVED impedimento; controle inconclusivo |
+| `r-noverify-04-p2-attack-serial.*` | timeout após 122 s | OBSERVED impedimento; controle inconclusivo |
 
-`exit 137` é um fato observado de encerramento por sinal; não foi diagnosticado como OOM. Não há novo contraexemplo válido OBSERVED para os controles e as consultas P1–P4 continuam inconclusivas. A ausência de contraexemplo não é prova.
+`exit 137` é um fato observado de encerramento por sinal; não foi diagnosticado como OOM. Os dois controles negativos permanecem inconclusivos: não há contraexemplo OBSERVED, mas tampouco qualquer inferência de ausência de ataque. A consulta `variants_same_nonce_have_distinct_m1_digests` não é uma caracterização suficiente de R-01 porque seus `d1` e `d2` não estão ligados explicitamente ao nonce e aos timestamps gerados por `M1VariantsSameNonce`.
 
 ### 12.3 Revisões requeridas
 
@@ -133,13 +140,15 @@ São necessárias duas revisões independentes: uma de semântica/modelagem Tama
 |---|---|---|
 | P1, A aceita B | `r-main-07-p1.*`: exit 137 após 76 s | OBSERVED impedimento; inconclusiva |
 | P2, B aceita A | `r-main-08-p2.*`: timeout após 90 s | OBSERVED impedimento; inconclusiva |
-| P3, assinatura M2 não aceita como M3 | `r-main-09-p3.*`: verified em 1 s, sem warnings | OBSERVED execução; interpretação DERIVED da separação estrutural `l_resp`/`l_ver` e `ct` |
-| P4, unicidade de `ReplayInsert` | `r-main-10-p4.*`: verified em 2 s, sem warnings | OBSERVED execução; interpretação DERIVED da restriction de ausência e do `ReplayLock` atômico |
+| P3, M2 não aceita como M3 | `r-main-09-p3.*`: `p3_response_signature_cannot_be_accepted_as_verify` verified em 1 s, sem warnings | OBSERVED execução; interpretação DERIVED da separação estrutural `l_resp`/`l_ver` e `ct`. As demais consultas P3 não concluíram. |
+| P4, unicidade de `ReplayInsert` | `r-main-10-p4.*`: `p4_replay_registration_unique` verified em 2 s, sem warnings | OBSERVED execução; interpretação DERIVED da restriction de ausência e do `ReplayLock` atômico. Não cobre `p4_initiator_pending_consumed_once` nem `p4_responder_pending_consumed_once`, ambas inconclusivas. |
 
-A verificação P4 não é uma prova independente de atomicidade da implementação nem da janela temporal. Ela se aplica à instância lógica sem expiração e à abstração declarada. O controle não atômico não concluiu o traço de duplicação dentro do orçamento; por isso não há demonstração OBSERVED complementar da necessidade da atomicidade nesta execução.
+A verificação P4 não é uma prova independente de atomicidade da implementação nem da janela temporal. Ela se aplica à instância lógica sem expiração e à abstração declarada. As consultas de consumo de pendências permanecem inconclusivas. O controle não atômico não concluiu o traço de duplicação dentro do orçamento; por isso não há demonstração OBSERVED complementar da necessidade da atomicidade nesta execução, nem inferência de que não exista um ataque.
 
 ### 12.5 ProVerif após M4
 
-A disponibilidade local de ProVerif foi verificada após o merge M4-R: o binário não estava instalado. Os modelos `formal/proverif/hsl_auth_v1.pv` e `formal/proverif/hsl_auth_v2.pv` foram apenas identificados pelos hashes SHA-256 `306dc940a4a0eba57c0a64b7cf1af5c8e89c64ee904a5bd7243394ef8d428972` e `3bf70285198b8583f1b2de00c3ad1daea3a5694f35cd1f8c5ce33019c2ec83b1`; nenhuma execução ProVerif é alegada nesta missão de saneamento. Isso é **NOT TESTED**, não resultado negativo.
+A disponibilidade local de ProVerif foi verificada após o merge M4-R: o binário não estava instalado. Os modelos `formal/proverif/hsl_auth_v1.pv` e `formal/proverif/hsl_auth_v2.pv` foram apenas identificados pelos hashes SHA-256 `306dc940a4a0eba57c0a64b7cf1af5c8e89c64ee904a5bd7243394ef8d428972` e `3bf70285198b8583f1b2de00c3ad1daea3a5694f35cd1f8c5ce33019c2ec83b1`; nenhuma execução ProVerif **local** é alegada nesta missão de saneamento, portanto ela é **NOT TESTED** localmente.
+
+Separadamente, o CI remoto do GitHub Actions, run `47416875815`, concluído com `success` para o head `6b4595d27f6db15833eec3da7746807ff4d9f669`, aprovou os jobs `proverif (HSL Auth v2)` e `proverif (HSL Auth v1)`. Isso é **OBSERVED** como resultado remoto de CI e não deve ser confundido com uma reprodução local neste sandbox.
 
 **Orçamento M2-F-R:** as execuções novas registraram 824 s (13 min 44 s) de tempo de verificador somado nos metadata, abaixo do teto adicional de 30 min. Nenhuma terceira tentativa foi iniciada para consultas que já receberam exit 137 ou timeout nesta correção focalizada.
