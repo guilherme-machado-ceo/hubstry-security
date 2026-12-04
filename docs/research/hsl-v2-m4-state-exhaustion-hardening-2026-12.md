@@ -128,6 +128,10 @@ O ambiente não expõe MCP ou CLI do CodeScene. O GitHub fornece o check `CodeSc
 
 Na primeira revisão M4 (commit `99d25d9`), o CodeScene reprovou o gate de arquivo novo. O arquivo `test_hsl_auth_v2_m4.py` recebeu 9,69 por excesso de argumentos em `test_responder_limits_reject_before_signing`. O teste tinha cinco argumentos. A revisão seguinte usa três, agrupando o caso parametrizado e delegando a instrumentação a uma fixture. Os quatro cenários e as asserções permanecem. [Primeiro check M4](https://codescene.io/projects/88632/delta/results/8744328) · [Checks do SHA atual](https://github.com/guilherme-machado-ceo/hubstry-security/pull/36/checks)
 
+Na segunda revisão (commit `969edd5`), o gate ainda reprovou com 9,69, desta vez por cinco argumentos em `_fill_responder`. A revisão seguinte reduziu o helper a três entradas, delegando ao teste a escolha dos iniciadores e mantendo o cenário que libera `pend_R` antes de testar `seen`. [Segundo check M4](https://codescene.io/projects/88632/delta/results/8744352)
+
+Os dois jobs formais da primeira execução foram interrompidos antes das consultas pelo HTTP 503 no download oficial do ProVerif. A trava da v2 passou e a execução local com ProVerif 2.05 reproduziu os cinco gabaritos. [Primeira execução formal remota](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/47393030184)
+
 ## 21. Reprodução
 
 Após instalar as dependências e configurar liboqs 0.16.0 com o commit fixado no CI:

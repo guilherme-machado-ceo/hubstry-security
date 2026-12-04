@@ -86,7 +86,8 @@ def test_responder_limits_reject_before_signing(nodes, signature_calls, quota):
         seen=total, seen_per_peer=per_peer,
     )
     alice, bob, carol, _ = nodes(capacity)
-    _fill_responder(alice, bob, carol, resource, scope)
+    initiators = (alice,) if scope == "per identity" else (alice, carol)
+    _fill_responder(bob, initiators, complete_sessions=resource == "seen")
     before = bob.occupancy()
     signed_before = len(signature_calls)
     assert signed_before > 0
@@ -97,11 +98,10 @@ def test_responder_limits_reject_before_signing(nodes, signature_calls, quota):
     assert bob.occupancy() == before
 
 
-def _fill_responder(alice, bob, carol, resource, scope):
-    initiators = (alice,) if scope == "per identity" else (alice, carol)
+def _fill_responder(bob, initiators, *, complete_sessions):
     for initiator in initiators:
         response = bob.respond(wire(initiator.initiate(B)))
-        if resource == "seen":
+        if complete_sessions:
             proof, _ = initiator.finish(wire(response))
             bob.complete(wire(proof))
 
