@@ -1,0 +1,11 @@
+RESULT event(RecordChallenge(i,j,h)) ==> i ≠ j is true.
+RESULT event(RecordChallenge(i,j,h))@first && event(RecordChallenge(i,j,h))@second ==> first = second cannot be proved.
+RESULT inj-event(AcceptI(A[],B[],t,sB)) ==> inj-event(BeginR(B[],A[],t,sB)) is true.
+RESULT inj-event(AcceptI(B[],A[],t,sB)) ==> inj-event(BeginR(A[],B[],t,sB)) is true.
+RESULT inj-event(AcceptR(A[],B[],t,sB,sA)) ==> inj-event(BeginI(B[],A[],t,sB,sA)) is true.
+RESULT inj-event(AcceptR(B[],A[],t,sB,sA)) ==> inj-event(BeginI(A[],B[],t,sB,sA)) is true.
+RESULT inj-event(ConsumeI(i,n)) ==> inj-event(PendingI(i,n)) is true.
+RESULT inj-event(ConsumeR(i,n)) ==> inj-event(PendingR(i,n)) is true.
+RESULT not (event(BeginI(i,j,t,r,s)) && event(AcceptI(x,y,u,s))) is true.
+RESULT not (event(BeginR(i,j,t,s)) && event(AcceptR(x,y,u,r,s))) is true.
+RESULT not event(AcceptI(i,i,t,s)) is true.

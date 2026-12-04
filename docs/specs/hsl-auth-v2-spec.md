@@ -342,3 +342,35 @@ A v2 **não** mantém o HMAC com PSK. A autenticação é feita só pelas assina
 - Adequação a IoT, telecomunicações ou qualquer ambiente-alvo; em particular, **a meta histórica de ~200 bytes não é atingível com ML-DSA-65** (uma única assinatura tem 3309 bytes; ver relatório).
 - Desempenho fora da máquina em que foi medido.
 - Estabelecimento de chave, sigilo futuro, revogação ou rotação de chaves.
+
+---
+
+## 13. Verificação formal
+
+Esta seção registra a análise simbólica posterior ao estado inicial descrito nesta especificação.
+
+### 13.1 Modelo e correspondência
+
+SHA-256 de `hsl/hsl_auth_v2.py` = `c4face57d5b9995ad809e301d649d768c57ebed6bec37555a89cb9cd7ade00f2`
+
+O [modelo ProVerif](../../formal/proverif/hsl_auth_v2.pv) usa um atacante Dolev-Yao, dois nós honestos que podem executar ambos os papéis em sessões concorrentes sem limite e um nó registrado sob controle do atacante com chave própria. O registro local de chaves públicas é inicializado fora de banda e permanece fixo. Cada nó honesto conserva sua chave privada.
+
+As tuplas representam as codificações injetivas das mensagens, de `T` e do layout G3. O modelo inclui os rótulos distintos e as impressões digitais das duas chaves públicas. A assinatura de A vincula `T` à assinatura exata de B. A aceita depois de verificar a mensagem 2 e produzir sua assinatura. B aceita só depois de verificar a mensagem 3.
+
+| Mecanismo | Representação e hipótese |
+|---|---|
+| ML-DSA-65 | Construtor simbólico com aleatoriedade nova em cada assinatura. A verificação só reconhece uma assinatura do corpo exato sob a chave correspondente. O atacante pode assinar com suas próprias chaves e reutilizar assinaturas observadas. A abstração exclui falsificação e maleabilidade de assinaturas honestas. |
+| SHA-256 e contexto | Impressões digitais e hash da mensagem 1 são termos sem colisões, com domínios de entrada distintos. `f0` e `base` são constantes públicas comuns. O modelo verifica a fase por identidade por meio de uma função simbólica. |
+| Estado pendente | Cada sessão aceita uma vez com seu próprio nonce fresco. Uma entrada inválida pode encerrar o processo daquela sessão no modelo. Para as consultas de aceitação, o atacante pode omitir essa entrada e entregar diretamente a mensagem que passaria nas verificações. A sobrevivência do estado a entradas inválidas (H-1) e a disponibilidade ficam fora da análise. |
+| Registro de repetição | Uma tabela por nó usa a chave `(idA, H(M1))`, com `M1` inteira, incluindo versão, tipo, algoritmo e timestamp. Um token privado serializa a consulta e a inserção, que ocorre depois da assinatura. Cada execução representa uma instância sem expiração, com mensagens consideradas dentro da janela. |
+| Relógio e tempo de vida | O timestamp é um campo público assinado, com valor fresco para cada desafio honesto. A janela temporal, sua aritmética, expiração, reinícios e falhas do backend ficam fora do modelo. |
+
+Também ficam fora do escopo o parser de bytes, o `session_id`, configurações divergentes, rotação, revogação, comprometimento de chaves honestas, canais laterais, negação de serviço e a correção do Python e da liboqs. A análise simbólica independe de uma prova computacional de segurança de ML-DSA-65 ou do protocolo.
+
+### 13.2 Consultas e execução
+
+O [relatório](../research/hsl-v2-proverif-2026-12.md) registra os resultados, a extensão de P4 coberta e os traços encontrados. O [controle negativo](../../formal/proverif/control_v2_no_verify.pv) omite a verificação da mensagem 3 para testar a detecção de falhas de P2.
+
+O job [`proverif (HSL Auth v2)`](../../.github/workflows/formal.yml) confere o SHA-256 da implementação registrado acima, instala o ProVerif 2.05 com a mesma verificação do pacote-fonte da v1 e compara as linhas `RESULT` com os [gabaritos versionados](../../formal/proverif/expected/). A saída integral fica no artefato `proverif-v2-results`.
+
+No modelo principal, o ProVerif provou P1 e P2 nos dois sentidos, os testes de reflexão de P3 e a aceitação única de M2 e M3 em P4. A consulta de P4 sobre o registro de um desafio idêntico ficou inconclusiva. O controle produziu traços para P2 e para a aceitação de uma assinatura de M2 como M3.
