@@ -1,0 +1,12 @@
+$ python -m compileall -q quantum hsl post-quantum tests
+exit=0
+$ python -m pytest tests/test_optimal_discrimination.py -v
+
+============================= 307 passed in 0.36s ==============================
+$ python -m pytest tests/test_optimal_discrimination.py -q -k test_control
+...                                                                      [100%]
+3 passed, 304 deselected in 0.08s
+$ python -m pytest tests/ --ignore=tests/pqc -q
+661 passed in 13.59s
+$ python -m quantum.validate_optimal_discrimination --output docs/research/evidence/hale-q-q1/validation
+Recorded 257 analytic certificates and 34 independent solver cases.

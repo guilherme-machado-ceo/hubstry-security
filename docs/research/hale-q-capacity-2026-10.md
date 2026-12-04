@@ -85,3 +85,28 @@ python -m pytest tests/test_capacity.py -v
 - A. S. Holevo, "Bounds for the quantity of information transmitted by a quantum communication channel", *Problems of Information Transmission* 9 (1973).
 - M. Ban, K. Kurokawa, R. Momose, O. Hirota, "Optimum measurements for discrimination among symmetric quantum states and parameter estimation", *International Journal of Theoretical Physics* 36 (1997).
 - Y. C. Eldar, G. D. Forney, "On quantum detection and the square-root measurement", *IEEE Transactions on Information Theory* 47(3) (2001).
+
+## Atualização Q1b — 2026-12-04
+
+A coluna SRM da tabela abaixo repete os valores históricos da seção 5 para a referência. A coluna do ótimo é calculada pela forma fechada para a grade discreta equiprovável. Os endereços que a medição ótima nunca identifica aparecem na última coluna.
+
+| n | Referência · SRM histórica | Referência · ótimo exato | Referência · χ (bits) | Endereços com acerto zero na POVM ótima |
+|---:|---:|---:|---:|---:|
+| 8 | 0,2360 | 1/4 | 0,8113 | 6 de 8 |
+| 12 | 0,1574 | 1/6 | 0,8113 | 10 de 12 |
+| 64 | 0,0295 | 1/32 | 0,8113 | 62 de 64 |
+| 256 | 0,0074 | 1/128 | 0,8113 | 254 de 256 |
+
+**DERIVED.** Para a referência, o ótimo vale 1 no caso singleton, `2/n` para `n` par e `(1+Rₙ)/n` para `n ≥ 3` ímpar, com `Rₙ = 1/√(1+(1−cos(π/n))²)`. A POVM ótima se apoia em dois endereços no caso par e em três no ímpar. As probabilidades individuais dos endereços de suporte são registradas nos certificados. No caso singleton e no caso `n=2`, todos os endereços são reconhecidos com probabilidade 1.
+
+| Codificação, para `n ≥ 3` | Ótimo médio | Holevo χ | Recuperabilidade individual na medição indicada |
+|---|---:|---:|---|
+| Referência | `2/n` (par), `(1+Rₙ)/n` (ímpar) | `2 − (3/4) log₂3` bits | POVM ótima com zero fora do suporte |
+| Equatorial | `2/n` | 1 bit | SRM dá `2/n` em cada endereço |
+| Qudit de Fourier | 1 | `log₂ n` bits | Medição na base de Fourier dá 1 em cada endereço |
+
+Para `n ≥ 4` par, referência e equatorial empatam no acerto médio ótimo, e Holevo distingue as duas. O déficit de Holevo da referência em relação à equatorial é aproximadamente 0,1887 bit para `n ≥ 3`. Em `n=1` ambos têm 0 bit e em `n=2` ambos têm 1 bit. Holevo é limite superior da informação acessível. Acerto médio, acerto SRM, recuperabilidade individual, fidelidade e objetivo minimax respondem a perguntas distintas. O ótimo minimax da referência permanece em aberto nesta missão.
+
+A igualdade física dos endereços `n/4` e `3n/4` quando `4|n` ocorre na codificação de referência. A equatorial é injetiva na grade e os 64 estados da base computacional do lattice continuam ortogonais. Esses resultados são matemáticos e numéricos, com simulações locais em CPU.
+
+[Edição científica revisada](hale-q-optimal-discrimination-2026-12.md) · [Implementação](../../quantum/optimal_discrimination.py) · [Evidências e reprodução](evidence/hale-q-q1/validation/reproduction.md)

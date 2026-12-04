@@ -13,14 +13,18 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: formal-${{ github.ref }}
   cancel-in-progress: true
 
 env:
   PROVERIF_VERSION: "2.05"
-  # Expected SHA-256 of the official ProVerif source tarball. When set, the
-  # download must match it. See docs/specs/hsl-auth-v1-spec.md, section 12.
+  # SHA-256 required for all cached and downloaded archives. See
+  # docs/specs/hsl-auth-v1-spec.md, section 12.
   PROVERIF_SHA256: "4871f53c32ab4a04669a060c4886ba5d9080496963fb980a9a62d2c429ceabc4"
 
 jobs:
@@ -42,28 +46,62 @@ jobs:
             exit 1
           fi
 
-      - name: "Independent source: ProVerif checksum published in opam-repository"
+      - &restore_source
+        name: Restore ProVerif source cache
+        id: restore-source
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/proverif-source.tar.gz
+          key: proverif-source-${{ env.PROVERIF_VERSION }}-${{ env.PROVERIF_SHA256 }}
+
+      - &acquire_source
+        name: Acquire and verify ProVerif source
+        id: acquire-source
+        run: |
+          mkdir -p out
+          bash formal/proverif/install_proverif.sh \
+            "$PROVERIF_SHA256" "$RUNNER_TEMP/proverif-source.tar.gz" \
+            "https://bblanche.gitlabpages.inria.fr/proverif/proverif${PROVERIF_VERSION}.tar.gz" \
+            "https://proverif.inria.fr/proverif${PROVERIF_VERSION}.tar.gz" \
+            "https://opam.ocaml.org/cache/sha256/${PROVERIF_SHA256:0:2}/${PROVERIF_SHA256}" |& tee out/acquisition.txt
+
+      - &save_source
+        name: Save verified ProVerif source cache
+        if: steps.restore-source.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/proverif-source.tar.gz
+          key: proverif-source-${{ env.PROVERIF_VERSION }}-${{ env.PROVERIF_SHA256 }}
+
+      - &opam_crosscheck
+        name: "Independent source: ProVerif checksum published in opam-repository"
         run: |
           base="https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/proverif/proverif.${PROVERIF_VERSION}/opam"
-          if ! curl -fsSL "$base" -o opam.txt; then echo "::warning title=opam-crosscheck::opam file not reachable"; exit 0; fi
-          grep -E 'src:|sha256|sha512|md5' opam.txt | while IFS= read -r l; do echo "::notice title=opam-file::$l"; done
+          if ! curl -fsSL --connect-timeout 5 --max-time 15 "$base" -o opam.txt; then
+            echo "::warning title=opam-crosscheck::opam file not reachable"
+            exit 0
+          fi
+          awk '/src:|sha256|sha512|md5/ {print "::notice title=opam-file::" $0}' opam.txt
           o=$(awk '/^url \{/{u=1} u&&/sha256=/{match($0,/sha256=[0-9a-f]{64}/); print substr($0,RSTART+7,64); exit}' opam.txt)
           echo "::notice title=opam-crosscheck::opam sha256 ${o:-none}; pinned $PROVERIF_SHA256"
           if [ "$o" = "$PROVERIF_SHA256" ]; then echo "::notice title=opam-crosscheck::MATCH"; else echo "::warning title=opam-crosscheck::NO MATCH or no sha256"; fi
 
-      - name: Install ProVerif from the official source tarball
+      - &install_proverif
+        name: Build ProVerif from the verified source archive
+        id: install-proverif
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q ocaml-nox
-          curl -fsSL -o proverif.tar.gz "https://bblanche.gitlabpages.inria.fr/proverif/proverif${PROVERIF_VERSION}.tar.gz"
-          sha256sum proverif.tar.gz | tee proverif.sha256
-          echo "::notice title=proverif-tarball-sha256::$(cut -d' ' -f1 proverif.sha256)"
-          if [ -n "$PROVERIF_SHA256" ]; then
-            echo "$PROVERIF_SHA256  proverif.tar.gz" | sha256sum -c -
-          fi
-          mkdir -p "$RUNNER_TEMP/pv" && tar -xzf proverif.tar.gz -C "$RUNNER_TEMP/pv"
+          log="$PWD/out/installation.txt"
+          archive="$RUNNER_TEMP/proverif-source.tar.gz"
+          printf '%s  %s\n' "$PROVERIF_SHA256" "$archive" | sha256sum -c - |& tee "$log"
+          sudo apt-get update -q |& tee -a "$log"
+          sudo apt-get install -y -q ocaml-nox |& tee -a "$log"
+          mkdir -p "$RUNNER_TEMP/pv"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/pv" |& tee -a "$log"
           cd "$RUNNER_TEMP/pv/proverif${PROVERIF_VERSION}"
-          ./build -nointeract
+          ./build -nointeract |& tee -a "$log"
+          test -x ./proverif
           echo "$PWD" >> "$GITHUB_PATH"
 
       - name: "Main model: results equal formal/proverif/expected/hsl_auth_v1.txt"
@@ -88,11 +126,35 @@ jobs:
           grep '^RESULT' out/control_no_verify.txt | LC_ALL=C sort > out/control_no_verify.results
           diff -u formal/proverif/expected/control_no_verify.txt out/control_no_verify.results
 
-      - name: Record environment
+      - &record_environment
+        name: Record environment
         if: always()
+        env:
+          CACHE_OUTCOME: ${{ steps.restore-source.outcome }}
+          CACHE_HIT: ${{ steps.restore-source.outputs.cache-hit }}
+          ACQUISITION_OUTCOME: ${{ steps.acquire-source.outcome }}
+          INSTALL_OUTCOME: ${{ steps.install-proverif.outcome }}
         run: |
-          { echo "commit: $GITHUB_SHA"; proverif -help 2>&1 | head -2 || true; cat proverif.sha256 2>/dev/null || true; } | tee out/environment.txt
-          echo "::notice title=environment::commit $GITHUB_SHA; $(proverif -help 2>&1 | head -1)"
+          mkdir -p out
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "ProVerif expected: $PROVERIF_VERSION ($PROVERIF_SHA256)"
+            echo "cache restore: ${CACHE_OUTCOME:-not run}, exact hit: ${CACHE_HIT:-none}"
+            echo "source acquisition: ${ACQUISITION_OUTCOME:-not run}"
+            echo "installation: ${INSTALL_OUTCOME:-not run}"
+            if command -v ocamlc >/dev/null; then
+              printf 'OCaml: '
+              ocamlc -version
+            else
+              echo "OCaml: unavailable"
+            fi
+            if command -v proverif >/dev/null; then
+              banner=$(proverif -help 2>&1) || true
+              printf '%s\n' "${banner%%$'\n'*}"
+            else
+              echo "ProVerif: unavailable"
+            fi
+          } | tee out/environment.txt
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -118,29 +180,11 @@ jobs:
             exit 1
           fi
 
-      - name: "Independent source: ProVerif checksum published in opam-repository"
-        run: |
-          base="https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/proverif/proverif.${PROVERIF_VERSION}/opam"
-          if ! curl -fsSL "$base" -o opam.txt; then echo "::warning title=opam-crosscheck::opam file not reachable"; exit 0; fi
-          grep -E 'src:|sha256|sha512|md5' opam.txt | while IFS= read -r l; do echo "::notice title=opam-file::$l"; done
-          o=$(awk '/^url \{/{u=1} u&&/sha256=/{match($0,/sha256=[0-9a-f]{64}/); print substr($0,RSTART+7,64); exit}' opam.txt)
-          echo "::notice title=opam-crosscheck::opam sha256 ${o:-none}; pinned $PROVERIF_SHA256"
-          if [ "$o" = "$PROVERIF_SHA256" ]; then echo "::notice title=opam-crosscheck::MATCH"; else echo "::warning title=opam-crosscheck::NO MATCH or no sha256"; fi
-
-      - name: Install ProVerif from the official source tarball
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q ocaml-nox
-          curl -fsSL -o proverif.tar.gz "https://bblanche.gitlabpages.inria.fr/proverif/proverif${PROVERIF_VERSION}.tar.gz"
-          sha256sum proverif.tar.gz | tee proverif.sha256
-          echo "::notice title=proverif-tarball-sha256::$(cut -d' ' -f1 proverif.sha256)"
-          if [ -n "$PROVERIF_SHA256" ]; then
-            echo "$PROVERIF_SHA256  proverif.tar.gz" | sha256sum -c -
-          fi
-          mkdir -p "$RUNNER_TEMP/pv" && tar -xzf proverif.tar.gz -C "$RUNNER_TEMP/pv"
-          cd "$RUNNER_TEMP/pv/proverif${PROVERIF_VERSION}"
-          ./build -nointeract
-          echo "$PWD" >> "$GITHUB_PATH"
+      - *restore_source
+      - *acquire_source
+      - *save_source
+      - *opam_crosscheck
+      - *install_proverif
 
       - name: "Main model: results equal formal/proverif/expected/hsl_auth_v2.txt"
         run: |
@@ -157,11 +201,7 @@ jobs:
           grep '^RESULT' out/control_v2_no_verify.txt | LC_ALL=C sort > out/control_v2_no_verify.results
           diff -u formal/proverif/expected/control_v2_no_verify.txt out/control_v2_no_verify.results
 
-      - name: Record environment
-        if: always()
-        run: |
-          { echo "commit: $GITHUB_SHA"; proverif -help 2>&1 | head -2 || true; cat proverif.sha256 2>/dev/null || true; } | tee out/environment.txt
-          echo "::notice title=environment::commit $GITHUB_SHA; $(proverif -help 2>&1 | head -1)"
+      - *record_environment
 
       - uses: actions/upload-artifact@v4
         if: always()

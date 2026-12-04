@@ -1,0 +1,31 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-04T17:56:00+00:00",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_count": 3,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python_version": "3.12.14",
+    "liboqs_version": "0.16.0",
+    "liboqs_python_version": "0.16.0"
+  },
+  "configuration": {
+    "f0": 440.0,
+    "base": 12,
+    "timestamp_window": 60,
+    "capacity": {
+      "pending_initiator": 64,
+      "pending_initiator_per_peer": 64,
+      "pending_responder": 32,
+      "pending_responder_per_peer": 32,
+      "seen": 64,
+      "seen_per_peer": 64
+    }
+  },
+  "command": "python post-quantum/bench_hsl_v2_m4.py --rounds 50 --output docs/research/evidence/hsl-v2-m4",
+  "rounds_per_profile": 50,
+  "warmup_rounds": 5,
+  "virtual_offer_per_second": 4,
+  "local_in_process": true,
+  "memory_method": "tracemalloc during responder admissions (Python allocations only)",
+  "observations_sha256": "77876bd9eb593894b12516f7e9f9255b81acc564dab293472a6651a1e8267742"
+}
