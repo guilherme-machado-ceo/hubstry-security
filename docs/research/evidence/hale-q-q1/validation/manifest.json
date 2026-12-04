@@ -1,0 +1,92 @@
+{
+  "q1_corpus_commit": "787631f05420d1a587b9e9be90c332c2fdc59cd6",
+  "q1b_base_commit": "4cae5c7b0ce6abf4b4359587ab0ecc7c4fba626e",
+  "originals": {
+    "status": "unavailable",
+    "required": [
+      "hale-q-optimal-discrimination-2026-12.md",
+      "q1-metadados.json"
+    ],
+    "sha256": null,
+    "declared_sha256_resultado": null,
+    "revised_document_sha256": null
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "validation_venv_packages": {
+    "numpy": "2.5.5",
+    "cvxpy": "1.9.4",
+    "clarabel": "0.11.1",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0"
+  },
+  "solver": "CLARABEL",
+  "solver_params": {
+    "max_iter": 500,
+    "tol_gap_abs_tol_gap_rel_tol_feas_each_attempt": [
+      1e-11,
+      1e-09
+    ]
+  },
+  "solver_grid": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    63,
+    64,
+    65
+  ],
+  "certificate_grid": [
+    1,
+    257
+  ],
+  "certificate_tolerance": 1e-12,
+  "certificate_norms": {
+    "completeness": "spectral",
+    "hermiticity_and_complementarity": "Frobenius",
+    "dual_slack": "minimum eigenvalue of n*Y - rho_k"
+  },
+  "bounds": {
+    "floating_pad_in_eps": 64,
+    "max_interval_width_relative_to_odd_deficit": 0.25
+  },
+  "sha256": {
+    "quantum/optimal_discrimination.py": "7989de59576ef4ccb3b8c8f19ed695a113197d6c4e514c64e0f5399b2db34751",
+    "quantum/validate_optimal_discrimination.py": "28cb82ed50c1d17a2fe56a160268edd2d3008cbabcd24d3764576fb13738b088",
+    "tests/test_optimal_discrimination.py": "2096f938602165c27024fc5538636bfa59e60ab9f1ef5e244e047c77ed246a0e",
+    "quantum/README.md": "c4c19895f3f7a8ecac3aedd9214de745c50b405163de60241f5a03df0eba8aea",
+    "docs/research/hale-q-capacity-2026-10.md": "f188fbac93b473827c8f15119b54a72bc9a9883e92904182fd9d4f456917f04d",
+    "docs/research/evidence/hale-q-q1/validation/certificates.json": "54029f26cbe337365c91966f14feb3ec2a0bbfeebf6b0f6a76ff9c728b386034",
+    "docs/research/evidence/hale-q-q1/validation/sdp-results.json": "3571965bf2517daf99225fe4316e396eb07e5bbd40efd99af717676f424fe2ca",
+    "docs/research/evidence/hale-q-q1/validation/run.log": "7c0a93f014c697c44b65efccba13c4bc30f4583330456f5ee358a994ccb5dd58",
+    "docs/research/evidence/hale-q-q1/validation/reproduction.md": "bb2aba903518cc0de489d8be37236f778fcc8f07d73d89a9615027a630396c2f"
+  }
+}

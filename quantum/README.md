@@ -144,3 +144,14 @@ with a direct coarse reading.
   circle (phases); the interval formulas correct the working paper.
 
 Research record: [`docs/research/quantizer-composition-2026-10.md`](../docs/research/quantizer-composition-2026-10.md).
+
+## Optimal reference-state discrimination (Q1b, 2026-12-04)
+
+[`optimal_discrimination.py`](optimal_discrimination.py) evaluates the exact
+average minimum-error success, the enclosing Bloch ball, a primal POVM,
+a matching dual operator and the individual success probabilities. The
+reference optimum is `2/n` for even `n` and `(1+R_n)/n` for odd `n >= 3`.
+The optional CVXPY validator solves an unrestricted primal SDP, an
+independent dual SDP and a complementary Bloch-ball SOCP on CPU.
+[Capacity update](../docs/research/hale-q-capacity-2026-10.md#atualização-q1b--2026-12-04)
+· [Validation and reproduction](../docs/research/evidence/hale-q-q1/validation/reproduction.md)
