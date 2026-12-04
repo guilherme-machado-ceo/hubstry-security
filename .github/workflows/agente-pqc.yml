@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
-      OQS_INSTALL_PATH: ${{ runner.temp }}/oqs-install
+      OQS_INSTALL_PATH: /home/runner/oqs-install
       HUBSTRY_REQUIRE_PQC: "1"
       BRANCH: agente/pqc-f01b-${{ github.run_number }}
     steps:
