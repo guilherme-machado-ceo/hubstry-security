@@ -125,9 +125,9 @@ def run_client(control, settings):
         node.occupancy()
         control.send("ready")
         node.batch(control.recv())
+        node.occupancy()
         if settings.get("clock_probe") is not None:
             node.clock_probe(settings["clock_probe"])
-        node.occupancy()
         control.send("complete")
 
 

@@ -1,0 +1,172 @@
+"""Deterministic offline analysis of captured handshake events."""
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+import json
+from pathlib import Path
+
+
+def _result(verdict, reason, *, critical=False):
+    return {"verdict": verdict, "reason": reason, "critical": critical}
+
+
+def classify(events, expected, *, valid=True):
+    """Classify an observation against predeclared per-role expectations."""
+    if not valid:
+        return _result("INVALID", "instrumentation")
+    accepts = Counter(e["role"] for e in events if e["kind"] == "accept")
+    if accepts - Counter(expected.get("accept", {})):
+        return _result("FAIL", "unexpected acceptance", critical=True)
+    errors = [e["exc_class"] for e in events if e["kind"] == "frame_error"]
+    if errors:
+        if errors == ["TimeoutError"] and expected.get("intentional_timeout"):
+            return _result("PASS", "expected transport timeout")
+        return _result("INVALID", "transport error")
+    if expected.get("characterize"):
+        return _result("CHARACTERIZED", "observations only")
+    if accepts != Counter(expected.get("accept", {})):
+        return _result("INCONCLUSIVE", "missing acceptance evidence")
+    return _result("PASS", "expected accepts observed")
+
+
+def _matching_session(events, initiator):
+    accepted = {e["role"]: e for e in events if e["kind"] == "accept"}
+    left, right = accepted["initiator"], accepted["responder"]
+    return (left["session_id_hex"] == right["session_id_hex"]
+            and (left["node_id"], left["peer_id"]) == (initiator, "B")
+            and (right["node_id"], right["peer_id"]) == ("B", initiator))
+
+
+def _wire_evidence(events):
+    frames = Counter(
+        (e["node_id"], e["kind"], e["msg_type"], e["msg_sha256"])
+        for e in events if e["kind"] in {"rx", "tx"}
+    )
+    for number in (1, 2, 3):
+        counts = [count for (*_, kind, _digest), count in frames.items() if kind == number]
+        hashes = {digest for (*_, kind, digest) in frames if kind == number}
+        if counts != [1, 1, 1, 1] or len(hashes) != 1:
+            return False
+    return True
+
+
+def _occupancy_evidence(events, count):
+    responder = [e["counts"] for e in events if e["kind"] == "occupancy" and e["node_id"] == "B"]
+    if len(responder) != 2:
+        return False
+    return ((responder[0]["pending_responder"], responder[0]["seen"]) == (0, 0)
+            and (responder[1]["pending_responder"], responder[1]["seen"]) == (0, count))
+
+
+def _transport_evidence(events, spec):
+    splits = [e for e in events if e["kind"] == "split_header"]
+    if spec["split_header"]:
+        return len(splits) == spec["count"] and all(e["writes"][0] == 2 for e in splits)
+    return not splits
+
+
+def _clock_evidence(events, spec):
+    if "clock_probe" not in spec:
+        return True
+    offsets = [e["offset"] for e in events if e["kind"] == "clock_offset"]
+    samples = [e["after"] - e["before"] for e in events if e["kind"] == "clock_sample"]
+    return offsets == [spec["clock_probe"]] and samples and samples[0] >= offsets[0]
+
+
+def _valid_process_logs(events):
+    actors = defaultdict(list)
+    for event in events:
+        actors[event["node_id"]].append(event)
+    if set(actors) != {"A", "B", "C", "proxy"}:
+        return False
+    if len({event["pid"] for event in events}) != 4:
+        return False
+    return all([e["seq"] for e in stream] == list(range(1, len(stream) + 1))
+               and len({e["pid"] for e in stream}) == 1 for stream in actors.values())
+
+
+def _has_admission_evidence(events, spec):
+    admitted = Counter(e["role"] for e in events if e["kind"] == "admit")
+    barriers = [e["workers"] for e in events if e["kind"] == "barrier"]
+    expected_barriers = [spec["count"]] if spec["parallel"] else []
+    return (admitted == {"initiator": spec["count"], "responder": spec["count"]}
+            and barriers == expected_barriers and _occupancy_evidence(events, spec["count"]))
+
+
+def analyze_scenario(events, spec):
+    count = spec["count"]
+    result = classify(events, {"accept": {"initiator": count, "responder": count}},
+                      valid=_valid_process_logs(events))
+    if result["verdict"] != "PASS":
+        return result
+    operations = defaultdict(list)
+    for event in events:
+        if event["operation_id"] is not None:
+            operations[event["operation_id"]].append(event)
+    if len(operations) != count or not _has_admission_evidence(events, spec):
+        return _result("INCONCLUSIVE", "missing causal admission or occupancy evidence")
+    return _validate_operations(operations, events, spec)
+
+
+def _validate_operations(operations, events, spec):
+    session_ids = set()
+    for operation in operations.values():
+        result = classify(operation, {"accept": {"initiator": 1, "responder": 1}})
+        if result["verdict"] != "PASS":
+            return result
+        if not _matching_session(operation, spec["initiator"]):
+            return _result("FAIL", "participants disagree on the session")
+        if not _wire_evidence(operation):
+            return _result("INCONCLUSIVE", "missing frame correlation")
+        session_ids.update(e["session_id_hex"] for e in operation if e["kind"] == "accept")
+    if len(session_ids) != spec["count"]:
+        return _result("FAIL", "duplicate session identifier", critical=True)
+    if not _transport_evidence(events, spec) or not _clock_evidence(events, spec):
+        return _result("INCONCLUSIVE", "missing transport or clock evidence")
+    return _result("PASS", "correlated bilateral acceptance")
+
+
+def analyze(directory):
+    manifest = json.loads((directory / "manifest.json").read_text())
+    if manifest["status"] != "ready":
+        verdicts = {"campaign": _result("INVALID", manifest["reason"])}
+        _save_results(directory, verdicts, [])
+        return verdicts
+
+    criteria = json.loads((directory / "criteria.json").read_text())
+    verdicts = {}
+    samples = []
+    for scenario in criteria["scenarios"]:
+        identifier = scenario["id"]
+        files = sorted((directory / "events" / identifier).glob("*.jsonl"))
+        events = [json.loads(line) for path in files for line in path.read_text().splitlines()]
+        verdicts[identifier] = analyze_scenario(events, scenario)
+        samples.extend(_samples(events))
+    _save_results(directory, verdicts, samples)
+    return verdicts
+
+
+def _samples(events):
+    return [(e["scenario"], e["operation_id"], e["role"], e["step_ns"])
+            for e in events if e["kind"] == "accept"]
+
+
+def _save_results(directory, verdicts, samples):
+    (directory / "verdicts.json").write_text(json.dumps(verdicts, indent=2, sort_keys=True) + "\n")
+    with (directory / "metrics.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["scenario", "operation_id", "role", "step_ns"])
+        writer.writerows(sorted(samples))
+    summary = [f"- OBSERVED {k}: {v['verdict']} ({v['reason']})." for k, v in sorted(verdicts.items())]
+    (directory / "summary.md").write_text("# Local evidence\n\n" + "\n".join(summary) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence", required=True, type=Path)
+    analyze(parser.parse_args().evidence)
+
+
+if __name__ == "__main__":
+    main()
