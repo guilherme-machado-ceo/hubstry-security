@@ -124,7 +124,9 @@ Isso justifica o uso do modelo existente como abstração para as propriedades u
 
 ## 20. CodeScene
 
-O ambiente não expõe MCP ou CLI do CodeScene. O GitHub fornece o check `CodeScene Code Health Review (main)`. A API não apresentou uma pontuação de arquivo na `main` para o motor. Como referência histórica, na PR da M1 o check sinalizou `test_concurrent_complete_consumes_pending_entry_once` como método complexo e atribuiu 9,69 ao arquivo então novo. A alteração M4 nesse arquivo importa apenas o marcador PQC e preserva o corpo do teste. A análise efetiva da M4 acompanha o check da PR. [Check histórico da M1](https://codescene.io/projects/88632/delta/results/8743986)
+O ambiente não expõe MCP ou CLI do CodeScene. O GitHub fornece o check `CodeScene Code Health Review (main)`. A API não apresentou uma pontuação de arquivo na `main` para o motor. Como referência histórica, na PR da M1 o check sinalizou `test_concurrent_complete_consumes_pending_entry_once` como método complexo e atribuiu 9,69 ao arquivo então novo. A alteração M4 nesse arquivo importa apenas o marcador PQC e preserva o corpo do teste. [Check histórico da M1](https://codescene.io/projects/88632/delta/results/8743986)
+
+Na primeira revisão M4 (commit `99d25d9`), o CodeScene reprovou o gate de arquivo novo. O arquivo `test_hsl_auth_v2_m4.py` recebeu 9,69 por excesso de argumentos em `test_responder_limits_reject_before_signing`. O teste tinha cinco argumentos. A revisão seguinte usa três, agrupando o caso parametrizado e delegando a instrumentação a uma fixture. Os quatro cenários e as asserções permanecem. [Primeiro check M4](https://codescene.io/projects/88632/delta/results/8744328) · [Checks do SHA atual](https://github.com/guilherme-machado-ceo/hubstry-security/pull/36/checks)
 
 ## 21. Reprodução
 

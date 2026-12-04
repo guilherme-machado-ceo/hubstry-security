@@ -73,11 +73,12 @@ def test_initiator_enforces_global_and_expected_peer_limits(nodes):
     assert alice.occupancy().pending_initiator == 3
 
 
-@pytest.mark.parametrize(("resource", "scope"), [
+@pytest.mark.parametrize("quota", [
     ("pending_responder", "global"), ("pending_responder", "per identity"),
     ("seen", "global"), ("seen", "per identity"),
 ])
-def test_responder_limits_reject_before_signing(nodes, provider, monkeypatch, resource, scope):
+def test_responder_limits_reject_before_signing(nodes, signature_calls, quota):
+    resource, scope = quota
     per_peer = 1 if scope == "per identity" else 2
     total = 3 if scope == "per identity" else 2
     capacity = HSLAuthV2Capacity(
@@ -85,15 +86,14 @@ def test_responder_limits_reject_before_signing(nodes, provider, monkeypatch, re
         seen=total, seen_per_peer=per_peer,
     )
     alice, bob, carol, _ = nodes(capacity)
-    signatures = _count_real_signatures(provider, monkeypatch)
     _fill_responder(alice, bob, carol, resource, scope)
     before = bob.occupancy()
-    signed_before = len(signatures)
+    signed_before = len(signature_calls)
     assert signed_before > 0
     with pytest.raises(HSLCapacityError) as exc:
         bob.respond(wire(alice.initiate(B)))
     assert str(exc.value) == f"{resource} capacity exhausted ({scope})"
-    assert len(signatures) == signed_before
+    assert len(signature_calls) == signed_before
     assert bob.occupancy() == before
 
 
@@ -106,7 +106,8 @@ def _fill_responder(alice, bob, carol, resource, scope):
             bob.complete(wire(proof))
 
 
-def _count_real_signatures(provider, monkeypatch):
+@pytest.fixture
+def signature_calls(provider, monkeypatch):
     results = []
     sign = provider.sign_transcript
 
