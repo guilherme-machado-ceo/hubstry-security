@@ -1,0 +1,12 @@
+{
+  "descricao": "Orçamento dos agentes Claude (API Anthropic). Atualizado só pelo mantenedor, na revisão de cada PR. O job de preparação recusa uma missão se gasto_registrado_usd + max_budget_usd da missão passar de limite_global_usd.",
+  "creditos_informados_usd": 36.0,
+  "vencimento_creditos": "2026-12-12",
+  "margem_intocavel_usd": 3.0,
+  "limite_global_usd": 33.0,
+  "gasto_registrado_usd": 0.0,
+  "execucoes": [],
+  "anteriores_ao_plano": [
+    {"missao": "F-01b", "data": "2026-12-04", "usd": 2.27, "pr": 30, "nota": "já descontado dos ~US$ 36 informados"}
+  ]
+}

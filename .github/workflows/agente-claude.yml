@@ -1,0 +1,323 @@
+# Agente Claude (M0): executa uma missão cadastrada em .github/agentes/<missao>.json.
+#
+# Fronteiras de confiança (um job por domínio):
+#   preparar  sem segredos, leitura    valida a missão e o orçamento, fixa o SHA da main
+#   agente    ANTHROPIC_API_KEY, leitura  roda o Claude Code; sem credencial git de escrita;
+#                                      entrega só um patch como artefato
+#   validar   sem segredos, leitura    executor novo: aplica o patch sobre o SHA fixado,
+#                                      cerca de caminhos, links simbólicos, testes, ProVerif
+#   publicar  contents: write          aplica o patch validado e empurra a branch
+#                                      agente/<missao>-<n>; não executa código gerado
+# Nenhum job abre PR nem faz merge. Simulações (entrada "simulacao") não chamam a API e
+# nunca publicam; servem para testar a própria cerca.
+
+name: agente-claude
+
+on:
+  workflow_dispatch:
+    inputs:
+      missao:
+        description: "Missão cadastrada"
+        type: choice
+        options: [M1]
+      simulacao:
+        description: "Teste do workflow sem API (nenhuma = execução real)"
+        type: choice
+        default: nenhuma
+        options: [nenhuma, dentro_da_cerca, fora_da_cerca, link_simbolico, exclusao, teste_falhando]
+
+permissions: {}
+
+concurrency:
+  group: agente-claude
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  LIBOQS_VERSION: "0.16.0"
+  LIBOQS_COMMIT: "5a1a854b0dc9f2141bdc771c555ee60c37950183"
+  LIBOQS_PYTHON_VERSION: "0.16.0"
+  OQS_INSTALL_PATH: /home/runner/oqs-install
+  PROVERIF_VERSION: "2.05"
+  PROVERIF_SHA256: "4871f53c32ab4a04669a060c4886ba5d9080496963fb980a9a62d2c429ceabc4"
+
+jobs:
+  preparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      base_sha: ${{ steps.m.outputs.base_sha }}
+      manifesto: ${{ steps.m.outputs.manifesto }}
+      timeout: ${{ steps.m.outputs.timeout }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validar missão e orçamento
+        id: m
+        env:
+          MISSAO: ${{ inputs.missao }}
+        run: |
+          set -euo pipefail
+          [[ "$MISSAO" =~ ^M[0-9]+$ ]] || { echo "::error::missão inválida"; exit 1; }
+          f=".github/agentes/$MISSAO.json"
+          test -f "$f"
+          jq -e --arg id "$MISSAO" '.mission_id == $id and (.allowed_paths|length>0) and (.max_budget_usd>0) and (.max_turns>0)' "$f" >/dev/null
+          prompt=$(jq -r .prompt "$f"); test -f "$prompt"
+          jq -e '.allowed_paths | all(startswith(".github/")|not)' "$f" >/dev/null || { echo "::error::manifesto não pode liberar .github/"; exit 1; }
+          o=.github/agentes/orcamento.json
+          gasto=$(jq .gasto_registrado_usd "$o"); limite=$(jq .limite_global_usd "$o"); teto=$(jq .max_budget_usd "$f")
+          echo "Orçamento: gasto $gasto + teto da missão $teto <= limite $limite ?"
+          awk -v g="$gasto" -v t="$teto" -v l="$limite" 'BEGIN{exit !(g+t<=l)}' || { echo "::error::orçamento insuficiente para esta missão"; exit 1; }
+          {
+            echo "base_sha=$(git rev-parse HEAD)"
+            echo "manifesto=$(jq -c . "$f")"
+            echo "timeout=$(jq '.timeout_minutes // 90' "$f")"
+          } >> "$GITHUB_OUTPUT"
+
+  agente:
+    needs: preparar
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ fromJSON(needs.preparar.outputs.timeout) }}
+    permissions:
+      contents: read
+    env:
+      HUBSTRY_REQUIRE_PQC: "1"
+      BASE_SHA: ${{ needs.preparar.outputs.base_sha }}
+      MANIFESTO: ${{ needs.preparar.outputs.manifesto }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.preparar.outputs.base_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Restore liboqs build cache
+        id: liboqs-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ env.OQS_INSTALL_PATH }}
+          key: liboqs-agente-${{ runner.os }}-${{ runner.arch }}-${{ env.LIBOQS_VERSION }}-${{ env.LIBOQS_COMMIT }}
+      - name: Build liboqs from source
+        if: steps.liboqs-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y cmake ninja-build
+          git clone --depth 1 --branch "${LIBOQS_VERSION}" https://github.com/open-quantum-safe/liboqs.git "${RUNNER_TEMP}/liboqs-src"
+          test "$(git -C "${RUNNER_TEMP}/liboqs-src" rev-parse HEAD)" = "${LIBOQS_COMMIT}"
+          cmake -S "${RUNNER_TEMP}/liboqs-src" -B "${RUNNER_TEMP}/liboqs-src/build" -GNinja \
+            -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${OQS_INSTALL_PATH}"
+          ninja -C "${RUNNER_TEMP}/liboqs-src/build" install
+      - name: Install Python dependencies
+        run: |
+          python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" pytest -r requirements-quantum.txt
+          echo "LD_LIBRARY_PATH=${OQS_INSTALL_PATH}/lib" >> "$GITHUB_ENV"
+      - name: Parâmetros da missão
+        id: p
+        run: |
+          {
+            echo "model=$(jq -r .model <<<"$MANIFESTO")"
+            echo "turns=$(jq -r .max_turns <<<"$MANIFESTO")"
+            echo "budget=$(jq -r .max_budget_usd <<<"$MANIFESTO")"
+            echo "prompt=$(jq -r .prompt <<<"$MANIFESTO")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Agente (Claude Code)
+        id: claude
+        if: inputs.simulacao == 'nenhuma'
+        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Leia o arquivo ${{ steps.p.outputs.prompt }} e execute a missão descrita nele,
+            do início ao fim, seguindo todas as regras. Não use git.
+          claude_args: |
+            --model ${{ steps.p.outputs.model }}
+            --max-turns ${{ steps.p.outputs.turns }}
+            --max-budget-usd ${{ steps.p.outputs.budget }}
+            --allowedTools Read Write Edit Glob Grep "Bash(python -m pytest:*)" "Bash(python post-quantum/bench_hsl_v2.py:*)" "Bash(ls:*)" "Bash(nproc)" "Bash(lscpu)"
+            --disallowedTools "Bash(git:*)" "Bash(curl:*)" "Bash(wget:*)" "Bash(pip:*)" "Bash(python -c:*)" WebFetch WebSearch
+
+      - name: Simulação (sem API)
+        if: inputs.simulacao != 'nenhuma'
+        env:
+          SIM: ${{ inputs.simulacao }}
+        run: |
+          set -euo pipefail
+          case "$SIM" in
+            dentro_da_cerca) mkdir -p docs/research; echo "# simulação" > docs/research/hsl-v2-m1-simulacao.md ;;
+            fora_da_cerca)   echo "# fora" > README-simulacao.md ;;
+            link_simbolico)  mkdir -p docs/research; ln -s ../../hsl/hsl_auth_v2.py docs/research/hsl-v2-m1-link.md ;;
+            exclusao)        git rm -q tests/pqc/test_hsl_auth_v2.py ;;
+            teste_falhando)  printf 'def test_simulacao_falha():\n    assert False\n' > tests/pqc/test_hsl_auth_v2_simulacao.py ;;
+          esac
+
+      - name: Extrair patch e custo
+        if: always()
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/saida"
+          git add -A -N .
+          git diff --binary "$BASE_SHA" > "$RUNNER_TEMP/saida/agente.patch"
+          custo=desconhecido
+          if [ -n "${EXEC_FILE:-}" ] && [ -f "$EXEC_FILE" ]; then
+            custo=$(jq -r '[.. | objects | select(.type? == "result") | .total_cost_usd][-1] // "desconhecido"' "$EXEC_FILE" 2>/dev/null || echo desconhecido)
+          fi
+          echo "$custo" > "$RUNNER_TEMP/saida/custo_usd.txt"
+          echo "Custo estimado do agente (US\$): $custo"; wc -l "$RUNNER_TEMP/saida/agente.patch"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: agente-patch
+          path: ${{ runner.temp }}/saida/
+          if-no-files-found: error
+
+  validar:
+    needs: [preparar, agente]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      HUBSTRY_REQUIRE_PQC: "1"
+      BASE_SHA: ${{ needs.preparar.outputs.base_sha }}
+      MANIFESTO: ${{ needs.preparar.outputs.manifesto }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.preparar.outputs.base_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: agente-patch
+          path: ${{ runner.temp }}/entrada
+      - name: Aplicar patch e verificar a cerca
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/entrada/agente.patch"
+          test -s "$p" || { echo "::error::o agente não alterou nenhum arquivo"; exit 1; }
+          git apply --index --whitespace=nowarn "$p"
+          git diff --cached --name-status --no-renames "$BASE_SHA" > "$RUNNER_TEMP/mudancas.txt"
+          echo "Mudanças em relação a $BASE_SHA:"; cat "$RUNNER_TEMP/mudancas.txt"
+          if git diff --cached --summary "$BASE_SHA" | grep -E 'mode 120000|mode 160000'; then
+            echo "::error::link simbólico ou submódulo no patch"; exit 1
+          fi
+          python3 - "$RUNNER_TEMP/mudancas.txt" <<'PY'
+          import fnmatch, json, os, sys
+          m = json.loads(os.environ["MANIFESTO"])
+          allowed, allow_delete = m["allowed_paths"], m.get("allow_delete", False)
+          bad = []
+          for line in open(sys.argv[1], encoding="utf-8"):
+              status, path = line.rstrip("\n").split("\t", 1)
+              if path.startswith(".github/") or not any(fnmatch.fnmatchcase(path, g) for g in allowed):
+                  bad.append(f"fora da cerca: {status} {path}")
+              elif status.startswith("D") and not allow_delete:
+                  bad.append(f"exclusão não permitida: {path}")
+          if bad:
+              print("\n".join(f"::error::{b}" for b in bad)); sys.exit(1)
+          print("Cerca OK")
+          PY
+          mkdir -p "$RUNNER_TEMP/validado"
+          git diff --cached --binary "$BASE_SHA" > "$RUNNER_TEMP/validado/agente.patch"
+          cp "$RUNNER_TEMP/entrada/custo_usd.txt" "$RUNNER_TEMP/validado/"
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Restore liboqs build cache
+        id: liboqs-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ env.OQS_INSTALL_PATH }}
+          key: liboqs-agente-${{ runner.os }}-${{ runner.arch }}-${{ env.LIBOQS_VERSION }}-${{ env.LIBOQS_COMMIT }}
+      - name: Build liboqs from source
+        if: steps.liboqs-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y cmake ninja-build
+          git clone --depth 1 --branch "${LIBOQS_VERSION}" https://github.com/open-quantum-safe/liboqs.git "${RUNNER_TEMP}/liboqs-src"
+          test "$(git -C "${RUNNER_TEMP}/liboqs-src" rev-parse HEAD)" = "${LIBOQS_COMMIT}"
+          cmake -S "${RUNNER_TEMP}/liboqs-src" -B "${RUNNER_TEMP}/liboqs-src/build" -GNinja \
+            -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${OQS_INSTALL_PATH}"
+          ninja -C "${RUNNER_TEMP}/liboqs-src/build" install
+      - name: Testes obrigatórios
+        run: |
+          set -euo pipefail
+          python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" pytest -r requirements-quantum.txt
+          export LD_LIBRARY_PATH="${OQS_INSTALL_PATH}/lib"
+          checks=$(jq -r '.required_checks[]' <<<"$MANIFESTO")
+          if grep -qx syntax <<<"$checks"; then python -m compileall -q quantum hsl post-quantum tests; fi
+          if grep -qx general-tests <<<"$checks"; then python -m pytest tests/ --ignore=tests/pqc -q; fi
+          if grep -qx pqc <<<"$checks"; then python -m pytest tests/pqc -q; fi
+      - name: ProVerif (quando exigido)
+        if: contains(needs.preparar.outputs.manifesto, '"proverif"')
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q && sudo apt-get install -y -q ocaml-nox
+          curl -fsSL -o proverif.tar.gz "https://bblanche.gitlabpages.inria.fr/proverif/proverif${PROVERIF_VERSION}.tar.gz"
+          echo "$PROVERIF_SHA256  proverif.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/pv" && tar -xzf proverif.tar.gz -C "$RUNNER_TEMP/pv" && rm proverif.tar.gz
+          ( cd "$RUNNER_TEMP/pv/proverif${PROVERIF_VERSION}" && ./build -nointeract )
+          export PATH="$RUNNER_TEMP/pv/proverif${PROVERIF_VERSION}:$PATH"
+          for v in 1 2; do
+            exp=$(grep -oE "SHA-256 de \`hsl/hsl_auth_v$v.py\` = \`[0-9a-f]{64}\`" docs/specs/hsl-auth-v$v-spec.md | grep -oE '[0-9a-f]{64}')
+            test "$exp" = "$(sha256sum hsl/hsl_auth_v$v.py | cut -d' ' -f1)"
+          done
+          for pv in formal/proverif/*.pv; do
+            n=$(basename "$pv" .pv)
+            proverif "$pv" | grep '^RESULT' | LC_ALL=C sort > "$RUNNER_TEMP/$n.results"
+            diff -u "formal/proverif/expected/$n.txt" "$RUNNER_TEMP/$n.results"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: patch-validado
+          path: ${{ runner.temp }}/validado/
+
+  publicar:
+    needs: [preparar, validar]
+    if: inputs.simulacao == 'nenhuma'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      BASE_SHA: ${{ needs.preparar.outputs.base_sha }}
+      MISSAO: ${{ inputs.missao }}
+      BRANCH: agente/${{ inputs.missao }}-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.preparar.outputs.base_sha }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: patch-validado
+          path: ${{ runner.temp }}/validado
+      - name: Commit e push da branch (sem executar código gerado)
+        run: |
+          set -euo pipefail
+          custo=$(cat "$RUNNER_TEMP/validado/custo_usd.txt")
+          git switch -c "$BRANCH"
+          git apply --index "$RUNNER_TEMP/validado/agente.patch"
+          git -c user.name="github-actions[bot]" -c user.email="41898+github-actions[bot]@users.noreply.github.com" \
+            commit -q -F - <<EOF
+          agente-claude: missão $MISSAO (validada; custo estimado US\$ $custo)
+
+          Base: $BASE_SHA
+          Missão: .github/agentes/$MISSAO.md
+
+          Generated by Claude
+          EOF
+          git push -q origin "$BRANCH"
+          {
+            echo "### Branch: \`$BRANCH\`"
+            echo "Custo estimado do agente: **US\$ $custo** (estimativa do Claude Code, não é a fatura)"
+            echo ""
+            echo "Abrir PR: https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
+          } >> "$GITHUB_STEP_SUMMARY"

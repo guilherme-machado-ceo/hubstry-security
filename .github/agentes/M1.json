@@ -1,0 +1,17 @@
+{
+  "mission_id": "M1",
+  "titulo": "Endurecimento dos testes do HSL Auth v2 e baseline experimental",
+  "prompt": ".github/agentes/M1.md",
+  "model": "claude-opus-5-5",
+  "max_turns": 80,
+  "max_budget_usd": 5.0,
+  "timeout_minutes": 90,
+  "allowed_paths": [
+    "tests/pqc/test_hsl_auth_v2.py",
+    "tests/pqc/test_hsl_auth_v2_*.py",
+    "post-quantum/bench_hsl_v2.py",
+    "docs/research/hsl-v2-m1-*.md"
+  ],
+  "allow_delete": false,
+  "required_checks": ["syntax", "general-tests", "pqc"]
+}
