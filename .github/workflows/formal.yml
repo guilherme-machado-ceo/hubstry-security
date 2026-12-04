@@ -1,15 +1,13 @@
 name: formal
 
-# Symbolic verification of HSL Auth v1 with ProVerif.
-# Separate from ci.yml and not a required check: it records evidence for the
-# specification in docs/specs/hsl-auth-v1-spec.md.
+# Symbolic verification of HSL Auth v1 and v2 with ProVerif.
 
 on:
   push:
-    branches: [main, spec/hsl-auth-v1-formal]
-    paths: ["formal/**", "docs/specs/hsl-auth-v1-spec.md", "hsl/hsl_auth_v1.py", ".github/workflows/formal.yml"]
+    branches: [main, spec/hsl-auth-v1-formal, spec/hsl-auth-v2-formal]
+    paths: ["formal/**", "docs/specs/hsl-auth-v1-spec.md", "hsl/hsl_auth_v1.py", "docs/specs/hsl-auth-v2-spec.md", "hsl/hsl_auth_v2.py", "docs/research/hsl-v2-proverif-2026-12.md", ".github/workflows/formal.yml"]
   pull_request:
-    paths: ["formal/**", "docs/specs/hsl-auth-v1-spec.md", "hsl/hsl_auth_v1.py", ".github/workflows/formal.yml"]
+    paths: ["formal/**", "docs/specs/hsl-auth-v1-spec.md", "hsl/hsl_auth_v1.py", "docs/specs/hsl-auth-v2-spec.md", "hsl/hsl_auth_v2.py", "docs/research/hsl-v2-proverif-2026-12.md", ".github/workflows/formal.yml"]
   workflow_dispatch:
 
 permissions:
@@ -100,4 +98,73 @@ jobs:
         if: always()
         with:
           name: proverif-results
+          path: out/
+
+  proverif-v2:
+    name: proverif (HSL Auth v2)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Correspondence guard: implementation matches the specified version"
+        run: |
+          expected=$(grep -oE 'SHA-256 de `hsl/hsl_auth_v2.py` = `[0-9a-f]{64}`' docs/specs/hsl-auth-v2-spec.md | grep -oE '[0-9a-f]{64}')
+          actual=$(sha256sum hsl/hsl_auth_v2.py | cut -d' ' -f1)
+          echo "::notice title=implementation-sha256::expected $expected; actual $actual"
+          test -n "$expected"
+          if [ "$expected" != "$actual" ]; then
+            echo "::error::hsl/hsl_auth_v2.py changed: revise docs/specs/hsl-auth-v2-spec.md (sections 8 and 13) and update the recorded SHA-256"
+            exit 1
+          fi
+
+      - name: "Independent source: ProVerif checksum published in opam-repository"
+        run: |
+          base="https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/proverif/proverif.${PROVERIF_VERSION}/opam"
+          if ! curl -fsSL "$base" -o opam.txt; then echo "::warning title=opam-crosscheck::opam file not reachable"; exit 0; fi
+          grep -E 'src:|sha256|sha512|md5' opam.txt | while IFS= read -r l; do echo "::notice title=opam-file::$l"; done
+          o=$(awk '/^url \{/{u=1} u&&/sha256=/{match($0,/sha256=[0-9a-f]{64}/); print substr($0,RSTART+7,64); exit}' opam.txt)
+          echo "::notice title=opam-crosscheck::opam sha256 ${o:-none}; pinned $PROVERIF_SHA256"
+          if [ "$o" = "$PROVERIF_SHA256" ]; then echo "::notice title=opam-crosscheck::MATCH"; else echo "::warning title=opam-crosscheck::NO MATCH or no sha256"; fi
+
+      - name: Install ProVerif from the official source tarball
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ocaml-nox
+          curl -fsSL -o proverif.tar.gz "https://bblanche.gitlabpages.inria.fr/proverif/proverif${PROVERIF_VERSION}.tar.gz"
+          sha256sum proverif.tar.gz | tee proverif.sha256
+          echo "::notice title=proverif-tarball-sha256::$(cut -d' ' -f1 proverif.sha256)"
+          if [ -n "$PROVERIF_SHA256" ]; then
+            echo "$PROVERIF_SHA256  proverif.tar.gz" | sha256sum -c -
+          fi
+          mkdir -p "$RUNNER_TEMP/pv" && tar -xzf proverif.tar.gz -C "$RUNNER_TEMP/pv"
+          cd "$RUNNER_TEMP/pv/proverif${PROVERIF_VERSION}"
+          ./build -nointeract
+          echo "$PWD" >> "$GITHUB_PATH"
+
+      - name: "Main model: results equal formal/proverif/expected/hsl_auth_v2.txt"
+        run: |
+          mkdir -p out
+          proverif formal/proverif/hsl_auth_v2.pv | tee out/hsl_auth_v2.txt
+          grep '^RESULT' out/hsl_auth_v2.txt | while IFS= read -r l; do echo "::notice title=main::$l"; done
+          grep '^RESULT' out/hsl_auth_v2.txt | LC_ALL=C sort > out/hsl_auth_v2.results
+          diff -u formal/proverif/expected/hsl_auth_v2.txt out/hsl_auth_v2.results
+
+      - name: "Control: results equal formal/proverif/expected/control_v2_no_verify.txt"
+        run: |
+          proverif formal/proverif/control_v2_no_verify.pv | tee out/control_v2_no_verify.txt
+          grep '^RESULT' out/control_v2_no_verify.txt | while IFS= read -r l; do echo "::notice title=control-v2-no-verify::$l"; done
+          grep '^RESULT' out/control_v2_no_verify.txt | LC_ALL=C sort > out/control_v2_no_verify.results
+          diff -u formal/proverif/expected/control_v2_no_verify.txt out/control_v2_no_verify.results
+
+      - name: Record environment
+        if: always()
+        run: |
+          { echo "commit: $GITHUB_SHA"; proverif -help 2>&1 | head -2 || true; cat proverif.sha256 2>/dev/null || true; } | tee out/environment.txt
+          echo "::notice title=environment::commit $GITHUB_SHA; $(proverif -help 2>&1 | head -1)"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proverif-v2-results
           path: out/

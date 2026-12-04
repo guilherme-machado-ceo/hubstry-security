@@ -1,0 +1,138 @@
+(* HSL Auth v2 (ML-DSA-65) - symbolic ProVerif model.
+   CONTROL: the responder omits verification of message 3.
+   Expected: P2 fails in both orientations.
+   The public network is controlled by a Dolev-Yao attacker. *)
+free c: channel.
+
+type id.
+type skey.
+type pkey.
+type nonce.
+type coins.
+
+free A, B, C: id.
+free skA, skB: skey [private].
+free skC: skey.
+
+const protocol_id, version, challenge, response, verify, alg: bitstring.
+const domain, protocol_version, ml_dsa_65, empty: bitstring.
+const f0, base, L_RESP, L_VER, unlocked: bitstring.
+
+fun slot(id, bitstring): bitstring.
+fun sha256(bitstring): bitstring.
+fun pk(skey): pkey.
+fun fingerprint(pkey): bitstring.
+fun sign(skey, bitstring, coins): bitstring.
+reduc forall k: skey, m: bitstring, r: coins;
+  checksign(pk(k), m, sign(k, m, r)) = true.
+
+(* Tuples stand for injective wire encodings and length-prefixed fields.
+   Separate hash symbols represent the disjoint public-key and M1 encodings. *)
+letfun transcript(idA: id, pkA: pkey, slotA: bitstring, nA: nonce, tA: bitstring,
+                  idB: id, pkB: pkey, slotB: bitstring, nB: nonce) =
+  (protocol_id, f0, base, idA, alg, fingerprint(pkA), slotA, nA, tA,
+   idB, alg, fingerprint(pkB), slotB, nB).
+
+letfun canonical(label: bitstring, body: bitstring) =
+  (domain, protocol_version, empty, ml_dsa_65, empty, label, empty, empty, body).
+
+(* Authenticated out-of-band maps, local to each honest node.
+   The attacker knows every public key and owns C's private key. *)
+table keys(id, id, pkey).
+table seen(id, id, bitstring).
+
+event BeginR(id, id, bitstring, bitstring).
+event BeginI(id, id, bitstring, bitstring, bitstring).
+event AcceptI(id, id, bitstring, bitstring).
+event AcceptR(id, id, bitstring, bitstring, bitstring).
+event PendingI(id, nonce).
+event PendingR(id, nonce).
+event ConsumeI(id, nonce).
+event ConsumeR(id, nonce).
+event RecordChallenge(id, id, bitstring).
+
+(* P1 and P2: injective agreement when both peers are honest. *)
+query t: bitstring, sB: bitstring;
+  inj-event(AcceptI(A, B, t, sB)) ==> inj-event(BeginR(B, A, t, sB)).
+query t: bitstring, sB: bitstring;
+  inj-event(AcceptI(B, A, t, sB)) ==> inj-event(BeginR(A, B, t, sB)).
+query t: bitstring, sB: bitstring, sA: bitstring;
+  inj-event(AcceptR(B, A, t, sB, sA)) ==> inj-event(BeginI(A, B, t, sB, sA)).
+query t: bitstring, sB: bitstring, sA: bitstring;
+  inj-event(AcceptR(A, B, t, sB, sA)) ==> inj-event(BeginI(B, A, t, sB, sA)).
+
+(* P3: an honest signature cannot be accepted in the opposite direction,
+   including in a session involving the registered attacker. No self peer. *)
+query i: id, j: id, x: id, y: id, t: bitstring, u: bitstring, s: bitstring, r: bitstring;
+  event(BeginR(i, j, t, s)) && event(AcceptR(x, y, u, r, s)) ==> false.
+query i: id, j: id, x: id, y: id, t: bitstring, u: bitstring, s: bitstring, r: bitstring;
+  event(BeginI(i, j, t, r, s)) && event(AcceptI(x, y, u, s)) ==> false.
+query i: id, j: id, h: bitstring;
+  event(RecordChallenge(i, j, h)) ==> i <> j.
+query i: id, t: bitstring, s: bitstring;
+  event(AcceptI(i, i, t, s)) ==> false.
+
+(* P4: pending state is single-use, even with a dishonest peer.
+   Uniqueness of RecordChallenge concerns each node and the complete M1. *)
+query i: id, n: nonce;
+  inj-event(ConsumeI(i, n)) ==> inj-event(PendingI(i, n)).
+query i: id, n: nonce;
+  inj-event(ConsumeR(i, n)) ==> inj-event(PendingR(i, n)).
+query i: id, j: id, h: bitstring, first: time, second: time;
+  event(RecordChallenge(i, j, h))@first && event(RecordChallenge(i, j, h))@second
+  ==> first = second.
+
+let Initiator(me: id, sk: skey) =
+  in(c, peer: id);
+  if peer <> me then
+  get keys(=me, =peer, peer_pk) in
+  new nA: nonce;
+  new tA: bitstring;
+  event PendingI(me, nA);
+  out(c, (version, challenge, alg, me, slot(me, base), nA, tA));
+  in(c, (=version, =response, =alg, =peer, =slot(peer, base), =nA, nB: nonce, sigB: bitstring));
+  let T = transcript(me, pk(sk), slot(me, base), nA, tA, peer, peer_pk, slot(peer, base), nB) in
+  if checksign(peer_pk, canonical(L_RESP, T), sigB) = true then
+  new rA: coins;
+  let sigA = sign(sk, canonical(L_VER, (T, sigB)), rA) in
+  event ConsumeI(me, nA);
+  event AcceptI(me, peer, T, sigB);
+  event BeginI(me, peer, T, sigB, sigA);
+  out(c, (version, verify, nB, sigA)).
+
+let Respond(me: id, sk: skey, lock: channel, idA: id, peer_pk: pkey,
+            slotA: bitstring, nA: nonce, tA: bitstring, digest: bitstring) =
+  new nB: nonce;
+  let T = transcript(idA, peer_pk, slotA, nA, tA, me, pk(sk), slot(me, base), nB) in
+  new rB: coins;
+  let sigB = sign(sk, canonical(L_RESP, T), rB) in
+  insert seen(me, idA, digest);
+  event RecordChallenge(me, idA, digest);
+  event PendingR(me, nB);
+  (* Return the lock independently of the network and pending session. *)
+  (out(lock, unlocked) |
+    (event BeginR(me, idA, T, sigB);
+     out(c, (version, response, alg, me, slot(me, base), nA, nB, sigB));
+     in(c, (=version, =verify, =nB, sigA: bitstring));
+     event ConsumeR(me, nB);
+     event AcceptR(me, idA, T, sigB, sigA))).
+
+let Responder(me: id, sk: skey, lock: channel) =
+  in(c, (=version, =challenge, =alg, idA: id, slotA: bitstring, nA: nonce, tA: bitstring));
+  if idA <> me then
+  if slotA = slot(idA, base) then
+  get keys(=me, =idA, peer_pk) in
+  let digest = sha256((version, challenge, alg, idA, slotA, nA, tA)) in
+  in(lock, =unlocked);
+  get seen(=me, =idA, =digest) in out(lock, unlocked)
+  else Respond(me, sk, lock, idA, peer_pk, slotA, nA, tA, digest).
+
+process
+  new lockA: channel;
+  new lockB: channel;
+  insert keys(A, B, pk(skB)); insert keys(B, A, pk(skA));
+  insert keys(A, C, pk(skC)); insert keys(B, C, pk(skC));
+  out(c, (pk(skA), pk(skB), pk(skC)));
+  (out(lockA, unlocked) | out(lockB, unlocked)
+   | !Initiator(A, skA) | !Responder(A, skA, lockA)
+   | !Initiator(B, skB) | !Responder(B, skB, lockB))
