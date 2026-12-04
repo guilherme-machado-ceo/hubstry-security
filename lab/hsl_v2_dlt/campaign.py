@@ -1,0 +1,160 @@
+"""Run the preregistered positive scenarios on isolated loopback listeners."""
+
+import argparse
+from contextlib import ExitStack
+from datetime import datetime, timezone
+import json
+import multiprocessing
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+
+from .analyze import analyze
+from .keys import BackendUnavailable, generate, private_directory, provider, save_registry, scan
+from .node import run_client, run_responder
+from .provenance import LIBOQS_COMMIT, ROOT, checksums, committed_sources, write_json
+from .proxy import run_proxy
+
+IDENTITIES = ("A", "B", "C")
+PROCESS_WAIT = 20
+
+
+def _receive(channel):
+    if not channel.poll(PROCESS_WAIT):
+        raise TimeoutError("process control timeout")
+    return channel.recv()
+
+
+def _cleanup(process, parent):
+    parent.close()
+    process.join(timeout=2)
+    if process.is_alive():
+        process.terminate()
+        process.join(timeout=3)
+    process.close()
+
+
+def _start(stack, target, settings):
+    context = multiprocessing.get_context("spawn")
+    parent, child = context.Pipe()
+    process = context.Process(target=target, args=(child, settings))
+    process.start()
+    child.close()
+    stack.callback(_cleanup, process, parent)
+    return parent, process
+
+
+def _settings(spec, directory, registry, keys, name):
+    settings = dict(spec, registry=registry, path=directory / f"{name}.jsonl",
+                    key_path=keys / name, name=name)
+    if name != "A":
+        settings.pop("clock_probe", None)
+    return settings
+
+
+def _start_scenario(stack, spec, directory, registry, keys):
+    responder, server = _start(stack, run_responder, _settings(spec, directory, registry, keys, "B"))
+    upstream = _receive(responder)
+    config = dict(spec, upstream=upstream, path=directory / "proxy.jsonl")
+    proxy, relay = _start(stack, run_proxy, config)
+    port = _receive(proxy)
+    clients = [_start(stack, run_client, _settings(spec, directory, registry, keys, name))
+               for name in ("A", "C")]
+    for channel, _ in clients:
+        if _receive(channel) != "ready":
+            raise RuntimeError("client did not become ready")
+    return port, (responder, server), (proxy, relay), clients
+
+
+def _dispatch(clients, spec, port):
+    for actor, (channel, _) in zip(("A", "C"), clients):
+        enabled = actor == spec["initiator"]
+        channel.send({"count": spec["count"] if enabled else 0, "port": port,
+                      "parallel": spec["parallel"] and enabled})
+    for channel, _ in clients:
+        if _receive(channel) != "complete":
+            raise RuntimeError("client did not complete")
+
+
+def _listen_evidence(directory, port):
+    if shutil.which("ss"):
+        result = subprocess.run(["ss", "-ltnp", f"sport = :{port}"], text=True,
+                                capture_output=True, check=False, timeout=5)
+        (directory / "tcp-listener.txt").write_text(result.stdout + result.stderr)
+
+
+def _run_scenario(spec, destination, registry, keys):
+    directory = destination / "events" / spec["id"]
+    directory.mkdir(parents=True)
+    with ExitStack() as stack:
+        port, responder, proxy, clients = _start_scenario(stack, spec, directory, registry, keys)
+        _listen_evidence(directory, port)
+        _dispatch(clients, spec, port)
+        for channel, _ in (responder, proxy):
+            channel.send("shutdown")
+        for _, process in (*clients, responder, proxy):
+            process.join(timeout=5)
+            if process.exitcode != 0:
+                raise RuntimeError("worker did not exit cleanly")
+
+
+def _run_scenarios(criteria, directory, backend):
+    with private_directory(ROOT) as private:
+        keys = Path(private)
+        registry = generate(backend, keys, IDENTITIES)
+        save_registry(directory / "registry.json", registry)
+        for spec in criteria["scenarios"]:
+            _run_scenario(spec, directory, registry, keys)
+        analyze(directory)
+        matches = scan(directory, [(keys / identity).read_bytes() for identity in IDENTITIES])
+        if matches:
+            raise RuntimeError("private material detected; do not publish this directory")
+        (directory / "secret-scan.txt").write_text(
+            "No private keys found in raw bytes or lower/uppercase hexadecimal.\n",
+        )
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def run(criteria_path, directory):
+    criteria = criteria_path.read_bytes()
+    directory.mkdir(parents=True)
+    manifest_path = directory / "manifest.json"
+    manifest = {"status": "ready", "utc_start": _now(), "python": sys.version,
+                "platform": platform.platform(), "load": os.getloadavg(),
+                "liboqs_ci_commit": LIBOQS_COMMIT, "executor": "Codex"}
+    try:
+        commit, hashes = committed_sources(criteria)
+        manifest.update(commit=commit, sha256=hashes, hash_method="git show <commit>:<path>")
+        backend, versions = provider()
+        manifest["backend"] = versions
+        (directory / "criteria.json").write_bytes(criteria)
+        write_json(manifest_path, manifest)
+        _run_scenarios(json.loads(criteria), directory, backend)
+    except (BackendUnavailable, ValueError, OSError, RuntimeError, EOFError) as error:
+        manifest.update(status="invalid", reason=type(error).__name__)
+    manifest["utc_end"] = _now()
+    write_json(manifest_path, manifest)
+    result = analyze(directory)
+    checksums(directory)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True, help="preregistered lab criteria")
+    parser.add_argument("--output", type=Path, required=True)
+    arguments = parser.parse_args()
+    results = run(arguments.manifest, arguments.output)
+    print(json.dumps(results, sort_keys=True))
+    if any(result["verdict"] != "PASS" for result in results.values()):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "gate_a": "partial",
+  "seed": 0,
+  "protocol": {
+    "f0": 440.0,
+    "base": 12,
+    "timestamp_window": 60,
+    "capacity": {
+      "pending_initiator": 128,
+      "pending_initiator_per_peer": 16,
+      "pending_responder": 128,
+      "pending_responder_per_peer": 16,
+      "seen": 512,
+      "seen_per_peer": 64
+    }
+  },
+  "scenarios": [
+    {"id": "POS-01", "initiator": "A", "count": 3, "parallel": false, "timeout": 5, "split_header": false, "expect": "PASS", "clock_probe": 11},
+    {"id": "CAP-02a", "initiator": "A", "count": 4, "parallel": true, "timeout": 5, "split_header": false, "expect": "PASS"},
+    {"id": "TRANSPORT-SPLIT", "initiator": "C", "count": 1, "parallel": false, "timeout": 5, "split_header": true, "expect": "PASS"}
+  ],
+  "not_tested_real": ["NEG-01", "GA-05", "CAP-02b", "CAP-07a", "CAP-07b", "CAP-07c", "Gate B"]
+}
