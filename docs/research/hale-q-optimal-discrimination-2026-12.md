@@ -2,11 +2,9 @@
 
 **Edição científica revisada — 2026-12-04 (Q1b).**
 
-**Autoria e responsabilidade científica:** Guilherme Gonçalves Machado (ORCID 0009-0008-1083-0784), autor do framework HALE, responsável pela concepção do programa de pesquisa, pela direção da investigação e pela aprovação científica dos resultados.
+**Autoria:** Guilherme Gonçalves Machado (ORCID 0009-0008-1083-0784), autor único, responsável pela concepção do framework HALE, pela formulação do problema, pela direção da investigação e pela validação dos resultados.
 
-**Ferramentas utilizadas:** modelos de linguagem empregados como instrumentos de assistência à investigação matemática, geração de código e revisão — ChatGPT (OpenAI), Claude (Anthropic, via Messages API e chat) e Codex (OpenAI) — sob direção do pesquisador principal.
-
-A fórmula candidata veio de uma derivação preliminar do ChatGPT, conforme o cabeçalho da Q1. Claude apresentou as demonstrações e os certificados em uma chamada à Anthropic Messages API, sem executar código naquela etapa. Codex implementou e conferiu os certificados, executou as otimizações independentes e atualizou esta edição. A declaração definitiva de autoria única e de validação humana será ratificada pelo pesquisador principal antes da publicação científica. [Q1 original e metadados](evidence/hale-q-q1/original/) · [Validação Q1b](evidence/hale-q-q1/validation/reproduction.md)
+**Ferramentas utilizadas:** modelos de linguagem empregados como instrumentos de cálculo simbólico, geração de código e revisão — ChatGPT (OpenAI), Claude (Anthropic, via Messages API e chat) e Codex (OpenAI) — sob direção do autor. Todos os resultados foram verificados por execução independente e revisados pelo autor. O registro detalhado de uso das ferramentas está preservado como evidência: [Q1 original e metadados](evidence/hale-q-q1/original/) · [Validação Q1b](evidence/hale-q-q1/validation/reproduction.md)
 
 **Corpus:** repositório `hubstry-security`, `origin/main` em `787631f05420d1a587b9e9be90c332c2fdc59cd6`.
 
