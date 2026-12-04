@@ -9,7 +9,7 @@ This file is the canonical technical status ledger for the public project overvi
 | HSL v0 | Registro histórico |
 | HSL Auth v1 (PSK-HMAC) | Experimental, implementado e testado |
 | ML-KEM-768, ML-DSA-65, SLH-DSA-SHA2-128s | Provedor experimental na `main`; 19 testes reproduzidos |
-| ML-DSA no handshake HSL | Pendente (F-01b) |
+| ML-DSA no handshake HSL | HSL Auth v2 (ML-DSA-65): experimental, implementado e testado (F-01b); sem verificação formal nem revisão externa |
 | CI (integração contínua) | GitHub Actions com três gates independentes: sintaxe, testes gerais e PQC com backend obrigatório |
 | `post-quantum/rho3_bound.py` | Erro de sintaxe corrigido (F-11); módulo continua bloqueado e seus resultados não devem ser citados |
 | Digital Laboratory Twin | Planejado |
@@ -30,7 +30,7 @@ This file is the canonical technical status ledger for the public project overvi
 ## Escopo atual do provedor PQC e do HSL Auth v1
 
 - O provedor PQC ainda não é usado por nenhum fluxo da plataforma, incluindo o handshake HSL. Não é uma implementação criptograficamente validada. Ver [`post-quantum/README.md`](../post-quantum/README.md).
-- O HSL Auth v1 corrige, nesta implementação experimental, os achados F-02 a F-09 da auditoria, com 32 testes; os achados H-1, H-5 e H-6 da especificação formal foram corrigidos depois, com 30 testes adicionais (62 no total); não há revisão criptográfica externa. Não usa assinatura pós-quântica: a integração de ML-DSA ao handshake (F-01b) está pendente. Relatório: [`research/hsl-v1-execution-report-2026-10.md`](research/hsl-v1-execution-report-2026-10.md).
+- O HSL Auth v1 corrige, nesta implementação experimental, os achados F-02 a F-09 da auditoria, com 32 testes; os achados H-1, H-5 e H-6 da especificação formal foram corrigidos depois, com 30 testes adicionais (62 no total); não há revisão criptográfica externa. A v1 não usa assinatura pós-quântica e permanece inalterada, como registro. Relatório: [`research/hsl-v1-execution-report-2026-10.md`](research/hsl-v1-execution-report-2026-10.md). O HSL Auth v2 (F-01b) é um protocolo experimental distinto, em que as duas partes se autenticam com assinaturas ML-DSA-65 por meio do provedor PQC, no lugar da PSK, com chaves públicas distribuídas fora de banda. Tem 89 testes com backend obrigatório. Os tamanhos e tempos foram medidos numa única máquina: 6792 bytes no fio, contra 236 da v1. Não há verificação formal nem revisão criptográfica externa. Especificação: [`specs/hsl-auth-v2-spec.md`](specs/hsl-auth-v2-spec.md); relatório: [`research/hsl-v2-f01b-report-2026-12.md`](research/hsl-v2-f01b-report-2026-12.md).
 
 ## Registros históricos preservados
 
