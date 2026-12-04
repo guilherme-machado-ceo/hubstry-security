@@ -14,6 +14,8 @@ Na execução original, somente a alcançabilidade A→B válida foi observada. 
 
 ### Estado atual M2-F-R
 
+Os resultados Tamarin desta investigação foram obtidos por um único agente executor, não foram reproduzidos independentemente e não constituem evidência de linha de base.
+
 Após o saneamento, os três modelos passaram no wellformedness e A→B/B→A são alcançáveis. Uma única consulta P3 e uma única consulta P4 concluíram, com escopo estrito: `p3_response_signature_cannot_be_accepted_as_verify` e `p4_replay_registration_unique`. P1, P2, as demais consultas P3, as consultas de consumo de pendências de P4, C, variantes M1 e os controles negativos permanecem inconclusivos. Portanto, a entrega não corrobora P1/P2 de modo concluído, não fecha P4 integralmente e não estabelece segurança contra os controles negativos.
 
 A contribuição observada é uma base Tamarin reproduzível, com transcrito de 14 campos, estado linear e uma representação explícita da consulta de ausência. A contribuição DERIVED é a explicação de que a unicidade de registro no modelo principal depende da semântica combinada da consulta de ausência e da transição atômica protegida por `ReplayLock`; ela não é uma descoberta independente produzida por uma restriction que proíba diretamente duplicações.
