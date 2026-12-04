@@ -1,0 +1,60 @@
+{
+  "data_utc": "2026-12-04T19:09:49.883514+00:00",
+  "modelo": "claude-opus-5-5",
+  "sha_corpus": "4cae5c7b0ce6abf4b4359587ab0ecc7c4fba626e",
+  "m4_revisado": "12e2ec295df906e9e994c4031c6ce9a1326fb045",
+  "sha256_hsl_auth_v2": "80c41a7b477a8ca293917e8aa42991525218d535cd5cd2911c4edc4c137d51aa",
+  "stop_reason": "end_turn",
+  "marcador_final_presente": true,
+  "documento_promovido": true,
+  "arquivo_resultado": "hsl-v2-digital-laboratory-twin-spec-2026-12.md",
+  "sha256_resultado": "6ebab8a027e8575762baaecc22416d0f9197640eb4f3ec213d1833347b081031",
+  "sha256_prompt": "31b28f1875c73616c764be14123d1f3ad28a35f5da166f0efe8dd25f10ccd199",
+  "sha256_documento_parcial": "42afa07812d96eb1c215b20190bf2e8af033070d37676375ebb3de820294183a",
+  "tokens_entrada": 63814,
+  "tokens_saida": 44485,
+  "custo_maximo_estimado_usd": 1.5353,
+  "custo_efetivo_estimado_usd": 1.145,
+  "corpus": [
+    {
+      "path": "hsl/hsl_auth_v2.py",
+      "sha256_blob": "80c41a7b477a8ca293917e8aa42991525218d535cd5cd2911c4edc4c137d51aa",
+      "bytes": 30778
+    },
+    {
+      "path": "docs/specs/hsl-auth-v2-spec.md",
+      "sha256_blob": "e54bcf237e4db6ca4dd16b12a1be168825abcac41b55b44aace1783b223e38b1",
+      "bytes": 30810
+    },
+    {
+      "path": "docs/research/hsl-v2-m4-state-exhaustion-hardening-2026-12.md",
+      "sha256_blob": "b26ce79c518ba910a6b33d229731c0354d908c51e8241eb7613aab8f322ca8cc",
+      "bytes": 16538
+    },
+    {
+      "path": "docs/research/evidence/hsl-v2-m4/manifest.json",
+      "sha256_blob": "6e4e5f877e79019f2eca0c0e42906b525d01ddb3d66223b1fb540b387840ceaa",
+      "bytes": 1005
+    },
+    {
+      "path": "tests/pqc/test_hsl_auth_v2_m4.py",
+      "sha256_blob": "c9527b01b519877f5b06a5fb010be572d5b3fe01204140d1a93087765842bf9e",
+      "bytes": 10834
+    },
+    {
+      "path": "post-quantum/bench_hsl_v2_m4.py",
+      "sha256_blob": "a1d205292c1958dc5936a1a75983ba4114946a8eb2eb7c58e0de5444232e1de2",
+      "bytes": 5933
+    },
+    {
+      "path": "docs/research/hsl-v2-m1-adversarial-validation-2026-12.md",
+      "sha256_blob": "985d55007287554a720cb93432463d933bc1c42c0c255f2225ac1614a7e28796",
+      "bytes": 13288
+    },
+    {
+      "path": "docs/TRL.md",
+      "sha256_blob": "b38aff5717fbfa2bfe7a62827d7ebda396365320d82aeaadaac37ee343307d16",
+      "bytes": 4711
+    }
+  ]
+}
