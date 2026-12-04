@@ -29,12 +29,16 @@ def classify(events, expected, *, valid=True):
     goal = Counter(expected.get("accept", {}))
     if accepts - goal:
         return _result("FAIL", "unexpected acceptance", critical=True)
+    return _expected_result(events, expected, accepts == goal)
+
+
+def _expected_result(events, expected, matching):
     errors = [e["exc_class"] for e in events if e["kind"] == "frame_error"]
     if errors:
         return _transport_result(errors, expected.get("intentional_timeout"))
     if expected.get("characterize"):
         return _result("CHARACTERIZED", "observations only")
-    if accepts != goal:
+    if not matching:
         return _result("INCONCLUSIVE", "missing acceptance evidence")
     return _result("PASS", "expected accepts observed")
 
@@ -83,16 +87,24 @@ def _clock_evidence(events, spec):
     return offsets == [spec["clock_probe"]] and samples and samples[0] >= offsets[0]
 
 
-def _valid_process_logs(events):
-    actors = defaultdict(list)
+def _group_by(events, field):
+    groups = defaultdict(list)
     for event in events:
-        actors[event["node_id"]].append(event)
-    if set(actors) != {"A", "B", "C", "proxy"}:
-        return False
-    if len({event["pid"] for event in events}) != 4:
-        return False
-    return all([e["seq"] for e in stream] == list(range(1, len(stream) + 1))
-               and len({e["pid"] for e in stream}) == 1 for stream in actors.values())
+        groups[event[field]].append(event)
+    return groups
+
+
+def _one_ordered_process(stream):
+    sequences = [event["seq"] for event in stream]
+    pids = {event["pid"] for event in stream}
+    return sequences == list(range(1, len(stream) + 1)) and len(pids) == 1
+
+
+def _valid_process_logs(events):
+    actors = _group_by(events, "node_id")
+    return (set(actors) == {"A", "B", "C", "proxy"}
+            and len({event["pid"] for event in events}) == 4
+            and all(_one_ordered_process(stream) for stream in actors.values()))
 
 
 def _has_admission_evidence(events, spec):
@@ -109,10 +121,7 @@ def analyze_scenario(events, spec):
                       valid=_valid_process_logs(events))
     if result["verdict"] != "PASS":
         return result
-    operations = defaultdict(list)
-    for event in events:
-        if event["operation_id"] is not None:
-            operations[event["operation_id"]].append(event)
+    operations = _group_by((e for e in events if e["operation_id"] is not None), "operation_id")
     if len(operations) != count or not _has_admission_evidence(events, spec):
         return _result("INCONCLUSIVE", "missing causal admission or occupancy evidence")
     return _validate_operations(operations, events, spec)
@@ -136,11 +145,20 @@ def _validate_operations(operations, events, spec):
         if result["verdict"] != "PASS":
             return result
         session_ids.update(e["session_id_hex"] for e in operation if e["kind"] == "accept")
+    return _validate_scenario_evidence(events, spec, session_ids)
+
+
+def _validate_scenario_evidence(events, spec, session_ids):
     if len(session_ids) != spec["count"]:
         return _result("FAIL", "duplicate session identifier", critical=True)
     if not _transport_evidence(events, spec) or not _clock_evidence(events, spec):
         return _result("INCONCLUSIVE", "missing transport or clock evidence")
     return _result("PASS", "correlated bilateral acceptance")
+
+
+def _read_events(directory):
+    files = sorted(directory.glob("*.jsonl"))
+    return [json.loads(line) for path in files for line in path.read_text().splitlines()]
 
 
 def analyze(directory):
@@ -155,8 +173,7 @@ def analyze(directory):
     samples = []
     for scenario in criteria["scenarios"]:
         identifier = scenario["id"]
-        files = sorted((directory / "events" / identifier).glob("*.jsonl"))
-        events = [json.loads(line) for path in files for line in path.read_text().splitlines()]
+        events = _read_events(directory / "events" / identifier)
         verdicts[identifier] = analyze_scenario(events, scenario)
         samples.extend(_samples(events))
     _save_results(directory, verdicts, samples)
