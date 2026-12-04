@@ -47,21 +47,21 @@ def _start(stack, target, settings):
     return parent, process
 
 
-def _settings(spec, directory, registry, keys, name):
-    settings = dict(spec, registry=registry, path=directory / f"{name}.jsonl",
-                    key_path=keys / name, name=name)
+def _settings(spec, directory, name):
+    settings = dict(spec, path=directory / f"{name}.jsonl",
+                    key_path=spec["keys"] / name, name=name)
     if name != "A":
         settings.pop("clock_probe", None)
     return settings
 
 
-def _start_scenario(stack, spec, directory, registry, keys):
-    responder, server = _start(stack, run_responder, _settings(spec, directory, registry, keys, "B"))
+def _start_scenario(stack, spec, directory):
+    responder, server = _start(stack, run_responder, _settings(spec, directory, "B"))
     upstream = _receive(responder)
     config = dict(spec, upstream=upstream, path=directory / "proxy.jsonl")
     proxy, relay = _start(stack, run_proxy, config)
     port = _receive(proxy)
-    clients = [_start(stack, run_client, _settings(spec, directory, registry, keys, name))
+    clients = [_start(stack, run_client, _settings(spec, directory, name))
                for name in ("A", "C")]
     for channel, _ in clients:
         if _receive(channel) != "ready":
@@ -90,7 +90,7 @@ def _run_scenario(spec, destination, registry, keys):
     directory = destination / "events" / spec["id"]
     directory.mkdir(parents=True)
     with ExitStack() as stack:
-        port, responder, proxy, clients = _start_scenario(stack, spec, directory, registry, keys)
+        port, responder, proxy, clients = _start_scenario(stack, dict(spec, registry=registry, keys=keys), directory)
         _listen_evidence(directory, port)
         _dispatch(clients, spec, port)
         for channel, _ in (responder, proxy):
@@ -121,12 +121,20 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def _host():
+    cpu = next((line.partition(":")[2].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
+                if line.startswith("model name")), platform.machine())
+    governor = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor")
+    return {"platform": platform.platform(), "cpu": cpu, "cpu_count": os.cpu_count(),
+            "load": os.getloadavg(), "governor": governor.read_text().strip() if governor.exists() else None}
+
+
 def run(criteria_path, directory):
     criteria = criteria_path.read_bytes()
     directory.mkdir(parents=True)
     manifest_path = directory / "manifest.json"
     manifest = {"status": "ready", "utc_start": _now(), "python": sys.version,
-                "platform": platform.platform(), "load": os.getloadavg(),
+                "host": _host(), "argv": sys.argv,
                 "liboqs_ci_commit": LIBOQS_COMMIT, "executor": "Codex"}
     try:
         commit, hashes = committed_sources(criteria)
