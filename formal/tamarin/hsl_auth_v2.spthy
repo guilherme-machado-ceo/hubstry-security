@@ -1,12 +1,14 @@
 /* HSL Auth v2 — modelo simbólico Tamarin (M2-F).
-   Escopo: autenticação, estado pendente e antirreplay local. Não representa
-   relógios/expiração/reinício, parser de bytes, falha de backend, DoS, canais
-   laterais ou segurança computacional do ML-DSA-65.
+   Escopo: projeção de segurança de autenticação, estado pendente e antirreplay
+   local. Não representa relógios, expiração, reinício, parser de bytes,
+   falha de backend, DoS, canais laterais nem segurança computacional do
+   ML-DSA-65. A política M4 de quotas globais/por identidade, occupancy() e
+   rejeições por capacidade também não é modelada; ela só adiciona rejeições
+   antes de estados e mensagens, sob as hipóteses documentadas no relatório.
 
-   As assinaturas são deliberadamente DETERMINÍSTICAS: sign(m,sk). Esta é uma
-   abstração perfeita de assinatura sem falsificação/maleabilidade. Portanto,
-   a vinculação de sigmaA à sigmaB exata é estrutural no modelo; ela não prova
-   unicidade de assinaturas no ML-DSA-65 real, que pode ser aleatorizado.
+   As assinaturas usam a abstração aleatorizada sign(m,sk,r), validada por
+   verify(m,sig,pk) = ok. A vinculação de sigmaA à sigmaB permanece explícita
+   no transcript, sem supor unicidade de assinaturas aleatorizadas.
 */
 theory HSL_Auth_v2
 begin
@@ -14,13 +16,14 @@ begin
 functions:
   version/0, challenge/0, response/0, verify_message/0,
   protocol_id/0, f0/0, base/0, alg/0, l_resp/0, l_ver/0, bad_signature/0,
-  pk/1, sign/2, slot/1, digest/1, lp/1, ct/2,
+  pk/1, sign/3, verify/3, ok/0, slot/1, digest/1, lp/1, ct/2,
   m1/7, m2/8, m3/4, transcript/14,
   m1_1/1, m1_2/1, m1_3/1, m1_4/1, m1_5/1, m1_6/1, m1_7/1,
   m2_1/1, m2_2/1, m2_3/1, m2_4/1, m2_5/1, m2_6/1, m2_7/1, m2_8/1,
   m3_1/1, m3_2/1, m3_3/1, m3_4/1
 
 equations:
+  verify(m,sign(m,sk,r),pk(sk)) = ok,
   m1_1(m1(x1,x2,x3,x4,x5,x6,x7)) = x1,
   m1_2(m1(x1,x2,x3,x4,x5,x6,x7)) = x2,
   m1_3(m1(x1,x2,x3,x4,x5,x6,x7)) = x3,
@@ -52,10 +55,10 @@ rule Setup:
     Out(~sk_c), Out(bad_signature) ]
 
 rule Initiate:
-  [ !Ltk(node,sk_node), !PeerKey(node,peer,pk(sk_peer)), Fr(~n_a), Fr(~t_a) ]
+  [ !Ltk(node,sk_node), !PeerKey(node,peer,pk_peer), Fr(~n_a), Fr(~t_a) ]
   --[ PendingI(node,peer,~n_a),
       SendM1(node,peer,m1(version,challenge,alg,node,slot(node),~n_a,~t_a)) ]->
-  [ I_Pending(node,peer,sk_node,sk_peer,~n_a,~t_a),
+  [ I_Pending(node,peer,sk_node,pk_peer,~n_a,~t_a),
     Out(m1(version,challenge,alg,node,slot(node),~n_a,~t_a)) ]
 
 /* R-01: two distinct complete M1 encodings may reuse an identity and nonce. */
@@ -70,62 +73,66 @@ rule M1VariantsSameNonce:
    by any transition that lacks the successful sign(...) construction. */
 rule RespondAtomic:
   [ In(m1(version,challenge,alg,id_a,slot(id_a),n_a,t_a)),
-    !Ltk(node,sk_node), !PeerKey(node,id_a,pk(sk_a)), ReplayLock(node), Fr(~n_b) ]
+    !Ltk(node,sk_node), !PeerKey(node,id_a,pk_a), ReplayLock(node), Fr(~n_b), Fr(~r_b) ]
   --[ CheckMiss(node,id_a,digest(m1(version,challenge,alg,id_a,slot(id_a),n_a,t_a))),
       SignB(node,id_a,
-        transcript(protocol_id,f0,base,id_a,alg,digest(pk(sk_a)),slot(id_a),n_a,t_a,
+        transcript(protocol_id,f0,base,id_a,alg,digest(pk_a),slot(id_a),n_a,t_a,
           node,alg,digest(pk(sk_node)),slot(node),~n_b),
-        sign(ct(l_resp,transcript(protocol_id,f0,base,id_a,alg,digest(pk(sk_a)),slot(id_a),n_a,t_a,
-          node,alg,digest(pk(sk_node)),slot(node),~n_b)),sk_node)),
+        sign(ct(l_resp,transcript(protocol_id,f0,base,id_a,alg,digest(pk_a),slot(id_a),n_a,t_a,
+          node,alg,digest(pk(sk_node)),slot(node),~n_b)),sk_node,~r_b)),
       ReplayInsert(node,id_a,digest(m1(version,challenge,alg,id_a,slot(id_a),n_a,t_a))),
       RecordChallenge(node,id_a,digest(m1(version,challenge,alg,id_a,slot(id_a),n_a,t_a))),
       PendingR(node,id_a,~n_b) ]->
   [ ReplayLock(node), !Seen(node,id_a,digest(m1(version,challenge,alg,id_a,slot(id_a),n_a,t_a))),
-    R_Pending(node,id_a,sk_a,~n_b,
-      transcript(protocol_id,f0,base,id_a,alg,digest(pk(sk_a)),slot(id_a),n_a,t_a,
+    R_Pending(node,id_a,pk_a,~n_b,
+      transcript(protocol_id,f0,base,id_a,alg,digest(pk_a),slot(id_a),n_a,t_a,
         node,alg,digest(pk(sk_node)),slot(node),~n_b),
-      sign(ct(l_resp,transcript(protocol_id,f0,base,id_a,alg,digest(pk(sk_a)),slot(id_a),n_a,t_a,
-        node,alg,digest(pk(sk_node)),slot(node),~n_b)),sk_node)),
+      sign(ct(l_resp,transcript(protocol_id,f0,base,id_a,alg,digest(pk_a),slot(id_a),n_a,t_a,
+        node,alg,digest(pk(sk_node)),slot(node),~n_b)),sk_node,~r_b)),
     Out(m2(version,response,alg,node,slot(node),n_a,~n_b,
-      sign(ct(l_resp,transcript(protocol_id,f0,base,id_a,alg,digest(pk(sk_a)),slot(id_a),n_a,t_a,
-        node,alg,digest(pk(sk_node)),slot(node),~n_b)),sk_node))) ]
+      sign(ct(l_resp,transcript(protocol_id,f0,base,id_a,alg,digest(pk_a),slot(id_a),n_a,t_a,
+        node,alg,digest(pk(sk_node)),slot(node),~n_b)),sk_node,~r_b))) ]
 
 rule FinishInitiator:
-  [ I_Pending(node,peer,sk_node,sk_peer,n_a,t_a),
-    In(m2(version,response,alg,peer,slot(peer),n_a,n_b,
-      sign(ct(l_resp,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-        peer,alg,digest(pk(sk_peer)),slot(peer),n_b)),sk_peer))) ]
+  [ I_Pending(node,peer,sk_node,pk_peer,n_a,t_a),
+    In(m2(version,response,alg,peer,slot(peer),n_a,n_b,sig_b)), Fr(~r_a) ]
   --[ ConsumeI(node,n_a),
+      Eq(verify(ct(l_resp,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
+        peer,alg,digest(pk_peer),slot(peer),n_b)),sig_b,pk_peer),ok),
       AcceptI(node,peer,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-        peer,alg,digest(pk(sk_peer)),slot(peer),n_b),
-        sign(ct(l_resp,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-          peer,alg,digest(pk(sk_peer)),slot(peer),n_b)),sk_peer)),
+        peer,alg,digest(pk_peer),slot(peer),n_b),sig_b),
       BeginI(node,peer,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-        peer,alg,digest(pk(sk_peer)),slot(peer),n_b),
-        sign(ct(l_resp,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-          peer,alg,digest(pk(sk_peer)),slot(peer),n_b)),sk_peer),
+        peer,alg,digest(pk_peer),slot(peer),n_b),sig_b,
         sign(ct(l_ver,<transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-          peer,alg,digest(pk(sk_peer)),slot(peer),n_b),
-          lp(sign(ct(l_resp,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-            peer,alg,digest(pk(sk_peer)),slot(peer),n_b)),sk_peer))>),sk_node)) ]->
+          peer,alg,digest(pk_peer),slot(peer),n_b),lp(sig_b)>),sk_node,~r_a)) ]->
   [ Out(m3(version,verify_message,n_b,
       sign(ct(l_ver,<transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-        peer,alg,digest(pk(sk_peer)),slot(peer),n_b),
-        lp(sign(ct(l_resp,transcript(protocol_id,f0,base,node,alg,digest(pk(sk_node)),slot(node),n_a,t_a,
-          peer,alg,digest(pk(sk_peer)),slot(peer),n_b)),sk_peer))>),sk_node))) ]
+        peer,alg,digest(pk_peer),slot(peer),n_b),lp(sig_b)>),sk_node,~r_a))) ]
 
 rule CompleteResponder:
-  [ R_Pending(node,id_a,sk_a,n_b,t,sig_b),
-    In(m3(version,verify_message,n_b,sign(ct(l_ver,<t,lp(sig_b)>),sk_a))) ]
-  --[ ConsumeR(node,n_b), AcceptR(node,id_a,t,sig_b,sign(ct(l_ver,<t,lp(sig_b)>),sk_a)) ]->
+  [ R_Pending(node,id_a,pk_a,n_b,t,sig_b),
+    In(m3(version,verify_message,n_b,sig_a)) ]
+  --[ ConsumeR(node,n_b),
+      Eq(verify(ct(l_ver,<t,lp(sig_b)>),sig_a,pk_a),ok),
+      AcceptR(node,id_a,t,sig_b,sig_a) ]->
   [ ]
 
 /* This restriction means only: a query miss saw no EARLIER insert for this
    (local node, declared identity, digest(full M1)). It is not a direct
    uniqueness axiom. The nonatomic control keeps precisely this restriction. */
+/* Setup fixa um único registro de participantes e chaves para todo traço. */
+restriction setup_occurs_once:
+  "All #i #j. Setup('A','B','C') @ #i & Setup('A','B','C') @ #j ==> #i = #j"
+
+restriction equality:
+  "All x y #i. Eq(x,y) @ #i ==> x = y"
+
 restriction check_miss_reflects_no_prior_insert:
   "All node id_a d #i. CheckMiss(node,id_a,d) @ #i ==>
      not (Ex #j. ReplayInsert(node,id_a,d) @ #j & #j < #i)"
+
+lemma executable_setup_once:
+  exists-trace "Ex #i. Setup('A','B','C') @ #i"
 
 lemma executable_honest_handshake_a_b:
   exists-trace

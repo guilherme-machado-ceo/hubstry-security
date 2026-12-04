@@ -86,6 +86,8 @@ fi
   printf 'maude_release=3.5.1\n'
   printf 'maude_source=%s\n' "$maude_url"
   printf 'maude_asset_sha256=%s\n' "$maude_sha"
+  printf 'cpu_count='; nproc
+  printf 'memory_available='; free -b | awk '/^Mem:/ {print $7}'
   printf 'installation=temporary official release archives, SHA-256 checked, extracted under mktemp\n'
 } >"$metadata_file"
 

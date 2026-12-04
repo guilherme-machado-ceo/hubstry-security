@@ -1,0 +1,8 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory HSL_Auth_v2_Nonatomic_Replay] Theory loaded
+[Theory HSL_Auth_v2_Nonatomic_Replay] Theory translated
+[Theory HSL_Auth_v2_Nonatomic_Replay] Derivation checks started
+[Theory HSL_Auth_v2_Nonatomic_Replay] Derivation checks ended
+[Theory HSL_Auth_v2_Nonatomic_Replay] Theory closed

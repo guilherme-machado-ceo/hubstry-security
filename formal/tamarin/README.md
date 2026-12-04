@@ -4,7 +4,9 @@
 
 Os modelos representam o protocolo HSL Auth v2 no modelo simbólico Dolev-Yao. Eles não verificam o código Python, o parser de bytes, ML-DSA-65 concreto, liboqs, disponibilidade, relógios, expiração, reinício ou canais laterais.
 
-O modelo principal usa estado linear (`I_Pending`, `R_Pending`, `ReplayLock`) e o registro por `digest(M1)`, em que `M1` contém versão, tipo, algoritmo, identidade declarada, slot, nonce e timestamp. O transcript contém os 14 campos definidos na especificação. O modelo usa assinaturas **determinísticas** ideais (`sign(m,sk)`). Isso preserva a verificação e os domínios `l_resp`/`l_ver`, mas não demonstra unicidade de assinaturas de ML-DSA-65 real nem modela sua aleatoriedade.
+O modelo principal usa estado linear (`I_Pending`, `R_Pending`, `ReplayLock`) e o registro por `digest(M1)`, em que `M1` contém versão, tipo, algoritmo, identidade declarada, slot, nonce e timestamp. O transcript contém os 14 campos definidos na especificação. Os três modelos usam assinatura ideal **aleatorizada** `sign(m,sk,r)` e a action `Eq(verify(m,sig,pk),ok)`, limitada pela restriction `equality`; não há `Eq` em premissas. A abstração permite assinaturas simbólicas distintas para o mesmo corpo, mas não prova SUF-CMA, maleabilidade concreta ou ML-DSA-65 computacional.
+
+A main M4 adiciona quotas globais/por identidade, `occupancy()` e rejeições locais antes de criar estado ou emitir mensagens. O Tamarin não modela essas quotas, expiração ou disponibilidade. A correspondência é apenas uma projeção DERIVED dos traços de segurança admitidos: sob configuração fixa, relógio monotônico e ausência de falha/reentrada não modelada, os ramos M4 de rejeição não adicionam aceitações.
 
 ## Requisitos e instalação temporária
 
@@ -43,6 +45,6 @@ Cada execução grava `<PREFIX>.stdout`, `<PREFIX>.stderr` e `<PREFIX>.metadata`
 
 ## Estado das evidências versionadas
 
-`main-attempt-05-executable` é uma execução válida, sem avisos de wellformedness, que encontrou um traço de handshake honesto A→B em 38 s. `main-attempt-06-all` foi encerrada pelo ambiente após 277 s (exit 137); `main-attempt-07-p1` e `main-attempt-08-p2` atingiram seus limites de 120 s. Portanto, somente a alcançabilidade indicada é OBSERVED nesta entrega; as consultas de correspondência não devem ser lidas como provas concluídas.
+As tentativas anteriores continuam preservadas. Após o saneamento M2-F-R, `r-main-02-wellformed.*`, `r-nonatomic-02-wellformed.*` e `r-noverify-02-wellformed.*` confirmam **wellformedness sem warnings** e `Setup` alcançável nos três modelos. `r-main-03-a-b.*` e `r-main-04-b-a.*` observaram handshakes honestos nos dois sentidos em 25 s e 26 s. As consultas de C e variantes de M1 excederam 90 s; os controles negativos foram encerrados com exit 137 em tentativas paralelas ou timeout em tentativa serial. Exit 137 é um impedimento observado, não diagnóstico confirmado de OOM.
 
-As primeiras versões dos controles preservadas em `results/nonatomic-attempt-01-duplicate.*` e `results/noverify-attempt-01-p2.*` documentam tentativas exploratórias. A segunda contém avisos de wellformedness, e a primeira atingiu timeout. Elas são evidência de impedimento, não de contraexemplo ou propriedade verificada. Consulte o relatório científico para a interpretação e limitações.
+Assim, a alcançabilidade A→B e B→A é OBSERVED. P1–P4, C, variantes e contraexemplos dos controles continuam inconclusivos. Consulte o relatório científico para a classificação completa.
