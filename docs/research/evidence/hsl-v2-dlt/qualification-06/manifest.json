@@ -1,0 +1,79 @@
+{
+  "argv": [
+    "/workspace/hubstry-security/lab/hsl_v2_dlt/campaign.py",
+    "--manifest",
+    "lab/hsl_v2_dlt/criteria.json",
+    "--output",
+    "/workspace/scratch/m5b/qualification-06"
+  ],
+  "backend": {
+    "algorithms": {
+      "FN-DSA-512": {
+        "available": false,
+        "backend_mechanism": "FN-DSA-512",
+        "identifier": "FN-DSA-512"
+      },
+      "HQC-128": {
+        "available": false,
+        "backend_mechanism": "HQC-128",
+        "identifier": "HQC-128"
+      },
+      "ML-DSA-65": {
+        "available": true,
+        "backend_mechanism": "ML-DSA-65",
+        "identifier": "ML-DSA-65"
+      },
+      "ML-KEM-768": {
+        "available": true,
+        "backend_mechanism": "ML-KEM-768",
+        "identifier": "ML-KEM-768"
+      },
+      "SLH-DSA-SHA2-128s": {
+        "available": true,
+        "backend_mechanism": "SLH_DSA_PURE_SHA2_128S",
+        "identifier": "SLH-DSA-SHA2-128s"
+      }
+    },
+    "liboqs_python_version": "0.16.0",
+    "oqs_version": "0.16.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python_version": "3.12.14"
+  },
+  "commit": "cd67fc6982db612f2db4ecff09657928148fd2e0",
+  "executor": "Codex",
+  "hash_method": "git show <commit>:<path>",
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_count": 3,
+    "governor": null,
+    "load": [
+      0.1904296875,
+      0.083984375,
+      0.021484375
+    ],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "liboqs_ci_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sha256": {
+    "docs/research/evidence/hsl-v2-m5a/original/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "docs/research/evidence/hsl-v2-m5a/original/hsl-v2-digital-laboratory-twin-spec-2026-12.md": "6ebab8a027e8575762baaecc22416d0f9197640eb4f3ec213d1833347b081031",
+    "docs/research/evidence/hsl-v2-m5a/original/m5a-complemento-metadados.json": "746f77ee0f080ad5890ee448160c0541531e0c1ad9a44a3fcc2b2b63c25c004b",
+    "docs/research/m5a-adendo-normativo-v1.1.md": "cc46bdeb27e3471173d06249825f7c0bedc0f4da3d9ab97e3be7cd50f1298318",
+    "docs/research/m5a-adendo-normativo-v1.md": "0406a5338c20c53d62606109abaa2652e8641669cf0aefdcea87820de0a3212c",
+    "hsl/hsl_auth_v2.py": "80c41a7b477a8ca293917e8aa42991525218d535cd5cd2911c4edc4c137d51aa",
+    "lab/hsl_v2_dlt/__init__.py": "eca467629feaeb204c9081d1e98e714a3b6684de1629d0aceaaff481de365365",
+    "lab/hsl_v2_dlt/analyze.py": "63e5420c06c0af887fc9edcdca9ba829976ab614b6d9ea5ca34a8c4d9d6a23aa",
+    "lab/hsl_v2_dlt/campaign.py": "7ac2dc882027285d25ce2a7ef8a436d7ffce398f87e20eea42f35a0407882ef8",
+    "lab/hsl_v2_dlt/criteria.json": "d17cc0eb8fe3407b0dc50440cf04767165a76fa6a1992517d9bc0f91c3f80cf7",
+    "lab/hsl_v2_dlt/envelope.py": "1264ce2ce73e44b36570bab7cf0c4411222f62ce9e86a510ec1ef959635c17bc",
+    "lab/hsl_v2_dlt/events.py": "f0904e13f657fd8b3aa4a8baea4dd8abfadab2b80720a5baec05db565ef132f6",
+    "lab/hsl_v2_dlt/keys.py": "fe82e635a409bf2de654f883517aef1f11b144cbece0a4b7442f97782a8270fc",
+    "lab/hsl_v2_dlt/node.py": "ffcba8df8398cf4332a9a8efdd276068007fae3d1cbd878bc2e5b25b4241b16d",
+    "lab/hsl_v2_dlt/provenance.py": "7a13d91aafecd65f148022d201760bdffd10f328a6d5c5c9bd013419057547fa",
+    "lab/hsl_v2_dlt/proxy.py": "3ee25c3c95415d566e3f29da5259e37094c06ea2659e2c95b63878401fbe50d2"
+  },
+  "status": "ready",
+  "utc_end": "2026-12-04T20:10:21.804872+00:00",
+  "utc_start": "2026-12-04T20:10:19.272469+00:00"
+}

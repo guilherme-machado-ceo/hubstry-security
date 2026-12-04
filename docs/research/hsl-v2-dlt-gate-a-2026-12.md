@@ -48,3 +48,9 @@ python -m lab.hsl_v2_dlt.analyze --evidence /tmp/hsl-dlt-record
 O script de campanha inicia somente os cenários legítimos declarados no commit. Os testes de envelope e do analisador não importam o backend. As amostras individuais em `metrics.csv` são latências observadas no host do laboratório, sem critério de desempenho. O manifesto de cada execução documenta o comando com ambiente e datas. [Campanha 01](evidence/hsl-v2-dlt/qualification-01/) · [Campanha 02](evidence/hsl-v2-dlt/qualification-02/) · [Backend ausente](evidence/hsl-v2-dlt/backend-absent/)
 
 A análise é limitada à instrumentação descrita. A avaliação do Gate A permanece pendente até os controles reais restantes e a revisão independente. Nenhuma classificação TRL decorre destes ensaios.
+
+## Reexecução após revisão de código
+
+O primeiro CodeScene sinalizou a complexidade da classificação de veredictos e o número de argumentos do relay. A revisão separou o tratamento de timeout, a ordenação por processo e a decisão por sessão, e reduziu os argumentos do relay. O CodeScene aprovou os três gates no commit `cd67fc6982db612f2db4ecff09657928148fd2e0`. O ambiente não disponibilizou MCP ou CLI local para o CodeScene. [Primeiro check](https://codescene.io/projects/88632/delta/results/8745339) · [Check após revisão](https://codescene.io/projects/88632/delta/results/8745369)
+
+As reexecuções 05 e 06 usaram o código desse commit e o mesmo `criteria.json` pré-registrado. Ambas repetiram os três PASS e a reanálise reproduziu o mesmo SHA-256 de veredictos. Os arquivos brutos de 01 e 02 permanecem como evidência da revisão inicial. [Reexecução 05](evidence/hsl-v2-dlt/qualification-05/) · [Reexecução 06](evidence/hsl-v2-dlt/qualification-06/)
