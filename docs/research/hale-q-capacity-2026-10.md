@@ -109,6 +109,4 @@ Para `n ≥ 4` par, referência e equatorial empatam no acerto médio ótimo, e 
 
 A igualdade física dos endereços `n/4` e `3n/4` quando `4|n` ocorre na codificação de referência. A equatorial é injetiva na grade e os 64 estados da base computacional do lattice continuam ortogonais. Esses resultados são matemáticos e numéricos, com simulações locais em CPU.
 
-[Implementação](../../quantum/optimal_discrimination.py) · [Evidências e reprodução](evidence/hale-q-q1/validation/reproduction.md)
-
-A edição científica revisada e a autenticação da evidência binária da Q1 aguardam o recebimento dos dois originais.
+[Edição científica revisada](hale-q-optimal-discrimination-2026-12.md) · [Implementação](../../quantum/optimal_discrimination.py) · [Evidências e reprodução](evidence/hale-q-q1/validation/reproduction.md)

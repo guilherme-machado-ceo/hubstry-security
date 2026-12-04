@@ -1,0 +1,92 @@
+{
+  "data_utc": "2026-12-04T18:47:13.921414+00:00",
+  "modelo": "claude-opus-5-5",
+  "sha_corpus": "787631f05420d1a587b9e9be90c332c2fdc59cd6",
+  "stop_reason": "end_turn",
+  "marcador_final_presente": true,
+  "documento_promovido": true,
+  "arquivo_resultado": "hale-q-optimal-discrimination-2026-12.md",
+  "sha256_resultado": "21d633317436126af224e293b7e1db70bb32afc366decaa394d389ffaa1d178a",
+  "sha256_prompt": "fd3b2c0510441c6c138fff1881780277d045ce7c9b205911a79663cfc95e7ab8",
+  "tokens_entrada": 45622,
+  "tokens_saida": 36606,
+  "custo_maximo_estimado_usd": 1.4625,
+  "custo_efetivo_estimado_usd": 0.9146,
+  "corpus": [
+    {
+      "path": "quantum/README.md",
+      "sha256_blob": "d48f6d317e672dca79f507d003f06187df4a70feebc0457008cb60d817094089",
+      "bytes": 5745
+    },
+    {
+      "path": "quantum/harmonic_state.py",
+      "sha256_blob": "6d711e60b2c5aa28b166f36a0108070db5d08236ceb144fa07de1b35f81bedaa",
+      "bytes": 2582
+    },
+    {
+      "path": "quantum/encoding_compare.py",
+      "sha256_blob": "f1258ad89612677ef263ccfacee53fc75064de7c1009047f6c141ec4c8289199",
+      "bytes": 7517
+    },
+    {
+      "path": "quantum/capacity.py",
+      "sha256_blob": "2030f4894cf2e2a1dbaf1016fbdde819d2cea8d2cc2133cbcaf968c1da272b77",
+      "bytes": 7940
+    },
+    {
+      "path": "quantum/lattice64.py",
+      "sha256_blob": "d45e790537f896433c500c5c19efd9df29a22a8ee39d78466caf44a8eb3649f5",
+      "bytes": 5102
+    },
+    {
+      "path": "quantum/quantizer_composition.py",
+      "sha256_blob": "8ce62ed2f3cdf214ec793998b1ec8bf9e79cc64ffd0020ed24b48edc86286c90",
+      "bytes": 10633
+    },
+    {
+      "path": "tests/test_capacity.py",
+      "sha256_blob": "e6dcf3c01ecdeb095c0344169a15a07260b415285a52280445ada8d3cecc58a7",
+      "bytes": 4860
+    },
+    {
+      "path": "tests/test_encoding.py",
+      "sha256_blob": "cd9828e45d3c83f3ba857986f322a560804ec9422a1cdf1ea82a250648aeeba7",
+      "bytes": 4355
+    },
+    {
+      "path": "tests/test_lattice64.py",
+      "sha256_blob": "c7b471e32e44196be420b119b5a3b520c5d6fda5e3f4f691c26636ac130db33b",
+      "bytes": 3179
+    },
+    {
+      "path": "docs/research/pr1-quantum-encoding.md",
+      "sha256_blob": "2940320cc26d18225361b575bf750a966784b88f4b1cd47fb8c0033997a61dde",
+      "bytes": 5082
+    },
+    {
+      "path": "docs/research/hale-q-capacity-2026-10.md",
+      "sha256_blob": "bd06c6af17d601c5a682fb2f8847e15631657ea933ed43cf64b5747be11ffd80",
+      "bytes": 6165
+    },
+    {
+      "path": "docs/research/quantizer-composition-2026-10.md",
+      "sha256_blob": "3df6b9f5825a3c7e1a9d8e17c1229e18fc94ded4191b9f2ebebe58e308dacc2a",
+      "bytes": 8662
+    },
+    {
+      "path": "docs/research/hale-audit.md",
+      "sha256_blob": "6fe9f56dd77465f4632f5b92ad6719760a4238b7394372d71d3d84d6719d5d73",
+      "bytes": 3229
+    },
+    {
+      "path": "docs/IP.md",
+      "sha256_blob": "5904c93a85d3a2edb79f51bfb782b01e6e7a002f37bffa9395f906139cd50154",
+      "bytes": 9259
+    },
+    {
+      "path": "formal/lean/STATE.json",
+      "sha256_blob": "d6d62d7da74b5f0b390404ff5b62e47fc24fa0ddd828da46024bc51cb2366250",
+      "bytes": 6427
+    }
+  ]
+}

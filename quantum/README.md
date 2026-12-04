@@ -155,3 +155,4 @@ The optional CVXPY validator solves an unrestricted primal SDP, an
 independent dual SDP and a complementary Bloch-ball SOCP on CPU.
 [Capacity update](../docs/research/hale-q-capacity-2026-10.md#atualização-q1b--2026-12-04)
 · [Validation and reproduction](../docs/research/evidence/hale-q-q1/validation/reproduction.md)
+[Revised report](../docs/research/hale-q-optimal-discrimination-2026-12.md).

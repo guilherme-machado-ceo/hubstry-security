@@ -4,7 +4,7 @@
 
 **Ferramentas utilizadas:** modelos de linguagem empregados como instrumentos de assistência à investigação matemática, geração de código e revisão — ChatGPT (OpenAI), Claude (Anthropic, via Messages API e chat) e Codex (OpenAI) — sob direção do pesquisador principal.
 
-O enunciado e a fórmula candidata para Q1b foram fornecidos no roteiro do pesquisador. Codex derivou abaixo os certificados usados na implementação e executou os testes e as otimizações. O roteiro atribui a investigação predecessora à missão Q1 via Anthropic Messages API. A procedência detalhada da fórmula e das demonstrações originais, a revisão humana e a originalidade bibliográfica permanecem pendentes. Este registro experimental tem origem independente dos arquivos originais da Q1, que estão ausentes. A edição revisada, a inspeção dos metadados e a comparação binária de hashes aguardam os dois arquivos.
+O cabeçalho original atribui a fórmula candidata à derivação preliminar do ChatGPT. Claude produziu o relatório predecessor via Anthropic Messages API. Codex implementou os certificados abaixo, executou os testes e as otimizações e incorporou as correções à edição científica. A revisão humana final e a originalidade bibliográfica permanecem pendentes. O SHA-256 do relatório original coincide com `sha256_resultado` nos metadados. Ambos os arquivos foram preservados com CRLF e sem BOM. [Edição revisada](../../../hale-q-optimal-discrimination-2026-12.md) · [Originais](../original/)
 
 ## Base e método
 
@@ -16,7 +16,7 @@ Para os três pontos de contato, tome `u_k=(b_k−c)/R` e `M_k=α_k(I+u_k·σ)/2
 
 **DERIVED · SRM.** Para `n≥3`, a média das densidades é `I/2+σ_y/4`. A probabilidade individual da SRM é `(A+B y_k)²/n`, com `A=1+1/√3` e `B=1/√3−1`. A média de `y_k` é `1/2`. A de `y_k²` é `3/8`, exceto em `n=4`, quando vale `1/2`. Isso dá a expressão geral e a exceção implementadas. Como `y_k∈[0,1]`, o mínimo da SRM é pelo menos `4/(3n)`. Esse é um limite inferior para a recuperabilidade minimax, cujo ótimo ficou fora do ensaio. [Registro histórico e comparação de critérios](../../../hale-q-capacity-2026-10.md)
 
-## Controles de Q1b enquanto a edição aguarda os originais
+## Controles e correções Q1b
 
 | Revisão | Evidência nesta entrega parcial |
 |---|---|
@@ -27,7 +27,7 @@ Para os três pontos de contato, tome `u_k=(b_k−c)/R` e `M_k=α_k(I+u_k·σ)/2
 | R05 | A identidade vale em ângulos reais. O teste distingue a grade ímpar de pontos da curva contínua fora da bola. |
 | R06 | Colisão na referência, injetividade equatorial e ortogonalidade da base do lattice verificadas separadamente. |
 | R07 | Acerto médio ótimo, acerto SRM, Holevo, informação acessível, fidelidade, recuperabilidade individual e minimax ficam distintos no registro. |
-| R08 | O certificado de três endereços usa `(14/15,8/15,8/15)`, `c=(0,2/5,1/5)` e `R=2/√5`. A auditoria da bibliografia do original aguarda o insumo. |
+| R08 | O certificado de três endereços usa `(14/15,8/15,8/15)`, `c=(0,2/5,1/5)` e `R=2/√5`. A edição revisada registra três referências com metadados conferidos. A originalidade bibliográfica permanece pendente. |
 
 ## Tolerâncias e resultados numéricos
 

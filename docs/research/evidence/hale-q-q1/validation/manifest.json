@@ -2,14 +2,22 @@
   "q1_corpus_commit": "787631f05420d1a587b9e9be90c332c2fdc59cd6",
   "q1b_base_commit": "4cae5c7b0ce6abf4b4359587ab0ecc7c4fba626e",
   "originals": {
-    "status": "unavailable",
-    "required": [
-      "hale-q-optimal-discrimination-2026-12.md",
-      "q1-metadados.json"
-    ],
-    "sha256": null,
-    "declared_sha256_resultado": null,
-    "revised_document_sha256": null
+    "status": "byte-for-byte verified",
+    "sha256": {
+      "hale-q-optimal-discrimination-2026-12.md": "21d633317436126af224e293b7e1db70bb32afc366decaa394d389ffaa1d178a",
+      "q1-metadados.json": "590a7e1eec6bf574441bfce81ac3d761a761599b17a034fc6dab58e0cf542b07"
+    },
+    "declared_sha256_resultado": "21d633317436126af224e293b7e1db70bb32afc366decaa394d389ffaa1d178a",
+    "revised_document_sha256": "08518fe3f1325ab4a963c6db39b489d1cc6bd92ed13c4dfe2a99e2be153d739d",
+    "line_endings": "CRLF",
+    "utf8_bom_present": false,
+    "git_attributes": {
+      "text": "unset",
+      "filter": "unspecified",
+      "working-tree-encoding": "unspecified",
+      "ident": "unspecified",
+      "eol": "unspecified"
+    }
   },
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "python": "3.12.14",
@@ -82,11 +90,15 @@
     "quantum/optimal_discrimination.py": "7989de59576ef4ccb3b8c8f19ed695a113197d6c4e514c64e0f5399b2db34751",
     "quantum/validate_optimal_discrimination.py": "28cb82ed50c1d17a2fe56a160268edd2d3008cbabcd24d3764576fb13738b088",
     "tests/test_optimal_discrimination.py": "2096f938602165c27024fc5538636bfa59e60ab9f1ef5e244e047c77ed246a0e",
-    "quantum/README.md": "c4c19895f3f7a8ecac3aedd9214de745c50b405163de60241f5a03df0eba8aea",
-    "docs/research/hale-q-capacity-2026-10.md": "f188fbac93b473827c8f15119b54a72bc9a9883e92904182fd9d4f456917f04d",
+    "quantum/README.md": "8f2c63857b586b7fcd7d4c5b47ba6bcbe7bea2b139ed6cd3ac314dd0c69463b7",
+    "docs/research/hale-q-capacity-2026-10.md": "6126b2f5701014d7fd02993a498978ff66f06812a89cfa312fad391afc74de2c",
     "docs/research/evidence/hale-q-q1/validation/certificates.json": "54029f26cbe337365c91966f14feb3ec2a0bbfeebf6b0f6a76ff9c728b386034",
     "docs/research/evidence/hale-q-q1/validation/sdp-results.json": "3571965bf2517daf99225fe4316e396eb07e5bbd40efd99af717676f424fe2ca",
     "docs/research/evidence/hale-q-q1/validation/run.log": "7c0a93f014c697c44b65efccba13c4bc30f4583330456f5ee358a994ccb5dd58",
-    "docs/research/evidence/hale-q-q1/validation/reproduction.md": "bb2aba903518cc0de489d8be37236f778fcc8f07d73d89a9615027a630396c2f"
+    "docs/research/evidence/hale-q-q1/validation/reproduction.md": "a161c486de23f7ff50c3cafa3e376f4698cbc7ef6cffdba4af16313cac138e8e",
+    "docs/research/evidence/hale-q-q1/original/hale-q-optimal-discrimination-2026-12.md": "21d633317436126af224e293b7e1db70bb32afc366decaa394d389ffaa1d178a",
+    "docs/research/evidence/hale-q-q1/original/q1-metadados.json": "590a7e1eec6bf574441bfce81ac3d761a761599b17a034fc6dab58e0cf542b07",
+    "docs/research/hale-q-optimal-discrimination-2026-12.md": "08518fe3f1325ab4a963c6db39b489d1cc6bd92ed13c4dfe2a99e2be153d739d",
+    "docs/research/evidence/hale-q-q1/original/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   }
 }
