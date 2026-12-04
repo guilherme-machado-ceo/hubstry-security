@@ -1,0 +1,11 @@
+model=formal/tamarin/hsl_auth_v2.spthy
+model_sha256=20bfc1ae06784ddda30400bda87fd044a697a24edf81255177ab995f78bd2e53
+command=tamarin-prover --prove=executable_honest_handshake_a_b hsl_auth_v2.spthy
+wall_limit_seconds=120
+verifier_exit_code=1
+elapsed_seconds=0
+tamarin_release=1.12.0
+maude_release=3.5.1
+tamarin_asset_sha256=201be06f469e47cff554df6ca93db8366fc2c69d70c61fcbd1370a1074b469c6
+maude_asset_sha256=72ed1ca87e3b3d0dfc6ee1436baf154bf04c45ff97d521bec040c5e8dfc8f92c
+timeout=no

@@ -1,0 +1,603 @@
+theory HSL_Auth_v2
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: alg/0, bad_signature/0, base/0, challenge/0, ct/2, digest/1,
+           f0/0, fst/1, l_resp/0, l_ver/0, lp/1, m1/7, m1_1/1, m1_2/1, m1_3/1,
+           m1_4/1, m1_5/1, m1_6/1, m1_7/1, m2/8, m2_1/1, m2_2/1, m2_3/1, m2_4/1,
+           m2_5/1, m2_6/1, m2_7/1, m2_8/1, m3/4, m3_1/1, m3_2/1, m3_3/1, m3_4/1,
+           ok/0, pair/2, pk/1, protocol_id/0, response/0, sign/3, slot/1, snd/1,
+           transcript/14, verify/3, verify_message/0, version/0
+equations:
+    fst(<x.1, x.2>) = x.1,
+    m1_1(m1(x1, x2, x3, x4, x5, x6, x7)) = x1,
+    m1_2(m1(x1, x2, x3, x4, x5, x6, x7)) = x2,
+    m1_3(m1(x1, x2, x3, x4, x5, x6, x7)) = x3,
+    m1_4(m1(x1, x2, x3, x4, x5, x6, x7)) = x4,
+    m1_5(m1(x1, x2, x3, x4, x5, x6, x7)) = x5,
+    m1_6(m1(x1, x2, x3, x4, x5, x6, x7)) = x6,
+    m1_7(m1(x1, x2, x3, x4, x5, x6, x7)) = x7,
+    m2_1(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x1,
+    m2_2(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x2,
+    m2_3(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x3,
+    m2_4(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x4,
+    m2_5(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x5,
+    m2_6(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x6,
+    m2_7(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x7,
+    m2_8(m2(x1, x2, x3, x4, x5, x6, x7, x8)) = x8,
+    m3_1(m3(x1, x2, x3, x4)) = x1,
+    m3_2(m3(x1, x2, x3, x4)) = x2,
+    m3_3(m3(x1, x2, x3, x4)) = x3,
+    m3_4(m3(x1, x2, x3, x4)) = x4,
+    snd(<x.1, x.2>) = x.2,
+    verify(m, sign(m, sk, r), pk(sk)) = ok
+
+rule (modulo E) Setup:
+   [ Fr( ~sk_a ), Fr( ~sk_b ), Fr( ~sk_c ) ]
+  --[ Setup( 'A', 'B', 'C' ) ]->
+   [
+   !Ltk( 'A', ~sk_a ), !Ltk( 'B', ~sk_b ), !PeerKey( 'A', 'B', pk(~sk_b) ),
+   !PeerKey( 'B', 'A', pk(~sk_a) ), !PeerKey( 'A', 'C', pk(~sk_c) ),
+   !PeerKey( 'B', 'C', pk(~sk_c) ), ReplayLock( 'A' ), ReplayLock( 'B' ),
+   Out( <'A', pk(~sk_a)> ), Out( <'B', pk(~sk_b)> ),
+   Out( <'C', pk(~sk_c)> ), Out( ~sk_c ), Out( bad_signature )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Initiate:
+   [
+   !Ltk( node, sk_node ), !PeerKey( node, peer, pk_peer ), Fr( ~n_a ),
+   Fr( ~t_a )
+   ]
+  --[
+  PendingI( node, peer, ~n_a ),
+  SendM1( node, peer,
+          m1(version, challenge, alg, node, slot(node), ~n_a, ~t_a)
+  )
+  ]->
+   [
+   I_Pending( node, peer, sk_node, pk_peer, ~n_a, ~t_a ),
+   Out( m1(version, challenge, alg, node, slot(node), ~n_a, ~t_a) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) M1VariantsSameNonce:
+   [ Fr( ~n_a ), Fr( ~t_1 ), Fr( ~t_2 ) ]
+  --[ M1VariantsSameNonce( 'A', ~n_a, ~t_1, ~t_2 ) ]->
+   [
+   Out( m1(version, challenge, alg, 'A', slot('A'), ~n_a, ~t_1) ),
+   Out( m1(version, challenge, alg, 'A', slot('A'), ~n_a, ~t_2) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) RespondAtomic:
+   [
+   In( m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a) ),
+   !Ltk( node, sk_node ), !PeerKey( node, id_a, pk_a ), ReplayLock( node ),
+   Fr( ~n_b ), Fr( ~r_b )
+   ]
+  --[
+  CheckMiss( node, id_a,
+             digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))
+  ),
+  SignB( node, id_a,
+         transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a),
+                    n_a, t_a, node, alg, digest(pk(sk_node)), slot(node), ~n_b),
+         sign(ct(l_resp,
+                 transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a),
+                            n_a, t_a, node, alg, digest(pk(sk_node)), slot(node), ~n_b)),
+              sk_node, ~r_b)
+  ),
+  ReplayInsert( node, id_a,
+                digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))
+  ),
+  RecordChallenge( node, id_a,
+                   digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))
+  ),
+  PendingR( node, id_a, ~n_b )
+  ]->
+   [
+   ReplayLock( node ),
+   !Seen( node, id_a,
+          digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))
+   ),
+   R_Pending( node, id_a, pk_a, ~n_b,
+              transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a),
+                         n_a, t_a, node, alg, digest(pk(sk_node)), slot(node), ~n_b),
+              sign(ct(l_resp,
+                      transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a),
+                                 n_a, t_a, node, alg, digest(pk(sk_node)), slot(node), ~n_b)),
+                   sk_node, ~r_b)
+   ),
+   Out( m2(version, response, alg, node, slot(node), n_a, ~n_b,
+           sign(ct(l_resp,
+                   transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a),
+                              n_a, t_a, node, alg, digest(pk(sk_node)), slot(node), ~n_b)),
+                sk_node, ~r_b))
+   )
+   ]
+
+  // loop breaker: [3]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) FinishInitiator:
+   [
+   I_Pending( node, peer, sk_node, pk_peer, n_a, t_a ),
+   In( m2(version, response, alg, peer, slot(peer), n_a, n_b, sig_b) ),
+   Fr( ~r_a )
+   ]
+  --[
+  ConsumeI( node, n_a ),
+  Eq( verify(ct(l_resp,
+                transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                           slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b)),
+             sig_b, pk_peer),
+      ok
+  ),
+  AcceptI( node, peer,
+           transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                      slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b),
+           sig_b
+  ),
+  BeginI( node, peer,
+          transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                     slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b),
+          sig_b,
+          sign(ct(l_ver,
+                  <
+                   transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                              slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b), 
+                   lp(sig_b)>),
+               sk_node, ~r_a)
+  )
+  ]->
+   [
+   Out( m3(version, verify_message, n_b,
+           sign(ct(l_ver,
+                   <
+                    transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                               slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b), 
+                    lp(sig_b)>),
+                sk_node, ~r_a))
+   )
+   ]
+
+  /*
+  rule (modulo AC) FinishInitiator:
+     [
+     I_Pending( node, peer, sk_node, pk_peer, n_a, t_a ),
+     In( m2(version, response, alg, peer, slot(peer), n_a, n_b, sig_b) ),
+     Fr( ~r_a )
+     ]
+    --[
+    ConsumeI( node, n_a ), Eq( z, ok ),
+    AcceptI( node, peer,
+             transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                        slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b),
+             sig_b
+    ),
+    BeginI( node, peer,
+            transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                       slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b),
+            sig_b,
+            sign(ct(l_ver,
+                    <
+                     transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                                slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b), 
+                     lp(sig_b)>),
+                 sk_node, ~r_a)
+    )
+    ]->
+     [
+     Out( m3(version, verify_message, n_b,
+             sign(ct(l_ver,
+                     <
+                      transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)),
+                                 slot(node), n_a, t_a, peer, alg, digest(pk_peer), slot(peer), n_b), 
+                      lp(sig_b)>),
+                  sk_node, ~r_a))
+     )
+     ]
+    variants (modulo AC)
+    1. n_a   = n_a.11
+       n_b   = n_b.11
+       node  = node.11
+       peer  = peer.11
+       pk_peer
+             = pk_peer.11
+       sig_b = sig_b.11
+       sk_node
+             = sk_node.11
+       t_a   = t_a.11
+       z     = verify(ct(l_resp,
+                         transcript(protocol_id, f0, base, node.11, alg, digest(pk(sk_node.11)),
+                                    slot(node.11), n_a.11, t_a.11, peer.11, alg, digest(pk_peer.11),
+                                    slot(peer.11), n_b.11)),
+                      sig_b.11, pk_peer.11)
+    
+    2. n_a   = x.11
+       n_b   = x.12
+       node  = x.13
+       peer  = x.14
+       pk_peer
+             = pk(x.15)
+       sig_b = sign(ct(l_resp,
+                       transcript(protocol_id, f0, base, x.13, alg, digest(pk(x.16)),
+                                  slot(x.13), x.11, x.17, x.14, alg, digest(pk(x.15)), slot(x.14), x.12)),
+                    x.15, x.18)
+       sk_node
+             = x.16
+       t_a   = x.17
+       z     = ok
+  */
+
+rule (modulo E) CompleteResponder:
+   [
+   R_Pending( node, id_a, pk_a, n_b, t, sig_b ),
+   In( m3(version, verify_message, n_b, sig_a) )
+   ]
+  --[
+  ConsumeR( node, n_b ),
+  Eq( verify(ct(l_ver, <t, lp(sig_b)>), sig_a, pk_a), ok ),
+  AcceptR( node, id_a, t, sig_b, sig_a )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) CompleteResponder:
+     [
+     R_Pending( node, id_a, pk_a, n_b, t, sig_b ),
+     In( m3(version, verify_message, n_b, sig_a) )
+     ]
+    --[
+    ConsumeR( node, n_b ), Eq( z, ok ),
+    AcceptR( node, id_a, t, sig_b, sig_a )
+    ]->
+     [ ]
+    variants (modulo AC)
+    1. pk_a  = pk_a.9
+       sig_a = sig_a.9
+       sig_b = sig_b.9
+       t     = t.9
+       z     = verify(ct(l_ver, <t.9, lp(sig_b.9)>), sig_a.9, pk_a.9)
+    
+    2. pk_a  = pk(x.9)
+       sig_a = sign(ct(l_ver, <x.10, lp(x.11)>), x.9, x.12)
+       sig_b = x.11
+       t     = x.10
+       z     = ok
+  */
+
+restriction setup_occurs_once:
+  "∀ #i #j.
+    ((Setup( 'A', 'B', 'C' ) @ #i) ∧ (Setup( 'A', 'B', 'C' ) @ #j)) ⇒
+    (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j.
+    ((Setup( 'A', 'B', 'C' ) @ #i) ∧ (Setup( 'A', 'B', 'C' ) @ #j)) ⇒
+    (#i = #j)"
+  */
+
+restriction equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction check_miss_reflects_no_prior_insert:
+  "∀ node id_a d #i.
+    (CheckMiss( node, id_a, d ) @ #i) ⇒
+    (¬(∃ #j. (ReplayInsert( node, id_a, d ) @ #j) ∧ (#j < #i)))"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ node id_a d #i.
+    (CheckMiss( node, id_a, d ) @ #i) ⇒
+    (¬(∃ #j. (ReplayInsert( node, id_a, d ) @ #j) ∧ (#j < #i)))"
+  */
+
+lemma executable_setup_once:
+  exists-trace "∃ #i. Setup( 'A', 'B', 'C' ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ #i. (Setup( 'A', 'B', 'C' ) @ #i)"
+*/
+by sorry
+
+lemma executable_honest_handshake_a_b:
+  exists-trace
+  "∃ t sig_b sig_a #i #j.
+    (AcceptI( 'A', 'B', t, sig_b ) @ #i) ∧
+    (AcceptR( 'B', 'A', t, sig_b, sig_a ) @ #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ t sig_b sig_a #i #j.
+  (AcceptI( 'A', 'B', t, sig_b ) @ #i) ∧
+  (AcceptR( 'B', 'A', t, sig_b, sig_a ) @ #j)"
+*/
+by sorry
+
+lemma executable_honest_handshake_b_a:
+  exists-trace
+  "∃ t sig_b sig_a #i #j.
+    (AcceptI( 'B', 'A', t, sig_b ) @ #i) ∧
+    (AcceptR( 'A', 'B', t, sig_b, sig_a ) @ #j)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ t sig_b sig_a #i #j.
+  (AcceptI( 'B', 'A', t, sig_b ) @ #i) ∧
+  (AcceptR( 'A', 'B', t, sig_b, sig_a ) @ #j)"
+*/
+by sorry
+
+lemma executable_initiator_acceptance:
+  exists-trace "∃ t sig_b #i. AcceptI( 'A', 'B', t, sig_b ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ t sig_b #i. (AcceptI( 'A', 'B', t, sig_b ) @ #i)"
+*/
+by sorry
+
+lemma executable_responder_acceptance:
+  exists-trace
+  "∃ t sig_b sig_a #i. AcceptR( 'B', 'A', t, sig_b, sig_a ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ t sig_b sig_a #i. (AcceptR( 'B', 'A', t, sig_b, sig_a ) @ #i)"
+*/
+by sorry
+
+lemma executable_session_with_registered_c:
+  exists-trace "∃ t sig_b #i. AcceptI( 'A', 'C', t, sig_b ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ t sig_b #i. (AcceptI( 'A', 'C', t, sig_b ) @ #i)"
+*/
+by sorry
+
+lemma variants_same_nonce_have_distinct_m1_digests:
+  exists-trace
+  "∃ n t1 t2 d1 d2 #i #j #k.
+    (((M1VariantsSameNonce( 'A', n, t1, t2 ) @ #i) ∧
+      (ReplayInsert( 'B', 'A', d1 ) @ #j)) ∧
+     (ReplayInsert( 'B', 'A', d2 ) @ #k)) ∧
+    (¬(d1 = d2))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ n t1 t2 d1 d2 #i #j #k.
+  (M1VariantsSameNonce( 'A', n, t1, t2 ) @ #i) ∧
+  (ReplayInsert( 'B', 'A', d1 ) @ #j) ∧
+  (ReplayInsert( 'B', 'A', d2 ) @ #k)
+ ∧
+  ¬(d1 = d2)"
+*/
+by sorry
+
+lemma p1_a_accepts_only_corresponding_b:
+  all-traces
+  "∀ t sig_b #i.
+    (AcceptI( 'A', 'B', t, sig_b ) @ #i) ⇒
+    (∃ #j. (SignB( 'B', 'A', t, sig_b ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ t sig_b #i.
+  (AcceptI( 'A', 'B', t, sig_b ) @ #i)
+ ∧
+  ∀ #j. (SignB( 'B', 'A', t, sig_b ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma p1_b_accepts_only_corresponding_a:
+  all-traces
+  "∀ t sig_b #i.
+    (AcceptI( 'B', 'A', t, sig_b ) @ #i) ⇒
+    (∃ #j. (SignB( 'A', 'B', t, sig_b ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ t sig_b #i.
+  (AcceptI( 'B', 'A', t, sig_b ) @ #i)
+ ∧
+  ∀ #j. (SignB( 'A', 'B', t, sig_b ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma p1_initiator_acceptance_is_injective:
+  all-traces
+  "∀ node peer t sig_b #i #j.
+    ((AcceptI( node, peer, t, sig_b ) @ #i) ∧
+     (AcceptI( node, peer, t, sig_b ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node peer t sig_b #i #j.
+  (AcceptI( node, peer, t, sig_b ) @ #i) ∧
+  (AcceptI( node, peer, t, sig_b ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+by sorry
+
+lemma p2_b_accepts_only_corresponding_a:
+  all-traces
+  "∀ t sig_b sig_a #i.
+    (AcceptR( 'B', 'A', t, sig_b, sig_a ) @ #i) ⇒
+    (∃ #j. (BeginI( 'A', 'B', t, sig_b, sig_a ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ t sig_b sig_a #i.
+  (AcceptR( 'B', 'A', t, sig_b, sig_a ) @ #i)
+ ∧
+  ∀ #j. (BeginI( 'A', 'B', t, sig_b, sig_a ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma p2_a_accepts_only_corresponding_b:
+  all-traces
+  "∀ t sig_b sig_a #i.
+    (AcceptR( 'A', 'B', t, sig_b, sig_a ) @ #i) ⇒
+    (∃ #j. (BeginI( 'B', 'A', t, sig_b, sig_a ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ t sig_b sig_a #i.
+  (AcceptR( 'A', 'B', t, sig_b, sig_a ) @ #i)
+ ∧
+  ∀ #j. (BeginI( 'B', 'A', t, sig_b, sig_a ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma p2_responder_acceptance_is_injective:
+  all-traces
+  "∀ node peer t sig_b sig_a #i #j.
+    ((AcceptR( node, peer, t, sig_b, sig_a ) @ #i) ∧
+     (AcceptR( node, peer, t, sig_b, sig_a ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node peer t sig_b sig_a #i #j.
+  (AcceptR( node, peer, t, sig_b, sig_a ) @ #i) ∧
+  (AcceptR( node, peer, t, sig_b, sig_a ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+by sorry
+
+lemma p3_response_signature_cannot_be_accepted_as_verify:
+  all-traces
+  "¬(∃ node peer t sig_b #i #j.
+      (SignB( node, peer, t, sig_b ) @ #i) ∧
+      (AcceptR( node, peer, t, sig_b, sig_b ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node peer t sig_b #i #j.
+  (SignB( node, peer, t, sig_b ) @ #i) ∧
+  (AcceptR( node, peer, t, sig_b, sig_b ) @ #j)"
+*/
+by sorry
+
+lemma p3_verify_signature_cannot_be_accepted_as_response:
+  all-traces
+  "¬(∃ node peer t sig_b sig_a #i #j.
+      (BeginI( node, peer, t, sig_b, sig_a ) @ #i) ∧
+      (AcceptI( node, peer, t, sig_a ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node peer t sig_b sig_a #i #j.
+  (BeginI( node, peer, t, sig_b, sig_a ) @ #i) ∧
+  (AcceptI( node, peer, t, sig_a ) @ #j)"
+*/
+by sorry
+
+lemma p3_no_self_peer_record:
+  all-traces "¬(∃ node d #i. RecordChallenge( node, node, d ) @ #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node d #i. (RecordChallenge( node, node, d ) @ #i)"
+*/
+by sorry
+
+lemma p3_no_self_peer_initiator_acceptance:
+  all-traces "¬(∃ node t sig_b #i. AcceptI( node, node, t, sig_b ) @ #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node t sig_b #i. (AcceptI( node, node, t, sig_b ) @ #i)"
+*/
+by sorry
+
+lemma p4_initiator_pending_consumed_once:
+  all-traces
+  "∀ node n #i #j.
+    ((ConsumeI( node, n ) @ #i) ∧ (ConsumeI( node, n ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node n #i #j.
+  (ConsumeI( node, n ) @ #i) ∧ (ConsumeI( node, n ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma p4_responder_pending_consumed_once:
+  all-traces
+  "∀ node n #i #j.
+    ((ConsumeR( node, n ) @ #i) ∧ (ConsumeR( node, n ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node n #i #j.
+  (ConsumeR( node, n ) @ #i) ∧ (ConsumeR( node, n ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma p4_replay_registration_unique:
+  all-traces
+  "∀ node id_a d #i #j.
+    ((ReplayInsert( node, id_a, d ) @ #i) ∧
+     (ReplayInsert( node, id_a, d ) @ #j)) ⇒
+    (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ node id_a d #i #j.
+  (ReplayInsert( node, id_a, d ) @ #i) ∧
+  (ReplayInsert( node, id_a, d ) @ #j)
+ ∧
+  ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  by contradiction /* from formulas */
+next
+  case case_2
+  by contradiction /* from formulas */
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: formal/tamarin/hsl_auth_v2.spthy
+
+  processing time: 1.69s
+  
+  executable_setup_once (exists-trace): analysis incomplete (1 steps)
+  executable_honest_handshake_a_b (exists-trace): analysis incomplete (1 steps)
+  executable_honest_handshake_b_a (exists-trace): analysis incomplete (1 steps)
+  executable_initiator_acceptance (exists-trace): analysis incomplete (1 steps)
+  executable_responder_acceptance (exists-trace): analysis incomplete (1 steps)
+  executable_session_with_registered_c (exists-trace): analysis incomplete (1 steps)
+  variants_same_nonce_have_distinct_m1_digests (exists-trace): analysis incomplete (1 steps)
+  p1_a_accepts_only_corresponding_b (all-traces): analysis incomplete (1 steps)
+  p1_b_accepts_only_corresponding_a (all-traces): analysis incomplete (1 steps)
+  p1_initiator_acceptance_is_injective (all-traces): analysis incomplete (1 steps)
+  p2_b_accepts_only_corresponding_a (all-traces): analysis incomplete (1 steps)
+  p2_a_accepts_only_corresponding_b (all-traces): analysis incomplete (1 steps)
+  p2_responder_acceptance_is_injective (all-traces): analysis incomplete (1 steps)
+  p3_response_signature_cannot_be_accepted_as_verify (all-traces): analysis incomplete (1 steps)
+  p3_verify_signature_cannot_be_accepted_as_response (all-traces): analysis incomplete (1 steps)
+  p3_no_self_peer_record (all-traces): analysis incomplete (1 steps)
+  p3_no_self_peer_initiator_acceptance (all-traces): analysis incomplete (1 steps)
+  p4_initiator_pending_consumed_once (all-traces): analysis incomplete (1 steps)
+  p4_responder_pending_consumed_once (all-traces): analysis incomplete (1 steps)
+  p4_replay_registration_unique (all-traces): verified (4 steps)
+
+==============================================================================
