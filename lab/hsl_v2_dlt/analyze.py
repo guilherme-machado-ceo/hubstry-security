@@ -11,21 +11,30 @@ def _result(verdict, reason, *, critical=False):
     return {"verdict": verdict, "reason": reason, "critical": critical}
 
 
+def _transport_result(errors, intentional_timeout):
+    if errors == ["TimeoutError"] and intentional_timeout:
+        return _result("PASS", "expected transport timeout")
+    return _result("INVALID", "transport error")
+
+
+def _accept_counts(events):
+    return Counter(e["role"] for e in events if e["kind"] == "accept")
+
+
 def classify(events, expected, *, valid=True):
     """Classify an observation against predeclared per-role expectations."""
     if not valid:
         return _result("INVALID", "instrumentation")
-    accepts = Counter(e["role"] for e in events if e["kind"] == "accept")
-    if accepts - Counter(expected.get("accept", {})):
+    accepts = _accept_counts(events)
+    goal = Counter(expected.get("accept", {}))
+    if accepts - goal:
         return _result("FAIL", "unexpected acceptance", critical=True)
     errors = [e["exc_class"] for e in events if e["kind"] == "frame_error"]
     if errors:
-        if errors == ["TimeoutError"] and expected.get("intentional_timeout"):
-            return _result("PASS", "expected transport timeout")
-        return _result("INVALID", "transport error")
+        return _transport_result(errors, expected.get("intentional_timeout"))
     if expected.get("characterize"):
         return _result("CHARACTERIZED", "observations only")
-    if accepts != Counter(expected.get("accept", {})):
+    if accepts != goal:
         return _result("INCONCLUSIVE", "missing acceptance evidence")
     return _result("PASS", "expected accepts observed")
 
@@ -109,16 +118,23 @@ def analyze_scenario(events, spec):
     return _validate_operations(operations, events, spec)
 
 
+def _validate_operation(events, initiator):
+    result = classify(events, {"accept": {"initiator": 1, "responder": 1}})
+    if result["verdict"] != "PASS":
+        return result
+    if not _matching_session(events, initiator):
+        return _result("FAIL", "participants disagree on the session")
+    if not _wire_evidence(events, initiator):
+        return _result("INCONCLUSIVE", "missing frame correlation")
+    return result
+
+
 def _validate_operations(operations, events, spec):
     session_ids = set()
     for operation in operations.values():
-        result = classify(operation, {"accept": {"initiator": 1, "responder": 1}})
+        result = _validate_operation(operation, spec["initiator"])
         if result["verdict"] != "PASS":
             return result
-        if not _matching_session(operation, spec["initiator"]):
-            return _result("FAIL", "participants disagree on the session")
-        if not _wire_evidence(operation, spec["initiator"]):
-            return _result("INCONCLUSIVE", "missing frame correlation")
         session_ids.update(e["session_id_hex"] for e in operation if e["kind"] == "accept")
     if len(session_ids) != spec["count"]:
         return _result("FAIL", "duplicate session identifier", critical=True)

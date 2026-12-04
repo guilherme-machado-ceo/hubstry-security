@@ -1,5 +1,6 @@
 """Pass-through relay for legitimate laboratory handshakes on loopback."""
 
+from functools import partial
 import socket
 from socketserver import BaseRequestHandler, ThreadingTCPServer
 from threading import Thread
@@ -22,21 +23,22 @@ def relay(connection, upstream_port, events, config):
         first = receive(connection, timeout)
         operation = operation_id(first)
         with socket.create_connection((LOOPBACK, upstream_port), timeout) as upstream:
-            _forward(events, operation, first, upstream, config["split_header"])
-            _forward(events, operation, receive(upstream, timeout), connection, False)
-            _forward(events, operation, receive(connection, timeout), upstream, False)
+            split = config["split_header"]
+            _forward(events, operation, first, partial(send, upstream, split_header=split))
+            if split:
+                events.write("split_header", operation, writes=[2, 2 + len(first)])
+            _forward(events, operation, receive(upstream, timeout), partial(send, connection))
+            _forward(events, operation, receive(connection, timeout), partial(send, upstream))
             if upstream.recv(1):
                 raise FrameError("extra data after final frame")
     except (FrameError, OSError) as error:
         events.write("frame_error", operation, exc_class=type(error).__name__)
 
 
-def _forward(events, operation, payload, destination, split):
+def _forward(events, operation, payload, deliver):
     events.frame("rx", operation, payload)
-    send(destination, payload, split_header=split)
+    deliver(payload)
     events.frame("tx", operation, payload)
-    if split:
-        events.write("split_header", operation, writes=[2, 2 + len(payload)])
 
 
 def serve(control, settings, relay_connection):
