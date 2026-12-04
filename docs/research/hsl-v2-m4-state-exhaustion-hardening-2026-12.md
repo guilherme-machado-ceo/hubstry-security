@@ -130,6 +130,8 @@ Na primeira revisão M4 (commit `99d25d9`), o CodeScene reprovou o gate de arqui
 
 Na segunda revisão (commit `969edd5`), o gate ainda reprovou com 9,69, desta vez por cinco argumentos em `_fill_responder`. A revisão seguinte reduziu o helper a três entradas, delegando ao teste a escolha dos iniciadores e mantendo o cenário que libera `pend_R` antes de testar `seen`. [Segundo check M4](https://codescene.io/projects/88632/delta/results/8744352)
 
+A terceira revisão (commit `34e9617`) aprovou os três gates do CodeScene na comparação com `main`. O check não publicou pontuações absolutas por arquivo. A revisão registrou a aprovação depois de simplificar o teste e sua preparação, com as garantias e as asserções preservadas. [CodeScene aprovado](https://codescene.io/projects/88632/delta/results/8744363)
+
 Os dois jobs formais da primeira execução foram interrompidos antes das consultas pelo HTTP 503 no download oficial do ProVerif. A trava da v2 passou e a execução local com ProVerif 2.05 reproduziu os cinco gabaritos. [Primeira execução formal remota](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/47393030184)
 
 ## 21. Reprodução
