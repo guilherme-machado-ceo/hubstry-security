@@ -1,0 +1,7 @@
+{
+  "campaign": {
+    "critical": false,
+    "reason": "BackendUnavailable",
+    "verdict": "INVALID"
+  }
+}
