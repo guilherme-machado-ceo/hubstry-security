@@ -1,10 +1,10 @@
 # HALE-Q Q1b — reprodução e registro experimental
 
-**Autoria e responsabilidade científica:** Guilherme Gonçalves Machado (ORCID 0009-0008-1083-0784), autor do framework HALE, responsável pela concepção do programa de pesquisa, pela direção da investigação e pela aprovação científica dos resultados.
+**Autoria:** Guilherme Gonçalves Machado (ORCID 0009-0008-1083-0784), autor único, responsável pela concepção do framework HALE, pela formulação do problema, pela direção da investigação e pela validação dos resultados.
 
-**Ferramentas utilizadas:** modelos de linguagem empregados como instrumentos de assistência à investigação matemática, geração de código e revisão — ChatGPT (OpenAI), Claude (Anthropic, via Messages API e chat) e Codex (OpenAI) — sob direção do pesquisador principal.
+**Ferramentas utilizadas:** modelos de linguagem empregados como instrumentos de cálculo simbólico, geração de código e revisão — ChatGPT (OpenAI), Claude (Anthropic, via Messages API e chat) e Codex (OpenAI) — sob direção do autor. As ferramentas não são coautoras.
 
-O cabeçalho original atribui a fórmula candidata à derivação preliminar do ChatGPT. Claude produziu o relatório predecessor via Anthropic Messages API. Codex implementou os certificados abaixo, executou os testes e as otimizações e incorporou as correções à edição científica. A revisão humana final e a originalidade bibliográfica permanecem pendentes. O SHA-256 do relatório original coincide com `sha256_resultado` nos metadados. Ambos os arquivos foram preservados com CRLF e sem BOM. [Edição revisada](../../../hale-q-optimal-discrimination-2026-12.md) · [Originais](../original/)
+Registro de uso das ferramentas: o cabeçalho original atribui a fórmula candidata à derivação preliminar do ChatGPT. Claude produziu o relatório predecessor via Anthropic Messages API. Codex implementou os certificados abaixo, executou os testes e as otimizações e incorporou as correções à edição científica. A ratificação científica final cabe ao autor e é registrada pela aprovação e merge desta entrega. A originalidade bibliográfica permanece pendente. O SHA-256 do relatório original coincide com `sha256_resultado` nos metadados. Ambos os arquivos foram preservados com CRLF e sem BOM. [Edição revisada](../../../hale-q-optimal-discrimination-2026-12.md) · [Originais](../original/)
 
 ## Base e método
 
