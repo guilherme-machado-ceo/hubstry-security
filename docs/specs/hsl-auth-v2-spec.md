@@ -207,9 +207,9 @@ A assinatura do iniciador cobre `σB`. Assim, a mensagem 3 só é válida para a
 | `peer_keys[id]` | `pk` ML-DSA-65 (1952 bytes) | Fixado na criação do motor |
 | `pend_I[nA]` | `(desafio, par esperado, criação)` | `W` segundos |
 | `pend_R[nB]` | `(T, σB, criação, idA)` | `W` segundos |
-| `seen[(idA, nA)]` | expiração `tA + W` | Como na v1 (H-5) |
+| `seen[(idA, H(M1))]` | expiração `tA + W` | Chave sobre a mensagem 1 inteira (`H` = SHA-256 da codificação), não só sobre `nA` (revisão R-01) |
 
-As operações públicas (`initiate`, `respond`, `finish`, `complete`) são serializadas por uma trava reentrante. O estado pendente só é removido depois que a mensagem passa por todas as verificações (H-1): uma resposta ou um *verify* inválido não cancela a execução legítima.
+As operações públicas (`initiate`, `respond`, `finish`, `complete`) são serializadas por uma trava reentrante. O estado pendente só é removido depois que a mensagem passa por todas as verificações (H-1): uma resposta ou um *verify* inválido não cancela a execução legítima. A H-1 vale para as mensagens autenticadas (2 e 3). A mensagem 1 não é autenticada; para ela, a proteção equivalente vem de duas regras: o registro `seen` é indexado pela mensagem 1 inteira, de modo que uma cópia adulterada que reaproveite `nA` não bloqueia o desafio legítimo (R-01), e a entrada só é gravada depois que a resposta foi assinada com sucesso (R-02).
 
 ### 7.2 Máquina de estados por execução
 
@@ -239,10 +239,10 @@ INITIATE(idB):
 RESPOND(c):
   expira estado
   check_peer(c.idA, c.slotA, c.algA); pkA ← peer_keys[c.idA]
-  exige |agora − c.tA| ≤ W e (c.idA, c.nA) ∉ seen
-  seen[(c.idA, c.nA)] ← c.tA + W
+  exige |agora − c.tA| ≤ W e (c.idA, H(c)) ∉ seen
   nB ← Rand(32); T ← transcript(c, me, 1, slot(me), nB, pkA, pk_me)
   σB ← Sign(sk_me, CT(L_RESP, T))
+  seen[(c.idA, H(c))] ← c.tA + W          # só depois da assinatura (R-02)
   pend_R[nB] ← (T, σB, agora, c.idA)
   devolve Response(1, me, slot(me), c.nA, nB, σB)
 
@@ -284,9 +284,13 @@ Sob A1–A6 e supondo ML-DSA-65 resistente a falsificação (EUF-CMA):
 | P1 | Se A aceita com par B, então B produziu `σB` sobre o mesmo `T`, com as mesmas identidades, nonces, contexto e chaves. |
 | P2 | Se B aceita com par A, então A produziu `σA` sobre `T ‖ lp(σB)`, com o mesmo `T` e a mesma `σB`. |
 | P3 | Uma assinatura produzida numa direção (ou num papel) não é aceita na outra. |
-| P4 | Uma mensagem 2 ou 3 repetida não leva a uma segunda aceitação; um desafio repetido dentro da janela é rejeitado. |
+| P4 | Uma mensagem 2 ou 3 repetida não leva a uma segunda aceitação; um desafio idêntico repetido dentro da janela é rejeitado. Uma variante adulterada da mensagem 1 recebe resposta (ao custo de uma assinatura), mas essa resposta não é aceita por A e não impede o desafio legítimo. |
 
 Essas propriedades são **pretendidas** e **testadas** (seção 11). Não foram verificadas formalmente nem provadas.
+
+**Momento de aceitação.** A aceita B ao concluir `finish`, antes de B receber a mensagem 3; A não recebe confirmação de que B concluiu. B aceita A apenas em `complete`. Essa assimetria é própria do handshake de três mensagens e deve constar de qualquer modelo formal.
+
+**Hipótese sobre a assinatura.** P2 exige que B aceite apenas a assinatura `σA` que cobre a `σB` exata que B enviou. Isso é garantido pela construção, porque `σB` faz parte da mensagem assinada por A. Já a afirmação de que um atacante não consegue produzir outra `σB'` válida para o mesmo `T` (não maleabilidade) exige resistência forte a falsificação (SUF-CMA), e não só EUF-CMA. O ML-DSA é projetado para SUF-CMA; esta especificação registra essa dependência sem demonstrá-la.
 
 ### 9.3 Ameaças conhecidas e limites
 
@@ -322,7 +326,7 @@ A v2 **não** mantém o HMAC com PSK. A autenticação é feita só pelas assina
 | Assinatura adulterada | `test_tampered_response_signature_is_rejected`, `test_tampered_verify_signature_is_rejected` |
 | Chave pública trocada ou personificação | `test_initiator_with_wrong_key_for_responder_rejects`, `test_responder_with_wrong_key_for_initiator_rejects`, `test_impersonated_responder_with_own_key_is_rejected`, `test_impersonated_initiator_with_own_key_is_rejected`, `test_unregistered_peer_is_rejected` |
 | Transcript alterado em cada campo (6.3) | `test_signature_breaks_when_any_transcript_field_changes` (14 campos × 2 rótulos), `test_tampered_challenge_in_transit_is_rejected`, `test_tampered_response_in_transit_is_rejected`, `test_tampered_verify_in_transit_is_rejected`, `test_timestamp_tampering_is_caught_by_signature`, `test_initiator_id_substitution_is_caught_by_signature`, `test_wrong_context_f0_is_rejected` |
-| Repetição (P4) | `test_replayed_challenge_is_rejected`, `test_replayed_response_is_rejected`, `test_replayed_verify_is_rejected`, `test_old_verify_cannot_complete_a_new_session`, `test_stale_challenge_is_rejected`, `test_expired_pending_states_are_rejected` |
+| Repetição (P4) | `test_r01_tampered_challenge_does_not_block_legitimate_one`, `test_r02_signing_failure_does_not_record_challenge`, `test_replayed_challenge_is_rejected`, `test_replayed_response_is_rejected`, `test_replayed_verify_is_rejected`, `test_old_verify_cannot_complete_a_new_session`, `test_stale_challenge_is_rejected`, `test_expired_pending_states_are_rejected` |
 | Fora de ordem | `test_verify_before_response_is_rejected`, `test_response_without_challenge_is_rejected`, `test_wrong_message_type_is_rejected`, `test_v1_messages_are_rejected_by_v2` |
 | Troca de direção (P3) | `test_directional_labels_are_distinct`, `test_response_signature_cannot_be_used_as_verify`, `test_signature_under_one_label_fails_under_the_other`, `test_role_swap_signature_is_rejected`, `test_reflection_of_own_challenge_is_rejected`, `test_response_from_unexpected_peer_is_rejected` |
 | Só ML-DSA-65 | `test_engine_refuses_provider_with_other_signature_algorithm`, `test_other_algorithm_codes_are_refused_on_the_wire`, `test_non_ml_dsa_65_keys_are_refused`, `test_signature_of_other_length_is_refused` |

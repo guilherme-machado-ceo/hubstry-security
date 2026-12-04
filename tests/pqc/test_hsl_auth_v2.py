@@ -404,6 +404,62 @@ def test_replayed_challenge_is_rejected(pair):
         bob.respond(challenge)
 
 
+def test_r01_tampered_challenge_does_not_block_legitimate_one(pair):
+    """A forged copy of message 1 reusing nonce_A must not poison the replay registry."""
+    alice, bob, _ = pair
+    legit = wire(alice.initiate(B))
+    forged = dataclasses.replace(legit, timestamp=legit.timestamp - 1)
+    forged_response = wire(bob.respond(wire(forged)))
+    with pytest.raises(HSLAuthError, match="response authentication failed"):
+        alice.finish(forged_response)
+    response = wire(bob.respond(legit))
+    verify, s_alice = alice.finish(response)
+    s_bob = bob.complete(wire(verify))
+    assert s_alice.session_id == s_bob.session_id
+    with pytest.raises(HSLAuthError, match="replayed"):
+        bob.respond(legit)
+
+
+def test_r02_signing_failure_does_not_record_challenge(pair, monkeypatch):
+    """If producing the response fails, the challenge must not be marked as seen."""
+    alice, bob, _ = pair
+    challenge = wire(alice.initiate(B))
+
+    def broken_sign(label, body):
+        raise RuntimeError("backend failure")
+
+    with monkeypatch.context() as m:
+        m.setattr(bob, "_sign", broken_sign)
+        with pytest.raises(RuntimeError):
+            bob.respond(challenge)
+    assert not bob._seen and not bob._pending_responder
+    verify, s_alice = alice.finish(wire(bob.respond(challenge)))
+    assert bob.complete(wire(verify)).session_id == s_alice.session_id
+
+
+def test_verify_signature_is_bound_to_the_exact_response_signature(pair, provider, keys):
+    """sigma_A covers T || lp(sigma_B): another valid sigma_B for the same T is not accepted."""
+    alice, bob, _ = pair
+    challenge = alice.initiate(B)
+    transcript = v2.encode_transcript(v2.transcript_fields(
+        alice.config, challenge, B, v2.SIG_ALG_ML_DSA_65, bob.phase_slot,
+        b"\x33" * NONCE_LEN, keys[A].public_key, keys[B].public_key,
+    ))
+    sig_b1 = provider.sign_transcript(v2.signed_message(LABEL_RESPONSE, transcript), keys[B].secret_key)
+    sig_b2 = provider.sign_transcript(v2.signed_message(LABEL_RESPONSE, transcript), keys[B].secret_key)
+    if sig_b1 == sig_b2:  # deterministic signing: build a distinct sigma_B by flipping a byte
+        sig_b2 = flip(sig_b1)
+    sig_a = provider.sign_transcript(
+        v2.signed_message(LABEL_VERIFY, transcript + v2._lp(sig_b1)), keys[A].secret_key
+    )
+    assert provider.verify_transcript(
+        v2.signed_message(LABEL_VERIFY, transcript + v2._lp(sig_b1)), sig_a, keys[A].public_key
+    )
+    assert not provider.verify_transcript(
+        v2.signed_message(LABEL_VERIFY, transcript + v2._lp(sig_b2)), sig_a, keys[A].public_key
+    )
+
+
 def test_replayed_response_is_rejected(pair):
     alice, bob, _ = pair
     response = bob.respond(wire(alice.initiate(B)))

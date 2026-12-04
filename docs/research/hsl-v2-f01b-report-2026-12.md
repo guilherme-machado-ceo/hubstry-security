@@ -15,7 +15,7 @@
 |---|---|
 | Especificação | [`docs/specs/hsl-auth-v2-spec.md`](../specs/hsl-auth-v2-spec.md) |
 | Implementação | [`hsl/hsl_auth_v2.py`](../../hsl/hsl_auth_v2.py) |
-| Testes | [`tests/pqc/test_hsl_auth_v2.py`](../../tests/pqc/test_hsl_auth_v2.py) (89 testes) |
+| Testes | [`tests/pqc/test_hsl_auth_v2.py`](../../tests/pqc/test_hsl_auth_v2.py) (89 testes da execução do agente, mais 3 de regressão da revisão; ver seção 9) |
 | Medição | [`post-quantum/bench_hsl_v2.py`](../../post-quantum/bench_hsl_v2.py) |
 | Status | [`docs/STATUS.md`](../STATUS.md): linha "ML-DSA no handshake HSL" e parágrafo do HSL Auth |
 
@@ -156,3 +156,18 @@ A v1 (236 bytes) chega perto da meta porque usa HMAC com segredo compartilhado, 
 4. Mitigar o custo assimétrico: por exemplo, um *cookie* sem estado antes da assinatura, ou limitação de taxa por identificador.
 5. Estrutura de expiração O(log n) ou por fila temporal.
 6. Se houver estabelecimento de chave numa versão futura (ML-KEM-768), aplicar `derive_session_key()` apenas sobre o transcript canônico (item 3 da revisão do PR #5).
+
+---
+
+## 9. Correções após a revisão independente (2026-12-04)
+
+Uma revisão independente da PR #30 apontou um problema na máquina de estados. As correções abaixo foram feitas depois da execução do agente. As medições da seção 4 são anteriores a elas e não foram refeitas: a mudança acrescenta um SHA-256 sobre a mensagem 1 (59 bytes) em `respond`, e o tamanho das mensagens não muda.
+
+| Achado | Correção | Teste de regressão |
+|---|---|---|
+| R-01: uma cópia adulterada da mensagem 1 com o mesmo `nA` (por exemplo, com outro timestamp) ocupava `seen[(idA, nA)]` e fazia o desafio legítimo ser rejeitado como repetição | `seen` passa a ser indexado por `(idA, SHA-256(M1))` | `test_r01_tampered_challenge_does_not_block_legitimate_one` |
+| R-02: se a assinatura falhasse, o desafio ficava marcado em `seen` | A entrada em `seen` é gravada só depois da assinatura | `test_r02_signing_failure_does_not_record_challenge` |
+| Vinculação de `σA` à `σB` exata não era testada isoladamente | Teste novo sobre `T ‖ lp(σB)` | `test_verify_signature_is_bound_to_the_exact_response_signature` |
+| Documentação | Especificação: escopo da H-1, momento de aceitação de cada parte, dependência de SUF-CMA, nova redação de P4. STATUS: frase contraditória sobre o uso do provedor e parágrafo da meta de 200 bytes | — |
+
+Ficam como próximos passos, segundo a mesma revisão: testes de concorrência em `complete()`, intercalação adversarial de sessões simultâneas, fronteiras exatas da janela de tempo e retransmissão idempotente.

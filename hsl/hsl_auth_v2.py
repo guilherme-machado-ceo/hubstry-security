@@ -598,10 +598,14 @@ class HSLAuthV2Engine:
             now = self._now()
             if abs(now - challenge.timestamp) > self.config.timestamp_window:
                 raise HSLAuthError("challenge timestamp outside window")
-            key = (challenge.initiator_id, bytes(challenge.nonce_a))
+            # Message 1 is not authenticated, so the replay key covers the whole
+            # encoded challenge, not only (id_A, nonce_A): a tampered copy that
+            # reuses nonce_A (e.g. a shifted timestamp) must not block the
+            # legitimate challenge (review finding R-01). The entry is recorded
+            # only after the response has been signed (R-02).
+            key = (challenge.initiator_id, hashlib.sha256(challenge.to_bytes()).digest())
             if key in self._seen:
                 raise HSLAuthError("replayed challenge")
-            self._seen[key] = challenge.timestamp + self.config.timestamp_window
 
             nonce_b = secrets.token_bytes(NONCE_LEN)
             transcript = encode_transcript(
@@ -617,6 +621,7 @@ class HSLAuthV2Engine:
                 )
             )
             sig_b = self._sign(LABEL_RESPONSE, transcript)
+            self._seen[key] = challenge.timestamp + self.config.timestamp_window
             self._pending_responder[nonce_b] = (
                 transcript,
                 sig_b,
