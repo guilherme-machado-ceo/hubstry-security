@@ -1,0 +1,129 @@
+# Agente PQC (F-01b): Claude Code executa a missão em .github/agente-pqc/MISSAO-F01b.md
+# numa branch própria. Disparo manual (workflow_dispatch) por quem tem escrita no repo.
+#
+# Garantias:
+#   - nunca escreve na main: trabalha em agente/pqc-f01b-<n> e não abre nem mescla PR;
+#   - cerca de caminhos: só hsl/, post-quantum/, tests/, docs/specs/, docs/research/ e
+#     docs/STATUS.md podem mudar; qualquer outro arquivo descarta a execução;
+#   - os testes completos (com backend PQC obrigatório) rodam fora do agente, e o
+#     resultado vai na mensagem do commit;
+#   - o segredo ANTHROPIC_API_KEY só é usado neste job.
+
+name: agente-pqc
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_turns:
+        description: "Limite de turnos do agente"
+        default: "250"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agente-pqc
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  LIBOQS_VERSION: "0.16.0"
+  LIBOQS_COMMIT: "5a1a854b0dc9f2141bdc771c555ee60c37950183"
+  LIBOQS_PYTHON_VERSION: "0.16.0"
+
+jobs:
+  agente:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      OQS_INSTALL_PATH: ${{ runner.temp }}/oqs-install
+      HUBSTRY_REQUIRE_PQC: "1"
+      BRANCH: agente/pqc-f01b-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Restore liboqs build cache
+        id: liboqs-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.OQS_INSTALL_PATH }}
+          key: liboqs-agente-${{ runner.os }}-${{ runner.arch }}-${{ env.LIBOQS_VERSION }}-${{ env.LIBOQS_COMMIT }}
+
+      - name: Build liboqs from source
+        if: steps.liboqs-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build
+          git clone --depth 1 --branch "${LIBOQS_VERSION}" https://github.com/open-quantum-safe/liboqs.git "${RUNNER_TEMP}/liboqs-src"
+          test "$(git -C "${RUNNER_TEMP}/liboqs-src" rev-parse HEAD)" = "${LIBOQS_COMMIT}"
+          cmake -S "${RUNNER_TEMP}/liboqs-src" -B "${RUNNER_TEMP}/liboqs-src/build" -GNinja \
+            -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${OQS_INSTALL_PATH}"
+          ninja -C "${RUNNER_TEMP}/liboqs-src/build" install
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" pytest -r requirements-quantum.txt
+          echo "LD_LIBRARY_PATH=${OQS_INSTALL_PATH}/lib" >> "$GITHUB_ENV"
+
+      - name: Baseline (testes antes do agente)
+        run: python -m pytest tests/ -q
+
+      - name: Branch do agente
+        run: git switch -c "$BRANCH"
+
+      - name: Agente (Claude Code)
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Leia o arquivo .github/agente-pqc/MISSAO-F01b.md e execute a missão descrita nele,
+            do início ao fim, seguindo todas as regras. Não use git.
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns ${{ inputs.max_turns }}
+            --allowedTools Read Write Edit Glob Grep "Bash(python -m pytest:*)" "Bash(python -m compileall:*)" "Bash(python post-quantum/bench_hsl_v2.py:*)" "Bash(python -c:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(nproc)" "Bash(lscpu)"
+
+      - name: Cerca de caminhos
+        run: |
+          git status --porcelain=v1 -uall | cut -c4- | grep -vE '(^|/)(__pycache__|\.pytest_cache)(/|$)' > /tmp/mudancas.txt || true
+          echo "Arquivos alterados:"; cat /tmp/mudancas.txt
+          if grep -vE '^(hsl/|post-quantum/|tests/|docs/specs/|docs/research/|docs/STATUS\.md$)' /tmp/mudancas.txt; then
+            echo "::error::Alteração fora dos caminhos permitidos; execução descartada."; exit 1
+          fi
+          test -s /tmp/mudancas.txt || { echo "::error::O agente não alterou nenhum arquivo."; exit 1; }
+
+      - name: Validação independente
+        id: valida
+        run: |
+          python -m compileall -q quantum hsl post-quantum tests
+          if python -m pytest tests/ -q > /tmp/pytest.txt 2>&1; then echo "testes=passaram" >> "$GITHUB_OUTPUT"; else echo "testes=FALHARAM" >> "$GITHUB_OUTPUT"; fi
+          tail -5 /tmp/pytest.txt
+
+      - name: Commit e push da branch do agente
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add -A -- hsl post-quantum tests docs/specs docs/research docs/STATUS.md
+          git commit -q -F - <<EOF
+          agente-pqc: F-01b — ML-DSA-65 no handshake HSL (testes: ${{ steps.valida.outputs.testes }})
+
+          Missão: .github/agente-pqc/MISSAO-F01b.md
+
+          Generated by Claude
+          EOF
+          git push -q origin "$BRANCH"
+          {
+            echo "### Branch do agente: \`$BRANCH\`"
+            echo "Testes completos: **${{ steps.valida.outputs.testes }}**"
+            echo ""
+            echo "Abrir PR: https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
+          } >> "$GITHUB_STEP_SUMMARY"
