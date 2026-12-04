@@ -67,7 +67,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Mapping, Optional
+from typing import Callable, Iterable, Mapping, Optional
 
 try:
     import pqc_provider as _pqc  # type: ignore
@@ -109,6 +109,10 @@ MAX_ID_LEN = 255
 
 class HSLAuthError(Exception):
     """Raised when a message is malformed or fails authentication checks."""
+
+
+class HSLCapacityError(HSLAuthError):
+    """A configured state limit prevents a new admission."""
 
 
 def harmonic_phase_slot(node_id: str, base: int) -> int:
@@ -337,6 +341,44 @@ class Session:
 
 
 @dataclass(frozen=True)
+class HSLAuthV2Capacity:
+    """Maximum physical entry counts for one engine."""
+
+    pending_initiator: int = 128
+    pending_initiator_per_peer: int = 16
+    pending_responder: int = 128
+    pending_responder_per_peer: int = 16
+    seen: int = 512
+    seen_per_peer: int = 64
+
+    def __post_init__(self) -> None:
+        limits = (
+            ("pending_initiator", self.pending_initiator, self.pending_initiator_per_peer),
+            ("pending_responder", self.pending_responder, self.pending_responder_per_peer),
+            ("seen", self.seen, self.seen_per_peer),
+        )
+        for name, total, per_peer in limits:
+            _check_positive_integer(name, total)
+            _check_positive_integer(f"{name}_per_peer", per_peer)
+            if per_peer > total:
+                raise HSLAuthError(f"{name}_per_peer must not exceed {name}")
+        if self.seen < self.pending_responder:
+            raise HSLAuthError("seen must be at least pending_responder")
+        if self.seen_per_peer < self.pending_responder_per_peer:
+            raise HSLAuthError("seen_per_peer must be at least pending_responder_per_peer")
+
+
+@dataclass(frozen=True)
+class HSLAuthV2Occupancy:
+    """Physical entry counts, including any entries awaiting expiration."""
+
+    pending_initiator: int
+    pending_responder: int
+    seen: int
+    capacity: HSLAuthV2Capacity
+
+
+@dataclass(frozen=True)
 class HSLAuthV2Config:
     """Protocol context. f0 and base are public parameters, not secrets.
 
@@ -347,6 +389,7 @@ class HSLAuthV2Config:
     f0: float = 440.0
     base: int = 12
     timestamp_window: int = 60
+    capacity: HSLAuthV2Capacity = field(default_factory=HSLAuthV2Capacity, kw_only=True)
 
     def __post_init__(self) -> None:
         _check_positive_real("f0", self.f0)
@@ -357,6 +400,13 @@ class HSLAuthV2Config:
         ):
             raise HSLAuthError("base must be an integer in 1..65535")
         _check_positive_real("timestamp_window", self.timestamp_window)
+        if not isinstance(self.capacity, HSLAuthV2Capacity):
+            raise HSLAuthError("capacity must be an HSLAuthV2Capacity")
+
+
+def _check_positive_integer(name: str, value: object) -> None:
+    if isinstance(value, bool) or not isinstance(value, numbers.Integral) or value <= 0:
+        raise HSLAuthError(f"{name} must be a positive integer")
 
 
 def _check_positive_real(name: str, value: object) -> None:
@@ -457,6 +507,16 @@ def _check_provider(provider: object) -> None:
         )
 
 
+def _require_capacity(
+    resource: str, limits: tuple[int, int], size: int, matching_peers: Iterable[bool],
+) -> None:
+    global_limit, peer_limit = limits
+    if size >= global_limit:
+        raise HSLCapacityError(f"{resource} capacity exhausted (global)")
+    if sum(matching_peers) >= peer_limit:
+        raise HSLCapacityError(f"{resource} capacity exhausted (per identity)")
+
+
 # ---------------------------------------------------------------------------
 # Engine
 # ---------------------------------------------------------------------------
@@ -524,6 +584,34 @@ class HSLAuthV2Engine:
     def phase_slot(self) -> int:
         return harmonic_phase_slot(self.node_id, self.config.base)
 
+    def occupancy(self) -> HSLAuthV2Occupancy:
+        """Return counts and limits under the lock without expiring state."""
+        with self._lock:
+            return HSLAuthV2Occupancy(
+                len(self._pending_initiator), len(self._pending_responder),
+                len(self._seen), self.config.capacity,
+            )
+
+    def _require_initiator_capacity(self, peer_id: str) -> None:
+        limits = self.config.capacity
+        _require_capacity(
+            "pending_initiator", (limits.pending_initiator, limits.pending_initiator_per_peer),
+            len(self._pending_initiator),
+            (expected == peer_id for _, expected, _ in self._pending_initiator.values()),
+        )
+
+    def _require_responder_capacity(self, declared_id: str) -> None:
+        limits = self.config.capacity
+        _require_capacity(
+            "pending_responder", (limits.pending_responder, limits.pending_responder_per_peer),
+            len(self._pending_responder),
+            (peer == declared_id for _, _, _, peer in self._pending_responder.values()),
+        )
+        _require_capacity(
+            "seen", (limits.seen, limits.seen_per_peer), len(self._seen),
+            (peer == declared_id for peer, _ in self._seen),
+        )
+
     def _now(self) -> float:
         return float(self._clock())
 
@@ -578,6 +666,7 @@ class HSLAuthV2Engine:
             if peer_id not in self._peer_keys:
                 raise HSLAuthError("peer has no registered public key")
             self._expire()
+            self._require_initiator_capacity(peer_id)
             challenge = Challenge(
                 initiator_id=self.node_id,
                 phase_slot=self.phase_slot,
@@ -606,6 +695,7 @@ class HSLAuthV2Engine:
             key = (challenge.initiator_id, hashlib.sha256(challenge.to_bytes()).digest())
             if key in self._seen:
                 raise HSLAuthError("replayed challenge")
+            self._require_responder_capacity(challenge.initiator_id)
 
             nonce_b = secrets.token_bytes(NONCE_LEN)
             transcript = encode_transcript(

@@ -10,7 +10,7 @@ import pytest
 
 from test_hsl_auth_v2 import (
     A, B, C, Clock, HSLAuthError, Verify, engine, full_handshake, keys, pair,
-    pqc, provider, v2, wire,
+    pqc, provider, pytestmark, v2, wire,
 )
 
 

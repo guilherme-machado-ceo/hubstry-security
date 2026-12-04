@@ -8,7 +8,7 @@
 | Implementação de referência | [`hsl/hsl_auth_v2.py`](../../hsl/hsl_auth_v2.py) |
 | Testes | [`tests/pqc/test_hsl_auth_v2.py`](../../tests/pqc/test_hsl_auth_v2.py) (backend liboqs obrigatório com `HUBSTRY_REQUIRE_PQC=1`) |
 | Medição | [`post-quantum/bench_hsl_v2.py`](../../post-quantum/bench_hsl_v2.py); relatório em [`hsl-v2-f01b-report-2026-12.md`](../research/hsl-v2-f01b-report-2026-12.md) |
-| Estado | Protocolo experimental. Sem revisão criptográfica externa. **Sem verificação formal** (a v1 tem modelo ProVerif; a v2 ainda não). |
+| Estado | Protocolo experimental. Sem revisão criptográfica externa. Análise simbólica com ProVerif (seção 13). |
 | Relação com a v1 | A [v1](hsl-auth-v1-spec.md) (PSK-HMAC) permanece inalterada, como registro. A v2 é um protocolo distinto, com outro identificador e outra versão no fio. |
 
 As palavras **DEVE**, **NÃO DEVE** e **PODE** têm sentido normativo, no estilo da RFC 2119.
@@ -209,7 +209,7 @@ A assinatura do iniciador cobre `σB`. Assim, a mensagem 3 só é válida para a
 | `pend_R[nB]` | `(T, σB, criação, idA)` | `W` segundos |
 | `seen[(idA, H(M1))]` | expiração `tA + W` | Chave sobre a mensagem 1 inteira (`H` = SHA-256 da codificação), não só sobre `nA` (revisão R-01) |
 
-As operações públicas (`initiate`, `respond`, `finish`, `complete`) são serializadas por uma trava reentrante. O estado pendente só é removido depois que a mensagem passa por todas as verificações (H-1): uma resposta ou um *verify* inválido não cancela a execução legítima. A H-1 vale para as mensagens autenticadas (2 e 3). A mensagem 1 não é autenticada; para ela, a proteção equivalente vem de duas regras: o registro `seen` é indexado pela mensagem 1 inteira, de modo que uma cópia adulterada que reaproveite `nA` não bloqueia o desafio legítimo (R-01), e a entrada só é gravada depois que a resposta foi assinada com sucesso (R-02).
+As operações públicas (`initiate`, `respond`, `finish`, `complete`) são serializadas por uma trava reentrante. O estado pendente só é removido depois que a mensagem passa por todas as verificações (H-1): uma resposta ou um *verify* inválido não cancela a execução legítima. A H-1 vale para as mensagens autenticadas (2 e 3). A mensagem 1 não é autenticada; para ela, a proteção equivalente vem de duas regras: o registro `seen` é indexado pela mensagem 1 inteira, de modo que uma cópia adulterada que reaproveite `nA` não faz o desafio legítimo ser classificado como replay (R-01), e a entrada só é gravada depois que a resposta foi assinada com sucesso (R-02). A distinção de chaves do registro preserva R-01, mesmo quando a variante ocupa uma quota que impede nova admissão.
 
 ### 7.2 Máquina de estados por execução
 
@@ -225,6 +225,26 @@ Ao processar uma mensagem com identificador `id`, fase `s` e código `alg`, o n�
 
 Na criação do motor, DEVE rejeitar: provedor cujo algoritmo de assinatura não seja ML-DSA-65 (por exemplo, `PQCProvider(sig="SLH-DSA-SHA2-128s")`), chaves com tamanho diferente de 1952 bytes (pública) ou 4032 bytes (privada), e o próprio identificador em `peer_keys`.
 
+### 7.4 Política de capacidade
+
+Cada instância aplica os limites abaixo depois de expirar o estado aplicável. Os valores são configuráveis por `HSLAuthV2Config(capacity=HSLAuthV2Capacity(...))`. Os argumentos preexistentes de configuração mantêm sua ordem e significado.
+
+| Estrutura | Global | Por identidade | Identidade usada |
+|---|---:|---:|---|
+| `pend_I` | 128 | 16 | Par esperado pelo iniciador |
+| `pend_R` | 128 | 16 | Identidade declarada em M1 |
+| `seen` | 512 | 64 | Identidade declarada em M1 |
+
+Os limites devem ser inteiros positivos, com exclusão de booleanos. Cada limite por identidade deve ser menor ou igual ao global correspondente. Os limites de `seen` devem ser pelo menos os respectivos limites de `pend_R`. Essa relação é uma escolha de dimensionamento. A validade de cada estrutura segue sua própria regra temporal.
+
+Os padrões são parâmetros experimentais. Permitem 16 pendências por identidade ativa e 128 por motor, e reservam quatro registros antirreplay por vaga de pendência para acomodar conclusões que mantêm `seen`. Com `W = 60 s`, a retenção máxima de `2W` dá aproximadamente **4,27 admissões de M1/s** globais (512/120) e **0,53/s** por identidade (64/120). Com retenção próxima de `W`, as estimativas são **8,53/s** globais e **1,07/s** por identidade. As estimativas supõem carga sustentada. Poucas identidades ativas podem atingir seus limites com o motor ainda abaixo do limite global. Pendências longas também reduzem a capacidade disponível. Em regime estável, seu número cresce aproximadamente com a taxa de admissões vezes a duração média de uma pendência. As estimativas tratam de admissões de M1. Conclusões de handshake dependem da entrega e validação de M2/M3, e a taxa instantânea depende do processamento e da ocupação naquele momento.
+
+A admissão rejeitada por capacidade levanta `HSLCapacityError`, subclasse de `HSLAuthError`, com a estrutura e o escopo (`global` ou `per identity`). Em `respond()`, a prioridade é validação de M1, janela temporal, replay, capacidade de `pend_R` e capacidade de `seen`. Em cada estrutura, o limite global tem prioridade. Uma M1 fora da janela é rejeitada por timestamp. M2 e M3 com pendência expirada são rejeitadas por ausência de pendência. Mensagens inválidas e replays mantêm seus motivos locais. A mensagem de rede permanece no formato da seção 6.
+
+`finish()` e `complete()` podem consumir pendências legítimas ainda válidas sob saturação. Rejeições por capacidade não removem entradas válidas, não inserem estado parcial e, em `respond()`, ocorrem antes de assinar. A verificação, assinatura e inserção permanecem serializadas pela mesma trava. A identidade declarada passa a ser autenticada pelo respondente somente em `complete()`.
+
+`occupancy()` retorna uma fotografia imutável das três contagens físicas e dos limites, sob a trava. A leitura não chama o relógio nem expira entradas. Por isso pode incluir entradas logicamente expiradas que ainda aguardam a próxima operação do motor. A fotografia contém somente contagens e configuração de capacidade.
+
 ---
 
 ## 8. Pseudocódigo
@@ -232,6 +252,8 @@ Na criação do motor, DEVE rejeitar: provedor cujo algoritmo de assinatura não
 ```
 INITIATE(idB):
   exige idB ≠ me e idB ∈ peer_keys
+  expira estado
+  exige capacidade global e por idB em pend_I
   nA ← Rand(32); tA ← agora
   pend_I[nA] ← (desafio, idB, agora)
   devolve Challenge(1, me, slot(me), nA, tA)
@@ -240,6 +262,7 @@ RESPOND(c):
   expira estado
   check_peer(c.idA, c.slotA, c.algA); pkA ← peer_keys[c.idA]
   exige |agora − c.tA| ≤ W e (c.idA, H(c)) ∉ seen
+  exige capacidade global e por c.idA em pend_R e seen
   nB ← Rand(32); T ← transcript(c, me, 1, slot(me), nB, pkA, pk_me)
   σB ← Sign(sk_me, CT(L_RESP, T))
   seen[(c.idA, H(c))] ← c.tA + W          # só depois da assinatura (R-02)
@@ -284,9 +307,9 @@ Sob A1–A6 e supondo ML-DSA-65 resistente a falsificação (EUF-CMA):
 | P1 | Se A aceita com par B, então B produziu `σB` sobre o mesmo `T`, com as mesmas identidades, nonces, contexto e chaves. |
 | P2 | Se B aceita com par A, então A produziu `σA` sobre `T ‖ lp(σB)`, com o mesmo `T` e a mesma `σB`. |
 | P3 | Uma assinatura produzida numa direção (ou num papel) não é aceita na outra. |
-| P4 | Uma mensagem 2 ou 3 repetida não leva a uma segunda aceitação; um desafio idêntico repetido dentro da janela é rejeitado. Uma variante adulterada da mensagem 1 recebe resposta (ao custo de uma assinatura), mas essa resposta não é aceita por A e não impede o desafio legítimo. |
+| P4 | Uma mensagem 2 ou 3 repetida não leva a uma segunda aceitação; um desafio idêntico repetido dentro da janela é rejeitado. Uma variante bem formada da mensagem 1 tem chave antirreplay distinta do desafio legítimo. Se for admitida, a resposta da variante é assinada sobre outro transcrito e A a rejeita. Tanto a variante quanto um desafio legítimo subsequente podem ser rejeitados por saturação. |
 
-Essas propriedades são **pretendidas** e **testadas** (seção 11). Não foram verificadas formalmente nem provadas.
+As propriedades são exercitadas nas regressões da seção 11. A seção 13 registra o alcance dos resultados simbólicos e as consultas inconclusivas.
 
 **Momento de aceitação.** A aceita B ao concluir `finish`, antes de B receber a mensagem 3; A não recebe confirmação de que B concluiu. B aceita A apenas em `complete`. Essa assimetria é própria do handshake de três mensagens e deve constar de qualquer modelo formal.
 
@@ -296,7 +319,7 @@ Essas propriedades são **pretendidas** e **testadas** (seção 11). Não foram 
 
 - **Comprometimento de `sk`:** quem obtém `sk_X` personifica `X` diante de todos os pares até a troca do registro. Não há revogação.
 - **Sem sigilo futuro e sem chave de sessão:** nada é cifrado e nenhum segredo é estabelecido.
-- **Custo assimétrico (negação de serviço):** a mensagem 1 não é autenticada, e B assina antes de autenticar A. Um atacante que conheça um identificador registrado pode forçar uma assinatura ML-DSA-65 por desafio e ocupar `pend_R` e `seen` por até `W` segundos. A medição registra o custo dessa assinatura. Não há limitação de taxa.
+- **Custo assimétrico e disponibilidade.** B assina cada M1 admitida antes de autenticar A. As pendências valem até criação mais `W`. Cada registro `seen` vale até `tA + W` e pode ter duração lógica de até `2W`: o primeiro instante permitido de admissão é `tA − W`. A próxima operação que executar a expiração remove as entradas vencidas. As quotas também limitam sessões legítimas. Uma identidade declarada pode consumir a quota atribuída a um par registrado sem autenticar-se como esse par. Permanecem possíveis saturação global, esgotamento da quota declarada, sobrecarga de processamento, contenção da trava e consumo no transporte ou em recursos externos ao motor.
 - **`session_id` público:** derivado de dados que trafegam em claro.
 - **Estado volátil:** como na v1, o registro contra repetição não sobrevive a reinício.
 - **Canais laterais:** a variação de tempo da assinatura ML-DSA-65 (amostragem por rejeição) e o comportamento da liboqs em tempo constante não foram analisados.
@@ -330,6 +353,7 @@ A v2 **não** mantém o HMAC com PSK. A autenticação é feita só pelas assina
 | Fora de ordem | `test_verify_before_response_is_rejected`, `test_response_without_challenge_is_rejected`, `test_wrong_message_type_is_rejected`, `test_v1_messages_are_rejected_by_v2` |
 | Troca de direção (P3) | `test_directional_labels_are_distinct`, `test_response_signature_cannot_be_used_as_verify`, `test_signature_under_one_label_fails_under_the_other`, `test_role_swap_signature_is_rejected`, `test_reflection_of_own_challenge_is_rejected`, `test_response_from_unexpected_peer_is_rejected` |
 | Só ML-DSA-65 | `test_engine_refuses_provider_with_other_signature_algorithm`, `test_other_algorithm_codes_are_refused_on_the_wire`, `test_non_ml_dsa_65_keys_are_refused`, `test_signature_of_other_length_is_refused` |
+| Quotas, admissão antes da assinatura, retenção e fotografia de estado | `test_hsl_auth_v2_m4.py`: validação dos seis limites, rejeição antes de assinar, recuperação após falha e expiração, concorrência e sessões pendentes sob saturação |
 | H-1, trava, enquadramento, higiene | `test_h1_invalid_response_does_not_cancel_pending_challenge`, `test_h1_invalid_verify_does_not_cancel_pending_session`, `test_concurrent_finish_completes_exactly_once`, `test_truncated_and_trailing_bytes_are_rejected`, `test_no_secret_material_in_repr`, `test_engine_rejects_self_in_peer_keys` |
 
 ---
@@ -337,7 +361,7 @@ A v2 **não** mantém o HMAC com PSK. A autenticação é feita só pelas assina
 ## 12. Não reivindicado
 
 - Segurança da v2 em sentido geral, resistência quântica do protocolo, nível de segurança NIST do protocolo (a categoria 3 é do algoritmo ML-DSA-65, não do handshake) ou equivalência com TLS 1.3.
-- Verificação formal (simbólica ou computacional): não há modelo ProVerif da v2.
+- Prova computacional do protocolo ou verificação mecanizada do código Python. O alcance do modelo simbólico está na seção 13.
 - Validação da liboqs ou do `liboqs-python`.
 - Adequação a IoT, telecomunicações ou qualquer ambiente-alvo; em particular, **a meta histórica de ~200 bytes não é atingível com ML-DSA-65** (uma única assinatura tem 3309 bytes; ver relatório).
 - Desempenho fora da máquina em que foi medido.
@@ -351,7 +375,7 @@ Esta seção registra a análise simbólica posterior ao estado inicial descrito
 
 ### 13.1 Modelo e correspondência
 
-SHA-256 de `hsl/hsl_auth_v2.py` = `c4face57d5b9995ad809e301d649d768c57ebed6bec37555a89cb9cd7ade00f2`
+SHA-256 de `hsl/hsl_auth_v2.py` = `80c41a7b477a8ca293917e8aa42991525218d535cd5cd2911c4edc4c137d51aa`
 
 O [modelo ProVerif](../../formal/proverif/hsl_auth_v2.pv) usa um atacante Dolev-Yao, dois nós honestos que podem executar ambos os papéis em sessões concorrentes sem limite e um nó registrado sob controle do atacante com chave própria. O registro local de chaves públicas é inicializado fora de banda e permanece fixo. Cada nó honesto conserva sua chave privada.
 
@@ -374,3 +398,9 @@ O [relatório](../research/hsl-v2-proverif-2026-12.md) registra os resultados, a
 O job [`proverif (HSL Auth v2)`](../../.github/workflows/formal.yml) confere o SHA-256 da implementação registrado acima, instala o ProVerif 2.05 com a mesma verificação do pacote-fonte da v1 e compara as linhas `RESULT` com os [gabaritos versionados](../../formal/proverif/expected/). A saída integral fica no artefato `proverif-v2-results`.
 
 No modelo principal, o ProVerif provou P1 e P2 nos dois sentidos, os testes de reflexão de P3 e a aceitação única de M2 e M3 em P4. A consulta de P4 sobre o registro de um desafio idêntico ficou inconclusiva. O controle produziu traços para P2 e para a aceitação de uma assinatura de M2 como M3.
+
+### 13.3 Correspondência após a política de capacidade (M4)
+
+Na projeção sobre mensagens, assinaturas, aceitações e estado válido, os novos ramos de capacidade rejeitam antes de gerar novo nonce, assinar ou inserir estado. As verificações criptográficas, o formato binário, o transcrito, os limiares de expiração e os pontos de consumo foram preservados. A rejeição pode executar a expiração preexistente, que remove apenas entradas vencidas. Sob relógio monotônico e configuração fixa, omitir esse passo de uma execução anterior preserva o estado válido no próximo passo relevante. A mesma trava serializa cada operação. A fotografia de ocupação é uma leitura sem efeitos de protocolo.
+
+O modelo existente abstrai as quotas e permanece adequado para as propriedades de segurança analisadas, com as abstrações da seção 13.1. O argumento é de inclusão de traços por inspeção, sem verificação mecanizada do Python. Ele não estabelece progresso, disponibilidade ou preservação de alcançabilidade, e a consulta de unicidade de registro de M1 permanece inconclusiva. A análise e os hashes das revisões estão no [relatório M4](../research/hsl-v2-m4-state-exhaustion-hardening-2026-12.md).
