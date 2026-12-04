@@ -1,0 +1,6 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+"formal/tamarin/hsl_auth_v2.spthy" (line 164, column 80):
+unexpected "!"
+expecting "." or "="

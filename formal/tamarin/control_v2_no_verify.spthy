@@ -1,0 +1,108 @@
+/* HSL Auth v2 — Controle B (M2-F): somente a verificação criptográfica de M3
+   foi removida. O modelo conserva as chaves, transcript, assinatura de M2,
+   estado pendente, antirreplay atômico e a consulta de ausência. */
+theory HSL_Auth_v2_No_Verify
+begin
+
+functions:
+  version/0, challenge/0, response/0, verify_message/0,
+  protocol_id/0, f0/0, base/0, alg/0, l_resp/0, l_ver/0, bad_signature/0,
+  pk/1, sign/3, verify/3, ok/0, slot/1, digest/1, lp/1, ct/2,
+  m1/7, m2/8, m3/4, transcript/14
+
+equations:
+  verify(sign(message, secret, randomness), message, pk(secret)) = ok
+
+rule Setup:
+  [ Fr(~sk_a), Fr(~sk_b), Fr(~sk_c) ]
+  --[ Setup('A','B','C') ]->
+  [ !Ltk('A', ~sk_a), !Ltk('B', ~sk_b),
+    !PeerKey('A', 'B', pk(~sk_b)), !PeerKey('B', 'A', pk(~sk_a)),
+    !PeerKey('A', 'C', pk(~sk_c)), !PeerKey('B', 'C', pk(~sk_c)),
+    ReplayLock('A'), ReplayLock('B'),
+    Out(<'A', pk(~sk_a)>), Out(<'B', pk(~sk_b)>), Out(<'C', pk(~sk_c)>),
+    Out(~sk_c), Out(bad_signature) ]
+
+rule Initiate:
+  [ !Ltk(node, sk_node), !PeerKey(node, peer, pk_peer), Fr(~n_a), Fr(~t_a) ]
+  --[ PendingI(node, peer, ~n_a) ]->
+  [ I_Pending(node, peer, sk_node, pk_peer, ~n_a, ~t_a),
+    Out(m1(version, challenge, alg, node, slot(node), ~n_a, ~t_a)) ]
+
+rule RespondAtomic:
+  [ In(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a)),
+    !Ltk(node, sk_node), !PeerKey(node, id_a, pk_a), ReplayLock(node),
+    Fr(~n_b), Fr(~r_b) ]
+  --[ CheckMiss(node, id_a, digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))),
+      SignB(node, id_a,
+        transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a), n_a, t_a,
+          node, alg, digest(pk(sk_node)), slot(node), ~n_b),
+        sign(ct(l_resp,
+          transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a), n_a, t_a,
+            node, alg, digest(pk(sk_node)), slot(node), ~n_b)), sk_node, ~r_b)),
+      ReplayInsert(node, id_a, digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))),
+      RecordChallenge(node, id_a, digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))),
+      PendingR(node, id_a, ~n_b) ]->
+  [ ReplayLock(node),
+    !Seen(node, id_a, digest(m1(version, challenge, alg, id_a, slot(id_a), n_a, t_a))),
+    R_Pending(node, id_a, pk_a, ~n_b,
+      transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a), n_a, t_a,
+        node, alg, digest(pk(sk_node)), slot(node), ~n_b),
+      sign(ct(l_resp,
+        transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a), n_a, t_a,
+          node, alg, digest(pk(sk_node)), slot(node), ~n_b)), sk_node, ~r_b)),
+    Out(m2(version, response, alg, node, slot(node), n_a, ~n_b,
+      sign(ct(l_resp,
+        transcript(protocol_id, f0, base, id_a, alg, digest(pk_a), slot(id_a), n_a, t_a,
+          node, alg, digest(pk(sk_node)), slot(node), ~n_b)), sk_node, ~r_b))) ]
+
+rule FinishInitiator:
+  [ I_Pending(node, peer, sk_node, pk_peer, n_a, t_a),
+    In(m2(version, response, alg, peer, slot(peer), n_a, n_b, sig_b)),
+    Eq(verify(sig_b, ct(l_resp,
+      transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)), slot(node), n_a, t_a,
+        peer, alg, digest(pk_peer), slot(peer), n_b)), pk_peer), ok), Fr(~r_a) ]
+  --[ ConsumeI(node, n_a),
+      AcceptI(node, peer, transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)), slot(node), n_a, t_a,
+        peer, alg, digest(pk_peer), slot(peer), n_b), sig_b),
+      BeginI(node, peer, transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)), slot(node), n_a, t_a,
+        peer, alg, digest(pk_peer), slot(peer), n_b), sig_b,
+        sign(ct(l_ver, <transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)), slot(node), n_a, t_a,
+          peer, alg, digest(pk_peer), slot(peer), n_b), lp(sig_b)>), sk_node, ~r_a)) ]->
+  [ Out(m3(version, verify_message, n_b,
+      sign(ct(l_ver, <transcript(protocol_id, f0, base, node, alg, digest(pk(sk_node)), slot(node), n_a, t_a,
+        peer, alg, digest(pk_peer), slot(peer), n_b), lp(sig_b)>), sk_node, ~r_a))) ]
+
+/* Alteração única do controle B: a regra ainda consome o mesmo estado
+   pendente e requer a mesma forma de M3, mas não contém Eq(verify(...),ok). */
+rule CompleteResponderNoVerify:
+  [ R_Pending(node, id_a, pk_a, n_b, t, sig_b),
+    In(m3(version, verify_message, n_b, sig_a)) ]
+  --[ ConsumeR(node, n_b), AcceptR(node, id_a, t, sig_b, sig_a) ]->
+  [ ]
+
+restriction check_miss_reflects_no_prior_insert:
+  "All node id_a d #i.
+     CheckMiss(node, id_a, d) @ #i ==>
+       not (Ex #j. ReplayInsert(node, id_a, d) @ #j & #j < #i)"
+
+lemma executable_honest_handshake:
+  exists-trace
+  "Ex t sig_b sig_a #i #j.
+     AcceptI('A', 'B', t, sig_b) @ #i & AcceptR('B', 'A', t, sig_b, sig_a) @ #j"
+
+/* This trace is the expected P2 failure: B accepts a public arbitrary value
+   as M3 for declared A, and no matching BeginI(A,B,T,sigmaB,bad_signature)
+   exists. */
+lemma p2_fails_without_m3_verification:
+  exists-trace
+  "Ex t sig_b #i.
+     AcceptR('B', 'A', t, sig_b, bad_signature) @ #i &
+     not (Ex #j. BeginI('A', 'B', t, sig_b, bad_signature) @ #j)"
+
+lemma p1_still_requires_m2_signature:
+  "All t sig_b #i.
+     AcceptI('A', 'B', t, sig_b) @ #i ==>
+       (Ex #j. SignB('B', 'A', t, sig_b) @ #j & #j < #i)"
+
+end
