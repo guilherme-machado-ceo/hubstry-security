@@ -30,7 +30,9 @@ class Node:
         key = Keypair(public.pop(name), settings["key_path"].read_bytes())
         self.clock = Clock()
         self.events = Events(settings["path"], name, settings["id"], self.clock)
-        self.engine = hsl.HSLAuthV2Engine(name, key, public, provider=backend, clock=self.clock)
+        config = protocol_config(hsl, settings["protocol"])
+        self.engine = hsl.HSLAuthV2Engine(name, key, public, provider=backend, config=config, clock=self.clock)
+        self.events.write("protocol_config", config=asdict(self.engine.config))
         self.hsl = hsl
         self.timeout = settings["timeout"]
 
@@ -137,3 +139,12 @@ def run_responder(control, settings):
     node.occupancy()
     serve(control, settings, node.responder)
     node.occupancy()
+
+
+def protocol_config(hsl, declared):
+    parameters = dict(declared)
+    parameters["capacity"] = hsl.HSLAuthV2Capacity(**parameters["capacity"])
+    config = hsl.HSLAuthV2Config(**parameters)
+    if asdict(config) != declared:
+        raise ValueError("incomplete declared protocol configuration")
+    return config

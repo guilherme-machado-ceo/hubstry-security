@@ -5,16 +5,29 @@ from collections import Counter, defaultdict
 import csv
 import json
 from pathlib import Path
+from subprocess import CalledProcessError
+
+from .provenance import verify_checksums, verify_sources
 
 
 def _result(verdict, reason, *, critical=False):
     return {"verdict": verdict, "reason": reason, "critical": critical}
 
 
-def _transport_result(errors, intentional_timeout):
-    if errors == ["TimeoutError"] and intentional_timeout:
-        return _result("PASS", "expected transport timeout")
-    return _result("INVALID", "transport error")
+def _declared_timeout(errors, expected):
+    if len(errors) != 1 or errors[0].get("exc_class") != "TimeoutError":
+        return False
+    declaration = expected.get("intentional_timeout")
+    fields = ("node_id", "role", "step")
+    return (isinstance(declaration, dict)
+            and all(declaration.get(key) and declaration[key] == errors[0].get(key) for key in fields))
+
+
+def _legacy_timeout(errors, expected):
+    # Compatibility for the original context-free synthetic classifier fixture.
+    # Recorded scenario evidence always supplies a node_id and needs a structured declaration.
+    return (expected.get("intentional_timeout") is True
+            and errors == [{"kind": "frame_error", "exc_class": "TimeoutError"}])
 
 
 def _accept_counts(events):
@@ -33,14 +46,39 @@ def classify(events, expected, *, valid=True):
 
 
 def _expected_result(events, expected, matching):
-    errors = [e["exc_class"] for e in events if e["kind"] == "frame_error"]
-    if errors:
-        return _transport_result(errors, expected.get("intentional_timeout"))
+    errors = [e for e in events if e["kind"] == "frame_error"]
+    timed_out = _declared_timeout(errors, expected) or _legacy_timeout(errors, expected)
+    if errors and not timed_out:
+        return _result("INVALID", "unexpected transport error")
     if expected.get("characterize"):
         return _result("CHARACTERIZED", "observations only")
     if not matching:
         return _result("INCONCLUSIVE", "missing acceptance evidence")
+    if expected.get("intentional_timeout") and not timed_out:
+        return _result("INCONCLUSIVE", "missing timeout evidence")
+    if not _rejections_match(events, expected.get("reject", [])):
+        return _result("INCONCLUSIVE", "missing or uncorrelated rejection evidence")
+    if timed_out:
+        return _result("PASS", "expected transport timeout and outcomes observed")
     return _result("PASS", "expected accepts observed")
+
+
+def _rejections_match(events, expected):
+    fields = ("node_id", "role", "step", "reason")
+    rejects = [e for e in events if e["kind"] == "reject"]
+    observed = Counter(tuple(e.get(key) for key in fields) for e in rejects)
+    if observed != Counter(tuple(e[key] for key in fields) for e in expected):
+        return False
+    return all(_previous_pending(events, e) for e in rejects if e["reason"].startswith("no pending"))
+
+
+def _previous_pending(events, rejection):
+    return any(e["kind"] == "admit" and _same_local_operation(e, rejection)
+               and rejection.get("operation_id") and e["seq"] < rejection["seq"] for e in events)
+
+
+def _same_local_operation(left, right):
+    return all(left.get(key) == right.get(key) for key in ("node_id", "role", "operation_id"))
 
 
 def _matching_session(events, initiator):
@@ -115,6 +153,28 @@ def _has_admission_evidence(events, spec):
             and barriers == expected_barriers and _occupancy_evidence(events, spec["count"]))
 
 
+def _admission_precedes_acceptance(admission, acceptance, events, parallel):
+    if not _same_local_operation(admission, acceptance) or admission["peer_id"] != acceptance["peer_id"]:
+        return False
+    actor = [e for e in events if e["node_id"] == acceptance["node_id"]]
+    snapshots = [e["seq"] for e in actor if e["kind"] == "occupancy"]
+    if len(snapshots) != 2:
+        return False
+    start, end = snapshots
+    if parallel and acceptance["role"] == "initiator":
+        barriers = [e["seq"] for e in actor if e["kind"] == "barrier"]
+        if len(barriers) != 1 or not start < barriers[0]:
+            return False
+        start = barriers[0]
+    return start < admission["seq"] < acceptance["seq"] < end
+
+
+def _operation_admissions(operation, events, parallel):
+    admitted = {e["role"]: e for e in operation if e["kind"] == "admit"}
+    return all(e["role"] in admitted and _admission_precedes_acceptance(admitted[e["role"]], e, events, parallel)
+               for e in operation if e["kind"] == "accept")
+
+
 def analyze_scenario(events, spec):
     count = spec["count"]
     result = classify(events, {"accept": {"initiator": count, "responder": count}},
@@ -144,6 +204,8 @@ def _validate_operations(operations, events, spec):
         result = _validate_operation(operation, spec["initiator"])
         if result["verdict"] != "PASS":
             return result
+        if not _operation_admissions(operation, events, spec["parallel"]):
+            return _result("INCONCLUSIVE", "admission does not precede acceptance within the operation")
         session_ids.update(e["session_id_hex"] for e in operation if e["kind"] == "accept")
     return _validate_scenario_evidence(events, spec, session_ids)
 
@@ -161,23 +223,47 @@ def _read_events(directory):
     return [json.loads(line) for path in files for line in path.read_text().splitlines()]
 
 
-def analyze(directory):
+def _effective_protocol_matches(events, protocol):
+    configurations = [e for e in events if e["kind"] == "protocol_config"]
+    return (Counter(e["node_id"] for e in configurations) == {"A": 1, "B": 1, "C": 1}
+            and all(e["config"] == protocol and e["seq"] == 1 for e in configurations))
+
+
+def analyze(directory, *, collecting=False):
+    """Verify archived evidence before reanalysis and write only during collection."""
+    try:
+        verdicts, samples = _analyze_evidence(directory, collecting=collecting)
+    except (OSError, ValueError, KeyError, TypeError, CalledProcessError) as error:
+        verdicts = {"campaign": _result("INVALID", f"evidence validation failed: {error}")}
+        samples = []
+    if collecting:
+        _save_results(directory, verdicts, samples)
+    return verdicts
+
+
+def _analyze_evidence(directory, *, collecting):
+    if not collecting:
+        verify_checksums(directory)
     manifest = json.loads((directory / "manifest.json").read_text())
     if manifest["status"] != "ready":
-        verdicts = {"campaign": _result("INVALID", manifest["reason"])}
-        _save_results(directory, verdicts, [])
-        return verdicts
-
-    criteria = json.loads((directory / "criteria.json").read_text())
+        return {"campaign": _result("INVALID", manifest["reason"])}, []
+    criteria_bytes = (directory / "criteria.json").read_bytes()
+    verify_sources(manifest, criteria_bytes)
+    criteria = json.loads(criteria_bytes)
+    protocol = manifest.get("protocol")
+    if protocol is not None and protocol != criteria["protocol"]:
+        raise ValueError("manifest protocol differs from the registered criteria")
     verdicts = {}
     samples = []
     for scenario in criteria["scenarios"]:
         identifier = scenario["id"]
         events = _read_events(directory / "events" / identifier)
+        if protocol is not None and not _effective_protocol_matches(events, protocol):
+            verdicts[identifier] = _result("INVALID", "effective protocol configuration mismatch")
+            continue
         verdicts[identifier] = analyze_scenario(events, scenario)
         samples.extend(_samples(events))
-    _save_results(directory, verdicts, samples)
-    return verdicts
+    return verdicts, samples
 
 
 def _samples(events):
@@ -198,7 +284,10 @@ def _save_results(directory, verdicts, samples):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", required=True, type=Path)
-    analyze(parser.parse_args().evidence)
+    verdicts = analyze(parser.parse_args().evidence)
+    print(json.dumps(verdicts, indent=2, sort_keys=True))
+    if any(result["verdict"] == "INVALID" for result in verdicts.values()):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

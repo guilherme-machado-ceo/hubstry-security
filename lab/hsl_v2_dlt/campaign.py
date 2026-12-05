@@ -15,7 +15,7 @@ import sys
 from .analyze import analyze
 from .keys import BackendUnavailable, generate, private_directory, provider, save_registry, scan
 from .node import run_client, run_responder
-from .provenance import LIBOQS_COMMIT, ROOT, checksums, committed_sources, write_json
+from .provenance import LIBOQS_COMMIT, ROOT, backend_files, checksums, committed_sources, write_json
 from .proxy import run_proxy
 
 IDENTITIES = ("A", "B", "C")
@@ -107,8 +107,7 @@ def _run_scenarios(criteria, directory, backend):
         registry = generate(backend, keys, IDENTITIES)
         save_registry(directory / "registry.json", registry)
         for spec in criteria["scenarios"]:
-            _run_scenario(spec, directory, registry, keys)
-        analyze(directory)
+            _run_scenario(dict(spec, protocol=criteria["protocol"]), directory, registry, keys)
         matches = scan(directory, [(keys / identity).read_bytes() for identity in IDENTITIES])
         if matches:
             raise RuntimeError("private material detected; do not publish this directory")
@@ -141,14 +140,17 @@ def run(criteria_path, directory):
         manifest.update(commit=commit, sha256=hashes, hash_method="git show <commit>:<path>")
         backend, versions = provider()
         manifest["backend"] = versions
+        manifest["backend_files"] = backend_files(backend, hashes)
+        settings = json.loads(criteria)
+        manifest["protocol"] = settings["protocol"]
         (directory / "criteria.json").write_bytes(criteria)
         write_json(manifest_path, manifest)
-        _run_scenarios(json.loads(criteria), directory, backend)
-    except (BackendUnavailable, ValueError, OSError, RuntimeError, EOFError) as error:
+        _run_scenarios(settings, directory, backend)
+    except (BackendUnavailable, KeyError, TypeError, ValueError, OSError, RuntimeError, EOFError) as error:
         manifest.update(status="invalid", reason=type(error).__name__)
     manifest["utc_end"] = _now()
     write_json(manifest_path, manifest)
-    result = analyze(directory)
+    result = analyze(directory, collecting=True)
     checksums(directory)
     return result
 
