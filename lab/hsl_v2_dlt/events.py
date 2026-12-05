@@ -1,5 +1,6 @@
 """Thread-safe, per-process evidence for the laboratory."""
 
+from collections import defaultdict
 from hashlib import sha256
 import json
 import os
@@ -39,3 +40,23 @@ def operation_id(challenge):
 
 def same_local_operation(left, right):
     return all(left.get(key) == right.get(key) for key in ("node_id", "role", "operation_id"))
+
+
+def group_by(events, field):
+    groups = defaultdict(list)
+    for event in events:
+        groups[event[field]].append(event)
+    return groups
+
+
+def _one_ordered_process(stream):
+    sequences = [event["seq"] for event in stream]
+    pids = {event["pid"] for event in stream}
+    return sequences == list(range(1, len(stream) + 1)) and len(pids) == 1
+
+
+def valid_process_logs(events):
+    actors = group_by(events, "node_id")
+    return (set(actors) == {"A", "B", "C", "proxy"}
+            and len({event["pid"] for event in events}) == 4
+            and all(_one_ordered_process(stream) for stream in actors.values()))

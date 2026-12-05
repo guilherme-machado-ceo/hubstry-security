@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from .admissions import rejections_match
+from .rejection_evidence import rejections_match
 from .transport_evidence import declared_timeout, legacy_timeout
 
 
