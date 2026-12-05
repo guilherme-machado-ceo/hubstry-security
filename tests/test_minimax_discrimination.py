@@ -17,17 +17,27 @@ SIZES = (*range(1, 66), 128, 257, 512, 1024)
 IDENTITY = np.eye(2)
 
 
+def _primal_certifies(rhos, claimed, povm, tolerance):
+    hits = np.einsum("kij,kji->k", rhos, povm).real
+    checks = (np.linalg.norm(IDENTITY - povm.sum(axis=0), ord=2) <= tolerance,
+              np.linalg.eigvalsh(povm).min() >= -tolerance,
+              hits.min() >= claimed - tolerance)
+    return all(checks)
+
+
+def _dual_certifies(rhos, claimed, prior, dual, tolerance):
+    slack = dual - prior[:, None, None] * rhos
+    checks = (abs(prior.sum() - 1.0) <= tolerance, prior.min() >= -tolerance,
+              np.linalg.eigvalsh(slack).min() >= -tolerance,
+              np.trace(dual).real <= claimed + tolerance)
+    return all(checks)
+
+
 def _certified(n, claimed, povm, prior, dual, tolerance=TOLERANCE):
     """True iff (povm, prior, dual) certify `claimed` as P_minimax(n)."""
     rhos = minimax.density_matrices(minimax.bloch_vectors(n))
-    primal_ok = (np.linalg.norm(IDENTITY - povm.sum(axis=0), ord=2) <= tolerance
-                 and np.linalg.eigvalsh(povm).min() >= -tolerance
-                 and np.einsum("kij,kji->k", rhos, povm).real.min() >= claimed - tolerance)
-    slack = dual - prior[:, None, None] * rhos
-    dual_ok = (abs(prior.sum() - 1.0) <= tolerance and prior.min() >= -tolerance
-               and np.linalg.eigvalsh(slack).min() >= -tolerance
-               and np.trace(dual).real <= claimed + tolerance)
-    return bool(primal_ok and dual_ok)
+    return bool(_primal_certifies(rhos, claimed, povm, tolerance)
+                and _dual_certifies(rhos, claimed, prior, dual, tolerance))
 
 
 @pytest.mark.parametrize("n", SIZES)
@@ -64,127 +74,149 @@ def test_stationary_point_data():
     assert four["objective_max"] == pytest.approx(9 / 2, abs=1e-12)
 
 
-def test_exact_rational_n4():
-    """n = 4 in exact rational arithmetic, in Bloch form."""
+def _dot(x, y):
+    return sum(a * b for a, b in zip(x, y))
+
+
+def _exact_data(b, v):
+    """Exact q, d_k, F, t and prior for Bloch vectors b and an interior point v."""
+    q = 1 - _dot(v, v)
+    d = [1 - _dot(v, bk) for bk in b]
+    f = q * sum(1 / x for x in d)
+    return q, d, f, 2 / f, [q / (f * x) for x in d]
+
+
+def _exact_povm_parts(b, v, q, d, t):
+    """E_k = (t / (2 d^2)) [(2d - q) I + (q b - 2 d v) . sigma] as (trace, vector) pairs."""
+    traces = [t * (2 * x - q) / x**2 for x in d]
+    vectors = [[t * (q * bk[i] - 2 * x * v[i]) / (2 * x**2) for i in range(3)] for bk, x in zip(b, d)]
+    return traces, vectors
+
+
+def test_exact_rational_n4_values():
     b = [(Q(0), Q(0), Q(1)), (Q(0), Q(1), Q(0)), (Q(0), Q(0), Q(-1)), (Q(0), Q(1), Q(0))]
     v = (Q(0), Q(1, 2), Q(0))
-    q = 1 - sum(x * x for x in v)
-    d = [1 - sum(x * y for x, y in zip(v, bk)) for bk in b]
-    f = q * sum(1 / x for x in d)
-    assert f == Q(9, 2)
-    t = 2 / f
-    assert t == Q(4, 9)
-    prior = [q / (f * x) for x in d]
+    q, d, f, t, prior = _exact_data(b, v)
+    assert (f, t) == (Q(9, 2), Q(4, 9))
     assert prior == [Q(1, 6), Q(1, 3), Q(1, 6), Q(1, 3)] and sum(prior) == 1
-    # E_k = (t / (2 d^2)) [ (2d - q) I + (q b - 2 d v) . sigma ]
-    weights = [t * (2 * x - q) / x**2 for x in d]
-    vector_parts = [[t * (q * bk[i] - 2 * x * v[i]) / (2 * x**2) for i in range(3)]
-                    for bk, x in zip(b, d)]
-    assert sum(weights) == 2
-    assert [sum(part[i] for part in vector_parts) for i in range(3)] == [0, 0, 0]
-    # hit = Tr(rho_k E_k) = (weight + b_k . vector)/... with Tr E_k = weight, E = (w I + u.sigma)/2*2
-    for bk, w_k, part in zip(b, weights, vector_parts):
-        assert (w_k / 2) + sum(x * y for x, y in zip(bk, part)) == t
-    # dual slack: Y = (c I + w . sigma)/2 with c = t, w = t v
+
+
+def test_exact_rational_n4_primal_and_dual():
+    b = [(Q(0), Q(0), Q(1)), (Q(0), Q(1), Q(0)), (Q(0), Q(0), Q(-1)), (Q(0), Q(1), Q(0))]
+    v = (Q(0), Q(1, 2), Q(0))
+    q, d, _, t, prior = _exact_data(b, v)
+    traces, vectors = _exact_povm_parts(b, v, q, d, t)
+    assert sum(traces) == 2
+    assert [sum(part[i] for part in vectors) for i in range(3)] == [0, 0, 0]
+    for bk, trace, part in zip(b, traces, vectors):
+        assert trace / 2 + _dot(bk, part) == t  # Tr(rho_k E_k)
     c, w = t, tuple(t * x for x in v)
     for bk, p_k in zip(b, prior):
-        gap = (c - p_k) ** 2 - sum((w[i] - p_k * bk[i]) ** 2 for i in range(3))
-        assert gap == 0 and c >= p_k  # tight, as complementarity requires
+        residual = (c - p_k) ** 2 - _dot([a - p_k * x for a, x in zip(w, bk)],
+                                         [a - p_k * x for a, x in zip(w, bk)])
+        assert residual == 0 and c >= p_k  # tight, as complementarity requires
 
 
 def test_exact_rational_n3_bloch_norms():
     """n = 3 dual: all squared norms are rational even though b_1 has sqrt(3)."""
     v = (Q(0), Q(2, 5), Q(-1, 5))
-    squares = [(Q(0), Q(0), Q(1)), (Q(3, 16), Q(9, 16), Q(1, 4))]  # b_k components squared
-    # b_0 = (0, 0, 1); b_1 = (-sqrt3/4, 3/4, -1/2) = b_2 up to the sign of x.
     d0 = 1 - v[2]
     d1 = 1 - (v[1] * Q(3, 4) + v[2] * Q(-1, 2))
     assert (d0, d1) == (Q(6, 5), Q(3, 5))
-    q = 1 - sum(x * x for x in v)
+    q = 1 - _dot(v, v)
     f = q * (1 / d0 + 2 / d1)
-    assert f == Q(10, 3)
     t = 2 / f
-    assert t == Q(3, 5)
-    prior = (q / (f * d0), q / (f * d1), q / (f * d1))
-    assert prior == (Q(1, 5), Q(2, 5), Q(2, 5)) and sum(prior) == 1
-    c, w = t, tuple(t * x for x in v)
-    # |w - p b_0|^2 and |w - p b_1|^2 using b_1 . b_1 pieces; x part: 3/16 p^2
-    p0, p1 = prior[0], prior[1]
+    assert (f, t) == (Q(10, 3), Q(3, 5))
+    p0, p1 = q / (f * d0), q / (f * d1)
+    assert (p0, p1) == (Q(1, 5), Q(2, 5)) and p0 + 2 * p1 == 1
+    w = tuple(t * x for x in v)
+    # b_0 = (0, 0, 1); b_1 = (-sqrt3/4, 3/4, -1/2): its squared x component is 3/16.
     norm0 = w[0] ** 2 + w[1] ** 2 + (w[2] - p0) ** 2
-    norm1 = p1 ** 2 * squares[1][0] + (w[1] - p1 * Q(3, 4)) ** 2 + (w[2] + p1 * Q(1, 2)) ** 2
-    assert (c - p0) ** 2 == norm0 and (c - p1) ** 2 == norm1  # both tight
+    norm1 = p1**2 * Q(3, 16) + (w[1] - p1 * Q(3, 4)) ** 2 + (w[2] + p1 * Q(1, 2)) ** 2
+    assert (t - p0) ** 2 == norm0 and (t - p1) ** 2 == norm1  # both tight
 
 
-def test_exact_algebraic_n3_n4_with_sympy():
+def _sympy_sigma(sp):
+    return [sp.Matrix([[0, 1], [1, 0]]), sp.Matrix([[0, -sp.I], [sp.I, 0]]), sp.Matrix([[1, 0], [0, -1]])]
+
+
+def _sympy_certificate(sp, n, v):
+    sigma = _sympy_sigma(sp)
+
+    def dot(vec):
+        return sum((vec[i] * sigma[i] for i in range(3)), sp.zeros(2))
+
+    thetas = [2 * sp.pi * k / n for k in range(n)]
+    b = [sp.Matrix([sp.sin(x) * sp.cos(x), sp.sin(x) ** 2, sp.cos(x)]).applyfunc(sp.nsimplify)
+         for x in thetas]
+    q = 1 - (v.T * v)[0]
+    d = [sp.simplify(1 - (v.T * bk)[0]) for bk in b]
+    f = sp.simplify(q * sum(1 / x for x in d))
+    t = sp.simplify(2 / f)
+    a_matrix = sp.eye(2) - dot(v)
+    rhos = [(sp.eye(2) + dot(bk)) / 2 for bk in b]
+    povm = [t * a_matrix * r * a_matrix / x**2 for r, x in zip(rhos, d)]
+    y = t * (sp.eye(2) + dot(v)) / 2
+    prior = [sp.simplify(q / (f * x)) for x in d]
+    return t, rhos, povm, y, prior
+
+
+def _assert_sympy_optimal(sp, t, rhos, povm, y, prior):
+    assert sp.simplify(sum(povm, sp.zeros(2)) - sp.eye(2)) == sp.zeros(2)
+    assert sp.simplify(sum(prior)) == 1 and sp.simplify(y.trace() - t) == 0
+    for r, e, p in zip(rhos, povm, prior):
+        slack = y - p * r
+        assert sp.simplify((r * e).trace() - t) == 0
+        assert sp.simplify(slack.det()) == 0 and sp.simplify(slack.trace()) >= 0
+        assert sp.simplify(slack * e) == sp.zeros(2)
+
+
+@pytest.mark.parametrize("n", (3, 4))
+def test_exact_algebraic_with_sympy(n):
     sp = pytest.importorskip("sympy")
-    for n, value in ((3, sp.Rational(3, 5)), (4, sp.Rational(4, 9))):
-        thetas = [2 * sp.pi * k / n for k in range(n)]
-        b = [sp.Matrix([sp.sin(t) * sp.cos(t), sp.sin(t) ** 2, sp.cos(t)]).applyfunc(sp.nsimplify)
-             for t in thetas]
-        v = sp.Matrix({3: [0, sp.Rational(2, 5), -sp.Rational(1, 5)],
-                       4: [0, sp.Rational(1, 2), 0]}[n])
-        q = 1 - (v.T * v)[0]
-        d = [sp.simplify(1 - (v.T * bk)[0]) for bk in b]
-        f = sp.simplify(q * sum(1 / x for x in d))
-        t_val = sp.simplify(2 / f)
-        assert t_val == value
-        sigma = [sp.Matrix([[0, 1], [1, 0]]), sp.Matrix([[0, -sp.I], [sp.I, 0]]),
-                 sp.Matrix([[1, 0], [0, -1]])]
-        dot = lambda vec: sum((vec[i] * sigma[i] for i in range(3)), sp.zeros(2))
-        a_matrix = sp.eye(2) - dot(v)
-        rhos = [(sp.eye(2) + dot(bk)) / 2 for bk in b]
-        povm = [t_val * a_matrix * r * a_matrix / x**2 for r, x in zip(rhos, d)]
-        assert sp.simplify(sum(povm, sp.zeros(2)) - sp.eye(2)) == sp.zeros(2)
-        y = t_val * (sp.eye(2) + dot(v)) / 2
-        prior = [sp.simplify(q / (f * x)) for x in d]
-        assert sp.simplify(sum(prior)) == 1
-        for r, e, p in zip(rhos, povm, prior):
-            assert sp.simplify((r * e).trace() - t_val) == 0
-            slack = y - p * r
-            assert sp.simplify(slack.det()) == 0 and sp.simplify(slack.trace()) >= 0
-            assert sp.simplify(slack * e) == sp.zeros(2)
-        assert sp.simplify(y.trace() - t_val) == 0
+    v = sp.Matrix({3: [0, sp.Rational(2, 5), -sp.Rational(1, 5)], 4: [0, sp.Rational(1, 2), 0]}[n])
+    t, rhos, povm, y, prior = _sympy_certificate(sp, n, v)
+    assert t == {3: sp.Rational(3, 5), 4: sp.Rational(4, 9)}[n]
+    _assert_sympy_optimal(sp, t, rhos, povm, y, prior)
 
 
-def test_concavity_and_unique_maximizer():
-    rng = np.random.default_rng(20261205)
-    for n in (3, 4, 5, 7, 9, 16, 31):
-        vectors = minimax.bloch_vectors(n)
-        best = minimax.objective(minimax.solve_reference(n)["v"], vectors)
-        for _ in range(300):
-            point = rng.normal(size=3)
-            point *= rng.uniform(0, 0.999) / np.linalg.norm(point)
-            _, _, hessian = minimax.gradient_hessian(point, vectors)
-            assert np.linalg.eigvalsh(hessian).max() < 0
-            assert minimax.objective(point, vectors) <= best + 1e-12
+def _random_interior_point(rng, radius_limit):
+    point = rng.normal(size=3)
+    return point * rng.uniform(0, radius_limit) / np.linalg.norm(point)
 
 
-def test_boundary_values_stay_below_the_maximum():
-    for n in (3, 4, 5, 6, 8, 9, 16, 31):
-        vectors = minimax.bloch_vectors(n)
-        best = minimax.objective(minimax.solve_reference(n)["v"], vectors)
-        multiplicity = 2 if n % 4 == 0 else 1
-        assert best > 2 * multiplicity
-        rng = np.random.default_rng(n)
-        for _ in range(50):
-            direction = rng.normal(size=3)
-            direction /= np.linalg.norm(direction)
-            for radius in (1 - 1e-6, 1 - 1e-9):
-                value = minimax.objective(radius * direction, vectors)
-                assert value < best
+@pytest.mark.parametrize("n", (3, 4, 5, 7, 9, 16, 31))
+def test_concavity_and_unique_maximizer(n):
+    rng = np.random.default_rng(20261205 + n)
+    vectors = minimax.bloch_vectors(n)
+    best = minimax.objective(minimax.solve_reference(n)["v"], vectors)
+    for point in (_random_interior_point(rng, 0.999) for _ in range(300)):
+        _, _, hessian = minimax.gradient_hessian(point, vectors)
+        assert np.linalg.eigvalsh(hessian).max() < 0
+        assert minimax.objective(point, vectors) <= best + 1e-12
 
 
-def test_boundary_identity_and_value_at_origin():
-    for n in (3, 4, 5, 8):
-        vectors = minimax.bloch_vectors(n)
-        rng = np.random.default_rng(n)
-        for _ in range(20):
-            v = rng.normal(size=3)
-            v *= rng.uniform(0, 0.99) / np.linalg.norm(v)
-            d = 1 - vectors @ v
-            q = 1 - v @ v
-            np.testing.assert_allclose(2 * d - q, np.sum((vectors - v) ** 2, axis=1), atol=1e-12)
-        assert minimax.objective(np.zeros(3), vectors) == pytest.approx(n)
+@pytest.mark.parametrize("n", (3, 4, 5, 6, 8, 9, 16, 31))
+def test_boundary_values_stay_below_the_maximum(n):
+    vectors = minimax.bloch_vectors(n)
+    best = minimax.objective(minimax.solve_reference(n)["v"], vectors)
+    multiplicity = 2 if n % 4 == 0 else 1
+    assert best > 2 * multiplicity
+    rng = np.random.default_rng(n)
+    directions = [_random_interior_point(rng, 1.0) for _ in range(50)]
+    for direction in directions:
+        unit = direction / np.linalg.norm(direction)
+        assert all(minimax.objective(radius * unit, vectors) < best for radius in (1 - 1e-6, 1 - 1e-9))
+
+
+@pytest.mark.parametrize("n", (3, 4, 5, 8))
+def test_boundary_identity_and_value_at_origin(n):
+    vectors = minimax.bloch_vectors(n)
+    rng = np.random.default_rng(n)
+    for v in (_random_interior_point(rng, 0.99) for _ in range(20)):
+        d, q = 1 - vectors @ v, 1 - v @ v
+        np.testing.assert_allclose(2 * d - q, np.sum((vectors - v) ** 2, axis=1), atol=1e-12)
+    assert minimax.objective(np.zeros(3), vectors) == pytest.approx(n)
 
 
 def test_singular_branch_is_not_optimal_for_n4():
@@ -198,17 +230,19 @@ def test_singular_branch_is_not_optimal_for_n4():
     assert np.trace(dual).real > minimax.p_minimax(4) + 0.05
 
 
-def test_equatorial_value_and_negative_control():
-    for n in range(2, 40):
-        vectors = minimax.equatorial_bloch_vectors(n)
-        rhos = minimax.density_matrices(vectors)
-        povm = (2 / n) * rhos
-        assert np.linalg.norm(IDENTITY - povm.sum(axis=0), ord=2) <= TOLERANCE
-        hits = np.einsum("kij,kji->k", rhos, povm).real
-        np.testing.assert_allclose(hits, 2 / n, atol=TOLERANCE)
-        # Upper bound: sum_k Tr(rho_k E_k) <= sum_k Tr E_k = 2, so 2/n - eps is not sharp.
-        assert hits.min() > minimax.equatorial_value(n) - 1e-9
-        assert not hits.min() >= 2 / n + 1e-6
+@pytest.mark.parametrize("n", range(2, 40))
+def test_equatorial_value_and_negative_control(n):
+    rhos = minimax.density_matrices(minimax.equatorial_bloch_vectors(n))
+    povm = (2 / n) * rhos
+    assert np.linalg.norm(IDENTITY - povm.sum(axis=0), ord=2) <= TOLERANCE
+    hits = np.einsum("kij,kji->k", rhos, povm).real
+    np.testing.assert_allclose(hits, 2 / n, atol=TOLERANCE)
+    # sum_k Tr(rho_k E_k) <= sum_k Tr E_k = 2, so no POVM reaches 2/n + eps for every k.
+    assert hits.min() > minimax.equatorial_value(n) - 1e-9
+    assert not hits.min() >= 2 / n + 1e-6
+
+
+def test_equatorial_singleton():
     assert minimax.equatorial_value(1) == 1.0
 
 

@@ -1,4 +1,4 @@
-start 2026-12-05T14:55:04Z
+start 2026-12-05T15:06:41Z
 reference n=1: True
 reference n=2: True
 reference n=3: True
@@ -71,4 +71,4 @@ equatorial n=64: True
 equatorial n=65: True
 Done.
 exit 0
-end 2026-12-05T14:55:48Z
+end 2026-12-05T15:07:29Z

@@ -120,35 +120,49 @@ def _dual_record(rhos, matrix, prior):
     }
 
 
-def _sdp_pair(cp, rhos, solve):
-    """Solve primal and dual SDPs; solve(cp, problem) returns a status dict."""
+def _primal_sdp(cp, rhos, solve):
     elements = [cp.Variable((2, 2), hermitian=True) for _ in rhos]
     level = cp.Variable()
-    primal_constraints = [sum(elements) == IDENTITY, *(element >> 0 for element in elements),
-                          *(cp.real(cp.trace(rho @ element)) >= level
-                            for rho, element in zip(rhos, elements))]
-    primal = solve(cp, cp.Problem(cp.Maximize(level), primal_constraints))
-    if all(element.value is not None for element in elements):
-        stack = np.stack([element.value for element in elements])
-        primal.update(_primal_record(rhos, stack))
-        primal["povm"] = _encode(stack)
+    constraints = [sum(elements) == IDENTITY, *(element >> 0 for element in elements),
+                   *(cp.real(cp.trace(rho @ element)) >= level for rho, element in zip(rhos, elements))]
+    record = solve(cp, cp.Problem(cp.Maximize(level), constraints))
+    if any(element.value is None for element in elements):
+        return record, None
+    stack = np.stack([element.value for element in elements])
+    record.update(_primal_record(rhos, stack))
+    record["povm"] = _encode(stack)
+    return record, stack
+
+
+def _dual_sdp(cp, rhos, solve):
     matrix = cp.Variable((2, 2), hermitian=True)
     prior = cp.Variable(len(rhos), nonneg=True)
-    dual_constraints = [cp.sum(prior) == 1,
-                        *(matrix - prior[k] * rhos[k] >> 0 for k in range(len(rhos)))]
-    dual = solve(cp, cp.Problem(cp.Minimize(cp.real(cp.trace(matrix))), dual_constraints))
-    if matrix.value is not None and prior.value is not None:
-        dual.update(_dual_record(rhos, matrix.value, prior.value))
-        dual["Y"] = _encode(matrix.value)
-        dual["prior"] = prior.value.tolist()
-        if "povm" in primal:
-            povm = np.array(primal["povm"]["re"]) + 1j * np.array(primal["povm"]["im"])
-            clean = np.maximum(prior.value, 0.0)
-            slack = matrix.value - clean[:, None, None] * rhos
-            primal["complementarity"] = float(max(np.linalg.norm(s @ e) for s, e in zip(slack, povm)))
-            support = clean > 1e-7
-            hits = _hits(rhos, _hermitian(povm))
-            primal["hit_dispersion_support"] = float(np.ptp(hits[support]))
+    constraints = [cp.sum(prior) == 1, *(matrix - prior[k] * rhos[k] >> 0 for k in range(len(rhos)))]
+    record = solve(cp, cp.Problem(cp.Minimize(cp.real(cp.trace(matrix))), constraints))
+    if matrix.value is None or prior.value is None:
+        return record, None
+    record.update(_dual_record(rhos, matrix.value, prior.value))
+    record["Y"] = _encode(matrix.value)
+    record["prior"] = prior.value.tolist()
+    return record, (matrix.value, prior.value)
+
+
+def _complementarity(rhos, povm, dual_point):
+    """Raw-solver complementarity and hit dispersion on the support of the prior."""
+    matrix, prior = dual_point
+    clean = np.maximum(prior, 0.0)
+    slack = matrix - clean[:, None, None] * rhos
+    hits = _hits(rhos, _hermitian(povm))
+    return {"complementarity": float(max(np.linalg.norm(s @ e) for s, e in zip(slack, povm))),
+            "hit_dispersion_support": float(np.ptp(hits[clean > 1e-7]))}
+
+
+def _sdp_pair(cp, rhos, solve):
+    """Solve primal and dual SDPs; solve(cp, problem) returns a status dict."""
+    primal, povm = _primal_sdp(cp, rhos, solve)
+    dual, dual_point = _dual_sdp(cp, rhos, solve)
+    if povm is not None and dual_point is not None:
+        primal.update(_complementarity(rhos, povm, dual_point))
     return primal, dual
 
 
@@ -209,13 +223,18 @@ def sdp_row(cp, encoding, n):
     if "value" in row["socp"]:
         row["socp"]["difference"] = row["socp"]["value"] - analytic
     if n in SECOND_SOLVER_SIZES:
-        primal2, dual2 = _sdp_pair(cp, rhos, _solve_scs)
-        row["second_solver"] = {"primal": {k: v for k, v in primal2.items() if k != "povm"},
-                                "dual": {k: v for k, v in dual2.items() if k not in ("Y", "prior")}}
-        for side, item in (("primal", primal2), ("dual", dual2)):
-            if "value" in item:
-                row["second_solver"][side]["difference"] = item["value"] - analytic
+        row["second_solver"] = _second_solver(cp, rhos, analytic)
     return row
+
+
+def _second_solver(cp, rhos, analytic):
+    primal, dual = _sdp_pair(cp, rhos, _solve_scs)
+    result = {"primal": {k: v for k, v in primal.items() if k != "povm"},
+              "dual": {k: v for k, v in dual.items() if k not in ("Y", "prior")}}
+    for side, item in (("primal", primal), ("dual", dual)):
+        if "value" in item:
+            result[side]["difference"] = item["value"] - analytic
+    return result
 
 
 def reduced_row(n):
@@ -231,15 +250,18 @@ def reduced_row(n):
     }
 
 
+def _certificate_within_tolerance(residuals):
+    worst = max(residuals["completeness"], residuals["hit_spread"], residuals["gap"],
+                residuals["normalization"], residuals["complementarity"])
+    negative = -min(residuals["dual_slack"], residuals["minimum_eigenvalue"], 0.0)
+    return bool(max(worst, negative) <= TOLERANCES["certificate"])
+
+
 def certificate_row(n):
     solution = minimax.solve_reference(n)
     rhos = minimax.density_matrices(minimax.bloch_vectors(n))
     residuals = minimax.certificate_residuals(minimax.bloch_vectors(n), solution)
-    residuals["max_abs_below_tolerance"] = bool(
-        max(residuals["completeness"], residuals["hit_spread"], residuals["gap"],
-            residuals["normalization"], residuals["complementarity"],
-            -min(residuals["dual_slack"], residuals["minimum_eigenvalue"], 0.0))
-        <= TOLERANCES["certificate"])
+    residuals["max_abs_below_tolerance"] = _certificate_within_tolerance(residuals)
     row = {"n": n, "value": solution["value"], "v": solution["v"].tolist(), "residuals": residuals,
            "prior": solution["prior"].tolist(), "Y": _encode(solution["dual_operator"]),
            "hits": _hits(rhos, solution["povm"]).tolist()}

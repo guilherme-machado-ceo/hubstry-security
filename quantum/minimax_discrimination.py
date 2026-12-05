@@ -88,6 +88,19 @@ def gradient_hessian(v: np.ndarray, vectors: np.ndarray) -> tuple[float, np.ndar
     return q * s, gradient, hessian
 
 
+def _backtrack(v: np.ndarray, direction: np.ndarray, value: float, vectors: np.ndarray):
+    """Halve the step until it stays in the ball without decreasing F."""
+    scale = 1.0
+    while scale >= 1e-18:
+        trial = v + scale * direction
+        if trial @ trial < 1.0:
+            candidate = gradient_hessian(trial, vectors)
+            if candidate[0] >= value * (1.0 - 1e-15):
+                return trial, candidate
+        scale *= 0.5
+    return None
+
+
 def maximize(vectors: np.ndarray) -> tuple[np.ndarray, int]:
     """Maximize the strictly concave F by damped Newton from v = 0.
 
@@ -100,17 +113,10 @@ def maximize(vectors: np.ndarray) -> tuple[np.ndarray, int]:
         direction = np.linalg.solve(-hessian, gradient)
         if np.linalg.norm(direction) <= _NEWTON_TOLERANCE:
             return v, step
-        scale = 1.0
-        while True:
-            trial = v + scale * direction
-            if trial @ trial < 1.0:
-                trial_value, trial_gradient, trial_hessian = gradient_hessian(trial, vectors)
-                if trial_value >= value * (1.0 - 1e-15):
-                    break
-            scale *= 0.5
-            if scale < 1e-18:
-                return v, step
-        v, value, gradient, hessian = trial, trial_value, trial_gradient, trial_hessian
+        moved = _backtrack(v, direction, value, vectors)
+        if moved is None:
+            return v, step
+        v, (value, gradient, hessian) = moved
     return v, _MAX_NEWTON_STEPS
 
 
