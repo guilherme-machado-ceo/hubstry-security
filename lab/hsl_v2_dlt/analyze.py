@@ -264,19 +264,28 @@ def _analyze_evidence(directory, *, collecting):
     verify_sources(manifest, criteria_bytes)
     criteria = json.loads(criteria_bytes)
     protocol = manifest.get("protocol")
-    if protocol is not None and protocol != criteria["protocol"]:
+    if protocol != criteria["protocol"] and "protocol" in manifest:
         raise ValueError("manifest protocol differs from the registered criteria")
+    return _evaluate_scenarios(directory / "events", criteria["scenarios"], protocol)
+
+
+def _evaluate_scenarios(directory, scenarios, protocol):
     verdicts = {}
     samples = []
-    for scenario in criteria["scenarios"]:
+    for scenario in scenarios:
         identifier = scenario["id"]
-        events = _read_events(directory / "events" / identifier)
-        if protocol is not None and not _effective_protocol_matches(events, protocol):
-            verdicts[identifier] = _result("INVALID", "effective protocol configuration mismatch")
-            continue
-        verdicts[identifier] = analyze_scenario(events, scenario)
-        samples.extend(_samples(events))
+        events = _read_events(directory / identifier)
+        result = _evaluate_scenario(events, scenario, protocol)
+        verdicts[identifier] = result
+        if result["verdict"] != "INVALID":
+            samples.extend(_samples(events))
     return verdicts, samples
+
+
+def _evaluate_scenario(events, scenario, protocol):
+    if protocol is not None and not _effective_protocol_matches(events, protocol):
+        return _result("INVALID", "effective protocol configuration mismatch")
+    return analyze_scenario(events, scenario)
 
 
 def _samples(events):
