@@ -44,13 +44,9 @@ def _certified(n, claimed, povm, prior, dual, tolerance=TOLERANCE):
 def test_analytic_certificate(n):
     solution = minimax.solve_reference(n)
     residuals = minimax.certificate_residuals(minimax.bloch_vectors(n), solution)
-    assert residuals["completeness"] <= TOLERANCE
-    assert residuals["minimum_eigenvalue"] >= -TOLERANCE
-    assert residuals["dual_slack"] >= -TOLERANCE
-    assert residuals["hit_spread"] <= TOLERANCE
-    assert residuals["gap"] <= TOLERANCE
-    assert residuals["normalization"] <= TOLERANCE
-    assert residuals["complementarity"] <= TOLERANCE
+    upper = ("completeness", "hit_spread", "gap", "normalization", "complementarity")
+    assert all(residuals[name] <= TOLERANCE for name in upper)
+    assert min(residuals["minimum_eigenvalue"], residuals["dual_slack"]) >= -TOLERANCE
     assert residuals["minimum_prior"] > 0
     assert _certified(n, solution["value"], solution["povm"], solution["prior"],
                       solution["dual_operator"])
@@ -104,19 +100,27 @@ def test_exact_rational_n4_values():
     assert prior == [Q(1, 6), Q(1, 3), Q(1, 6), Q(1, 3)] and sum(prior) == 1
 
 
-def test_exact_rational_n4_primal_and_dual():
-    b, v = N4_B, N4_V
-    q, d, _, t, prior = _exact_data(b, v)
-    traces, vectors = _exact_povm_parts(b, v, q, d, t)
+def _n4_exact_povm():
+    q, d, _, t, prior = _exact_data(N4_B, N4_V)
+    traces, vectors = _exact_povm_parts(N4_B, N4_V, q, d, t)
+    return t, prior, traces, vectors
+
+
+def test_exact_rational_n4_primal():
+    t, _, traces, vectors = _n4_exact_povm()
     assert sum(traces) == 2
     assert [sum(part[i] for part in vectors) for i in range(3)] == [0, 0, 0]
-    for bk, trace, part in zip(b, traces, vectors):
-        assert trace / 2 + _dot(bk, part) == t  # Tr(rho_k E_k)
-    c, w = t, tuple(t * x for x in v)
-    for bk, p_k in zip(b, prior):
-        residual = (c - p_k) ** 2 - _dot([a - p_k * x for a, x in zip(w, bk)],
-                                         [a - p_k * x for a, x in zip(w, bk)])
-        assert residual == 0 and c >= p_k  # tight, as complementarity requires
+    hits = [trace / 2 + _dot(bk, part) for bk, trace, part in zip(N4_B, traces, vectors)]
+    assert hits == [t] * 4  # Tr(rho_k E_k)
+
+
+def test_exact_rational_n4_dual():
+    t, prior, _, _ = _n4_exact_povm()
+    w = tuple(t * x for x in N4_V)
+    for bk, p_k in zip(N4_B, prior):
+        offset = [a - p_k * x for a, x in zip(w, bk)]
+        assert (t - p_k) ** 2 - _dot(offset, offset) == 0  # tight, as complementarity requires
+        assert t >= p_k
 
 
 def test_exact_rational_n3_bloch_norms():
