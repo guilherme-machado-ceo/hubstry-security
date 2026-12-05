@@ -54,3 +54,28 @@ A análise é limitada à instrumentação descrita. A avaliação do Gate A per
 O primeiro CodeScene sinalizou a complexidade da classificação de veredictos e o número de argumentos do relay. A revisão separou o tratamento de timeout, a ordenação por processo e a decisão por sessão, e reduziu os argumentos do relay. O CodeScene aprovou os três gates no commit `cd67fc6982db612f2db4ecff09657928148fd2e0`. O ambiente não disponibilizou MCP ou CLI local para o CodeScene. [Primeiro check](https://codescene.io/projects/88632/delta/results/8745339) · [Check após revisão](https://codescene.io/projects/88632/delta/results/8745369)
 
 As reexecuções 05 e 06 usaram o código desse commit e o mesmo `criteria.json` pré-registrado. Ambas repetiram os três PASS e a reanálise reproduziu o mesmo SHA-256 de veredictos. Os arquivos brutos de 01 e 02 permanecem como evidência da revisão inicial. [Reexecução 05](evidence/hsl-v2-dlt/qualification-05/) · [Reexecução 06](evidence/hsl-v2-dlt/qualification-06/)
+
+## Continuação da M5b em 05/12/2026
+
+**Gate A pendente.** Base da continuação `464ac6a683e6bd40154055e950b8d62a317ec8b7`. Código validado em `5261859d0b321781537bb1484ac5462b3fd71f63`. A tabela abaixo atualiza a avaliação de cada controle com o trabalho desta continuação.
+
+| Controle | Estado após a continuação | Evidência |
+|---|---|---|
+| GA-01 | OBSERVED | A reanálise confere os checksums dos pacotes e os hashes registrados contra os blobs Git. A coleta registra os hashes dos arquivos carregados do provedor, do adaptador, dos fontes instalados do binding e da biblioteca nativa mapeada no processo. A versão declarada e os hashes dos arquivos são registros distintos. |
+| GA-02 | OBSERVED, reduzido | O smoke positivo voltou a passar com quatro processos por cenário e TCP em loopback. |
+| GA-03 | OBSERVED, reduzido | O smoke positivo passou com `HUBSTRY_REQUIRE_PQC=1` e liboqs 0.16.0. |
+| GA-04 | PARCIAL | Permanece a evidência histórica do relay passivo e da divisão do cabeçalho em escritas da aplicação. |
+| GA-05 | NOT TESTED no motor | O controle histórico em dados sintéticos continua coberto pelos testes. O controle real permanece pendente. |
+| GA-06 | OBSERVED, reduzido | POS-01, CAP-02a e TRANSPORT-SPLIT passaram no smoke positivo. |
+| GA-07 | OBSERVED, reduzido | O smoke verificou a conclusão da varredura de segredos. |
+| GA-08 | OBSERVED | A reanálise dos quatro pacotes históricos positivos e do pacote de backend ausente reproduziu os cinco `verdicts.json` byte a byte. |
+| GA-09 | PENDENTE | A execução desta rodada foi um smoke positivo de regressão. NEG-01, NEG-02 e timeout intencional no laboratório real permanecem pendentes nas duas campanhas exigidas. |
+| GA-10 | PARCIAL | O coletor aplica e registra os parâmetros efetivos do manifesto. A configuração não padrão foi exercitada em teste de configuração e o clock probe positivo foi reexecutado no smoke. |
+| GA-11 | PARCIAL | CAP-02a exige vínculo entre admissão e aceitação da mesma operação, dentro dos limites dos snapshots e após a barreira do iniciador. A saturação das quotas continua NOT TESTED. O limite condicionado da A1 continua DERIVED. |
+| GA-12 | PARCIAL | Reprodução positiva e reanálise verificadas. Cobertura integral e revisão independente pendentes. |
+
+As regressões do analisador cobrem critérios alterados mesmo após regeneração do arquivo de checksums, timeout com etapa ou participante incorreto, falta de aceitação exigida, rejeição ausente ou com motivo incorreto e falta de vínculo causal das admissões. Um registro `no pending` exige admissão anterior na mesma operação para satisfazer a evidência de rejeição do classificador. A prova temporal de expiração depende dos registros de uma campanha real. A recuperação de sessão em controles negativos e a correlação entre tentativa, conexão e digest da M1 permanecem pendentes.
+
+`compileall` passou, a suíte geral registrou 679 testes aprovados e a execução direcionada com o backend PQC obrigatório registrou 20 testes aprovados. A primeira tentativa de carregar a nova configuração em teste de laboratório não localizou a biblioteca nativa. O teste de configuração foi movido para a suíte PQC e a execução direcionada usou a instalação local já disponível. A suíte PQC integral não foi reexecutada nesta continuação. O registro do smoke ficou no diretório temporário de testes e não foi promovido a campanha de qualificação.
+
+Não foram localizados artefatos de `qualification-03` e `qualification-04` no checkout ou no histórico Git consultado. A execução desses IDs e a causa da indisponibilidade não puderam ser confirmadas. Os pacotes históricos, os critérios pré-registrados, o motor e o provedor foram preservados. Esta rodada não qualifica o Gate A.
