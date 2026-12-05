@@ -35,3 +35,7 @@ class Events:
 
 def operation_id(challenge):
     return sha256(challenge).hexdigest()
+
+
+def same_local_operation(left, right):
+    return all(left.get(key) == right.get(key) for key in ("node_id", "role", "operation_id"))
