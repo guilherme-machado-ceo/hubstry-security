@@ -13,9 +13,10 @@ import subprocess
 import sys
 
 from .analyze import analyze
+from .backend_evidence import backend_files
 from .keys import BackendUnavailable, generate, private_directory, provider, save_registry, scan
 from .node import run_client, run_responder
-from .provenance import LIBOQS_COMMIT, ROOT, backend_files, checksums, committed_sources, write_json
+from .provenance import LIBOQS_COMMIT, ROOT, checksums, committed_sources, write_json
 from .proxy import run_proxy
 
 IDENTITIES = ("A", "B", "C")

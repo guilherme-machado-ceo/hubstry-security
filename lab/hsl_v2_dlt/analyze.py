@@ -50,6 +50,10 @@ def _expected_result(events, expected, matching):
     timed_out = _declared_timeout(errors, expected) or _legacy_timeout(errors, expected)
     if errors and not timed_out:
         return _result("INVALID", "unexpected transport error")
+    return _outcome_result(events, expected, matching, timed_out)
+
+
+def _outcome_result(events, expected, matching, timed_out):
     if expected.get("characterize"):
         return _result("CHARACTERIZED", "observations only")
     if not matching:
@@ -157,16 +161,25 @@ def _admission_precedes_acceptance(admission, acceptance, events, parallel):
     if not _same_local_operation(admission, acceptance) or admission["peer_id"] != acceptance["peer_id"]:
         return False
     actor = [e for e in events if e["node_id"] == acceptance["node_id"]]
+    uses_barrier = parallel and acceptance["role"] == "initiator"
+    bounds = _admission_bounds(actor, uses_barrier)
+    if bounds is None:
+        return False
+    start, end = bounds
+    return start < admission["seq"] < acceptance["seq"] < end
+
+
+def _admission_bounds(actor, uses_barrier):
     snapshots = [e["seq"] for e in actor if e["kind"] == "occupancy"]
     if len(snapshots) != 2:
-        return False
+        return None
     start, end = snapshots
-    if parallel and acceptance["role"] == "initiator":
-        barriers = [e["seq"] for e in actor if e["kind"] == "barrier"]
-        if len(barriers) != 1 or not start < barriers[0]:
-            return False
-        start = barriers[0]
-    return start < admission["seq"] < acceptance["seq"] < end
+    if not uses_barrier:
+        return start, end
+    barriers = [e["seq"] for e in actor if e["kind"] == "barrier"]
+    if len(barriers) != 1 or not start < barriers[0]:
+        return None
+    return barriers[0], end
 
 
 def _operation_admissions(operation, events, parallel):

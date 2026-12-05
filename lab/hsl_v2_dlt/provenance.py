@@ -1,10 +1,9 @@
 """Capture provenance without importing or initializing the PQC backend."""
 
 from hashlib import sha256
-from importlib.metadata import distribution
-from inspect import getmodule
 import json
 from pathlib import Path
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,38 +37,6 @@ def committed_sources(criteria):
     return commit, hashes
 
 
-def _file_record(path):
-    return {"path": str(path), "sha256": sha256(path.read_bytes()).hexdigest()}
-
-
-def _native_library():
-    maps = Path("/proc/self/maps").read_text().splitlines()
-    candidates = {Path(fields[5]).resolve() for line in maps if len(fields := line.split(maxsplit=5)) == 6
-                  and Path(fields[5]).name.startswith("liboqs.so")}
-    if len(candidates) != 1:
-        raise ValueError("could not identify one loaded liboqs shared library")
-    return candidates.pop()
-
-
-def backend_files(backend, hashes):
-    module = getmodule(type(backend))
-    adapter = module._backend
-    package = adapter.oqs
-    providers = {}
-    for expected, imported in zip(PROVIDER, (module, adapter), strict=True):
-        path = Path(imported.__file__).resolve()
-        record = _file_record(path)
-        if path != ROOT / expected or record["sha256"] != hashes[expected]:
-            raise ValueError(f"imported provider source differs from Git: {expected}")
-        providers[expected] = record
-    binding = distribution("liboqs-python")
-    modules = {str(item): _file_record(binding.locate_file(item).resolve())
-               for item in binding.files or () if item.parts[0] == "oqs" and item.suffix == ".py"}
-    if not any(record["path"] == str(Path(package.__file__).resolve()) for record in modules.values()):
-        raise ValueError("loaded oqs package does not match the installed distribution")
-    return {"provider": providers, "liboqs_python": modules, "native_liboqs": _file_record(_native_library())}
-
-
 def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -96,14 +63,17 @@ def verify_checksums(directory):
 
 def verify_sources(manifest, criteria):
     commit = manifest["commit"]
-    if not isinstance(commit, str) or len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
+    if not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("invalid source commit")
-    path = f"{LAB}/criteria.json"
-    digest = sha256(criteria).hexdigest()
-    if digest != manifest["sha256"][path]:
-        raise ValueError("criteria SHA-256 does not match the manifest")
-    if manifest["sha256"][MOTOR] != M4_HASH:
-        raise ValueError("unrecognized motor")
-    for source, expected in manifest["sha256"].items():
+    hashes = manifest["sha256"]
+    _verify_registered_inputs(hashes, criteria)
+    for source, expected in hashes.items():
         if sha256(_git("show", f"{commit}:{source}")).hexdigest() != expected:
             raise ValueError(f"source SHA-256 differs from the registered Git blob: {source}")
+
+
+def _verify_registered_inputs(hashes, criteria):
+    if sha256(criteria).hexdigest() != hashes[f"{LAB}/criteria.json"]:
+        raise ValueError("criteria SHA-256 does not match the manifest")
+    if hashes[MOTOR] != M4_HASH:
+        raise ValueError("unrecognized motor")
