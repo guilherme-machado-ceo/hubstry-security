@@ -1,0 +1,17 @@
+{
+  "CAP-02a": {
+    "critical": false,
+    "reason": "correlated bilateral acceptance",
+    "verdict": "PASS"
+  },
+  "POS-01": {
+    "critical": false,
+    "reason": "correlated bilateral acceptance",
+    "verdict": "PASS"
+  },
+  "TRANSPORT-SPLIT": {
+    "critical": false,
+    "reason": "correlated bilateral acceptance",
+    "verdict": "PASS"
+  }
+}
