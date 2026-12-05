@@ -34,8 +34,9 @@ def _dual_certifies(rhos, claimed, dual_point, tolerance):
     return all(checks)
 
 
-def _certified(n, claimed, povm, prior, dual, tolerance=TOLERANCE):
-    """True iff (povm, prior, dual) certify `claimed` as P_minimax(n)."""
+def _certified(n, claimed, certificate, tolerance=TOLERANCE):
+    """True iff certificate = (povm, prior, dual) certifies `claimed` as P_minimax(n)."""
+    povm, prior, dual = certificate
     rhos = minimax.density_matrices(minimax.bloch_vectors(n))
     return bool(_primal_certifies(rhos, claimed, povm, tolerance)
                 and _dual_certifies(rhos, claimed, (prior, dual), tolerance))
@@ -49,8 +50,8 @@ def test_analytic_certificate(n):
     assert all(residuals[name] <= TOLERANCE for name in upper)
     assert min(residuals["minimum_eigenvalue"], residuals["dual_slack"]) >= -TOLERANCE
     assert residuals["minimum_prior"] > 0
-    assert _certified(n, solution["value"], solution["povm"], solution["prior"],
-                      solution["dual_operator"])
+    certificate = (solution["povm"], solution["prior"], solution["dual_operator"])
+    assert _certified(n, solution["value"], certificate)
 
 
 def test_known_values():
@@ -284,27 +285,27 @@ def n4():
 
 def test_negative_wrong_claimed_values_n4(n4):
     for claim in (1 / 2, 2 / 4, 4 / 9 + 1e-6):
-        assert not _certified(4, claim, n4["povm"], n4["prior"], n4["dual_operator"])
-    assert _certified(4, 4 / 9, n4["povm"], n4["prior"], n4["dual_operator"])
+        assert not _certified(4, claim, (n4["povm"], n4["prior"], n4["dual_operator"]))
+    assert _certified(4, 4 / 9, (n4["povm"], n4["prior"], n4["dual_operator"]))
 
 
 def test_negative_perturbed_povm(n4):
     povm = n4["povm"].copy()
     povm[0] = povm[0] + 0.01 * IDENTITY  # breaks completeness
-    assert not _certified(4, 4 / 9, povm, n4["prior"], n4["dual_operator"])
+    assert not _certified(4, 4 / 9, (povm, n4["prior"], n4["dual_operator"]))
     # A complete but perturbed POVM is feasible, yet strictly suboptimal here.
     rhos = minimax.density_matrices(minimax.bloch_vectors(4))
     shifted = 0.9 * n4["povm"] + 0.1 * IDENTITY / 4
     assert np.linalg.norm(IDENTITY - shifted.sum(axis=0), ord=2) <= TOLERANCE
     assert np.linalg.eigvalsh(shifted).min() >= 0
     assert np.einsum("kij,kji->k", rhos, shifted).real.min() < 4 / 9 - 1e-6
-    assert not _certified(4, 4 / 9, shifted, n4["prior"], n4["dual_operator"])
+    assert not _certified(4, 4 / 9, (shifted, n4["prior"], n4["dual_operator"]))
 
 
 def test_negative_unnormalized_prior_and_infeasible_dual(n4):
-    assert not _certified(4, 4 / 9, n4["povm"], 1.1 * n4["prior"], n4["dual_operator"])
-    assert not _certified(4, 4 / 9, n4["povm"], n4["prior"], 0.99 * n4["dual_operator"])
-    assert not _certified(4, 4 / 9, n4["povm"], n4["prior"], n4["dual_operator"] - 0.01 * IDENTITY)
+    assert not _certified(4, 4 / 9, (n4["povm"], 1.1 * n4["prior"], n4["dual_operator"]))
+    assert not _certified(4, 4 / 9, (n4["povm"], n4["prior"], 0.99 * n4["dual_operator"]))
+    assert not _certified(4, 4 / 9, (n4["povm"], n4["prior"], n4["dual_operator"] - 0.01 * IDENTITY))
 
 
 def test_lower_value_is_not_by_itself_infeasible(n4):
@@ -313,7 +314,7 @@ def test_lower_value_is_not_by_itself_infeasible(n4):
     rhos = minimax.density_matrices(minimax.bloch_vectors(4))
     hits = np.einsum("kij,kji->k", rhos, n4["povm"]).real
     assert hits.min() >= 0.4 - TOLERANCE
-    assert not _certified(4, 0.4, n4["povm"], n4["prior"], n4["dual_operator"])
+    assert not _certified(4, 0.4, (n4["povm"], n4["prior"], n4["dual_operator"]))
 
 
 # --- Independent SDP cross-check (needs research dependencies) -----------------------------
