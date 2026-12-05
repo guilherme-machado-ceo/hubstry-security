@@ -1,0 +1,9 @@
+# Research-only validation environment for Q2b; NOT used by production code or CI.
+# Versions are those used to produce docs/research/evidence/hale-q-q2/validation.
+numpy==2.5.5
+scipy==1.18.1
+cvxpy==1.9.4
+clarabel==0.11.1
+scs==3.3.2
+sympy==1.14.0
+pytest==9.2.0

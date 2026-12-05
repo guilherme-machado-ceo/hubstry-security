@@ -156,3 +156,17 @@ independent dual SDP and a complementary Bloch-ball SOCP on CPU.
 [Capacity update](../docs/research/hale-q-capacity-2026-10.md#atualização-q1b--2026-12-04)
 · [Validation and reproduction](../docs/research/evidence/hale-q-q1/validation/reproduction.md)
 [Revised report](../docs/research/hale-q-optimal-discrimination-2026-12.md).
+
+## Minimax (worst-address) discrimination (Q2b, 2026-12)
+
+[`minimax_discrimination.py`](minimax_discrimination.py) characterizes
+`P_minimax(n) = max_E min_k Tr(rho_k E_k)` for the reference states: `1` for
+`n = 1, 2`, `3/5` for `n = 3`, `4/9` for `n = 4`, and `2 / max F_n` for `n >= 3`
+with a strictly concave `F_n` on the open Bloch ball. The equatorial value is
+`2/n` and `n * P_minimax(n) -> 3 sqrt(6)/4`. The research validator
+[`validate_minimax_discrimination.py`](validate_minimax_discrimination.py)
+solves the primal and dual SDPs and the Bloch SOCP independently with the
+dependencies in `requirements-research-q2b.txt` (not needed by production
+code). The Q1b results above are unchanged.
+[Revised report](../docs/research/hale-q-minimax-discrimination-2026-12.md)
+· [Validation and reproduction](../docs/research/evidence/hale-q-q2/validation/reproduction.md)
