@@ -81,7 +81,7 @@ Como `A(I + v·σ) = q I`, `Σ E_k = t A [Σ ρ_k/d_k²] A = t S q I/2 = I`, poi
 
 **Acertos.** `s_k = t Tr(ρ_kAρ_kA)/d_k² = t (ψ_k†Aψ_k)²/d_k² = t` para todo `k`, pois `ψ_k†Aψ_k = 1 − v·b_k = d_k`.
 
-**Dual.** `p_k ≥ 0` e `Σ p_k = qS/F = 1`. Além disso `Y − p_kρ_k = (tq/2) A^{−1/2}(I − P_k)A^{−1/2}`, com `P_k` o projetor sobre `A^{1/2}ψ_k/√d_k`; é `⪰ 0` de posto 1 e núcleo unidimensional gerado por `A^{1/2}ψ_k`. Também `E_k ∝ A^{1/2}P_kA^{1/2}`, então `(Y − p_kρ_k)E_k = 0` (complementaridade). `Tr Y = t = s_k`: primal e dual coincidem, logo ambos são ótimos e `P_minimax = t`.
+**Dual.** `p_k ≥ 0` e `Σ p_k = qS/F = 1`. Além disso `Y − p_kρ_k = (tq/2) A^{−1/2}(I − P_k)A^{−1/2}`, com `P_k` o projetor sobre `A^{1/2}ψ_k/√d_k`; é `⪰ 0` de posto 1 e núcleo unidimensional gerado por `Aψ_k` (pois `A^{−1/2}x ∈ span(A^{1/2}ψ_k)` ⟺ `x ∈ span(Aψ_k)`). Também `E_k ∝ A^{1/2}P_kA^{1/2}`, então `(Y − p_kρ_k)E_k = 0` (complementaridade). `Tr Y = t = s_k`: primal e dual coincidem, logo ambos são ótimos e `P_minimax = t`.
 
 **Unicidade primal.** Qualquer POVM ótima `E'` satisfaz, pela complementaridade com `p_k > 0`, `E'_k = α_k π_k`, `π_k` o projetor sobre o núcleo (dimensão 1). Os acertos `α_k Tr(ρ_kπ_k) = t`, com `Tr(ρ_kπ_k) > 0`, fixam `α_k`.
 
