@@ -150,4 +150,4 @@ tests/test_minimax_discrimination.py::test_sdp_agrees_with_analytic_value[refere
 tests/test_minimax_discrimination.py::test_sdp_agrees_with_analytic_value[reference-6] PASSED [ 99%]
 tests/test_minimax_discrimination.py::test_sdp_agrees_with_analytic_value[equatorial-5] PASSED [100%]
 
-============================= 146 passed in 3.85s =============================
+============================= 146 passed in 5.16s =============================

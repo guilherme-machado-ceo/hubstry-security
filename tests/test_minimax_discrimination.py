@@ -93,17 +93,19 @@ def _exact_povm_parts(b, v, q, d, t):
     return traces, vectors
 
 
+N4_B = [(Q(0), Q(0), Q(1)), (Q(0), Q(1), Q(0)), (Q(0), Q(0), Q(-1)), (Q(0), Q(1), Q(0))]
+N4_V = (Q(0), Q(1, 2), Q(0))
+
+
 def test_exact_rational_n4_values():
-    b = [(Q(0), Q(0), Q(1)), (Q(0), Q(1), Q(0)), (Q(0), Q(0), Q(-1)), (Q(0), Q(1), Q(0))]
-    v = (Q(0), Q(1, 2), Q(0))
+    b, v = N4_B, N4_V
     q, d, f, t, prior = _exact_data(b, v)
     assert (f, t) == (Q(9, 2), Q(4, 9))
     assert prior == [Q(1, 6), Q(1, 3), Q(1, 6), Q(1, 3)] and sum(prior) == 1
 
 
 def test_exact_rational_n4_primal_and_dual():
-    b = [(Q(0), Q(0), Q(1)), (Q(0), Q(1), Q(0)), (Q(0), Q(0), Q(-1)), (Q(0), Q(1), Q(0))]
-    v = (Q(0), Q(1, 2), Q(0))
+    b, v = N4_B, N4_V
     q, d, _, t, prior = _exact_data(b, v)
     traces, vectors = _exact_povm_parts(b, v, q, d, t)
     assert sum(traces) == 2
@@ -136,35 +138,36 @@ def test_exact_rational_n3_bloch_norms():
     assert (t - p0) ** 2 == norm0 and (t - p1) ** 2 == norm1  # both tight
 
 
-def _sympy_sigma(sp):
-    return [sp.Matrix([[0, 1], [1, 0]]), sp.Matrix([[0, -sp.I], [sp.I, 0]]), sp.Matrix([[1, 0], [0, -1]])]
+def _sympy_pauli_dot(sp, vec):
+    sigma = [sp.Matrix([[0, 1], [1, 0]]), sp.Matrix([[0, -sp.I], [sp.I, 0]]), sp.Matrix([[1, 0], [0, -1]])]
+    return sum((vec[i] * sigma[i] for i in range(3)), sp.zeros(2))
+
+
+def _sympy_bloch_vectors(sp, n):
+    thetas = [2 * sp.pi * k / n for k in range(n)]
+    return [sp.Matrix([sp.sin(x) * sp.cos(x), sp.sin(x) ** 2, sp.cos(x)]).applyfunc(sp.nsimplify)
+            for x in thetas]
 
 
 def _sympy_certificate(sp, n, v):
-    sigma = _sympy_sigma(sp)
-
-    def dot(vec):
-        return sum((vec[i] * sigma[i] for i in range(3)), sp.zeros(2))
-
-    thetas = [2 * sp.pi * k / n for k in range(n)]
-    b = [sp.Matrix([sp.sin(x) * sp.cos(x), sp.sin(x) ** 2, sp.cos(x)]).applyfunc(sp.nsimplify)
-         for x in thetas]
+    """Return a dict with exact t, densities, POVM, Y and prior at the interior point v."""
+    b = _sympy_bloch_vectors(sp, n)
     q = 1 - (v.T * v)[0]
     d = [sp.simplify(1 - (v.T * bk)[0]) for bk in b]
     f = sp.simplify(q * sum(1 / x for x in d))
     t = sp.simplify(2 / f)
-    a_matrix = sp.eye(2) - dot(v)
-    rhos = [(sp.eye(2) + dot(bk)) / 2 for bk in b]
-    povm = [t * a_matrix * r * a_matrix / x**2 for r, x in zip(rhos, d)]
-    y = t * (sp.eye(2) + dot(v)) / 2
-    prior = [sp.simplify(q / (f * x)) for x in d]
-    return t, rhos, povm, y, prior
+    a_matrix = sp.eye(2) - _sympy_pauli_dot(sp, v)
+    rhos = [(sp.eye(2) + _sympy_pauli_dot(sp, bk)) / 2 for bk in b]
+    return {"t": t, "rhos": rhos, "prior": [sp.simplify(q / (f * x)) for x in d],
+            "povm": [t * a_matrix * r * a_matrix / x**2 for r, x in zip(rhos, d)],
+            "y": t * (sp.eye(2) + _sympy_pauli_dot(sp, v)) / 2}
 
 
-def _assert_sympy_optimal(sp, t, rhos, povm, y, prior):
-    assert sp.simplify(sum(povm, sp.zeros(2)) - sp.eye(2)) == sp.zeros(2)
-    assert sp.simplify(sum(prior)) == 1 and sp.simplify(y.trace() - t) == 0
-    for r, e, p in zip(rhos, povm, prior):
+def _assert_sympy_optimal(sp, cert):
+    t, y = cert["t"], cert["y"]
+    assert sp.simplify(sum(cert["povm"], sp.zeros(2)) - sp.eye(2)) == sp.zeros(2)
+    assert sp.simplify(sum(cert["prior"])) == 1 and sp.simplify(y.trace() - t) == 0
+    for r, e, p in zip(cert["rhos"], cert["povm"], cert["prior"]):
         slack = y - p * r
         assert sp.simplify((r * e).trace() - t) == 0
         assert sp.simplify(slack.det()) == 0 and sp.simplify(slack.trace()) >= 0
@@ -175,9 +178,9 @@ def _assert_sympy_optimal(sp, t, rhos, povm, y, prior):
 def test_exact_algebraic_with_sympy(n):
     sp = pytest.importorskip("sympy")
     v = sp.Matrix({3: [0, sp.Rational(2, 5), -sp.Rational(1, 5)], 4: [0, sp.Rational(1, 2), 0]}[n])
-    t, rhos, povm, y, prior = _sympy_certificate(sp, n, v)
-    assert t == {3: sp.Rational(3, 5), 4: sp.Rational(4, 9)}[n]
-    _assert_sympy_optimal(sp, t, rhos, povm, y, prior)
+    cert = _sympy_certificate(sp, n, v)
+    assert cert["t"] == {3: sp.Rational(3, 5), 4: sp.Rational(4, 9)}[n]
+    _assert_sympy_optimal(sp, cert)
 
 
 def _random_interior_point(rng, radius_limit):
