@@ -1,0 +1,131 @@
+{
+  "data_utc": "2026-12-04T20:11:01.932370+00:00",
+  "modelo": "claude-opus-5-5",
+  "sha_corpus": "30bec922c104ed71251240ed200e79a5a77d37dd",
+  "sha256_prompt": "e7c6a3d469a2ea7fed5aee7c25789cf3e3bef87b217be251c52785bcaded7ea0",
+  "sha256_payload_utf8": "baab5fb22162acf47641e29e5f12645c9a5c2c65975dc3780ca88bae6cc4e29b",
+  "corpus": [
+    {
+      "path": "quantum/README.md",
+      "sha256_blob": "8f2c63857b586b7fcd7d4c5b47ba6bcbe7bea2b139ed6cd3ac314dd0c69463b7",
+      "bytes": 6500
+    },
+    {
+      "path": "quantum/harmonic_state.py",
+      "sha256_blob": "6d711e60b2c5aa28b166f36a0108070db5d08236ceb144fa07de1b35f81bedaa",
+      "bytes": 2582
+    },
+    {
+      "path": "quantum/encoding_compare.py",
+      "sha256_blob": "f1258ad89612677ef263ccfacee53fc75064de7c1009047f6c141ec4c8289199",
+      "bytes": 7517
+    },
+    {
+      "path": "quantum/capacity.py",
+      "sha256_blob": "2030f4894cf2e2a1dbaf1016fbdde819d2cea8d2cc2133cbcaf968c1da272b77",
+      "bytes": 7940
+    },
+    {
+      "path": "quantum/lattice64.py",
+      "sha256_blob": "d45e790537f896433c500c5c19efd9df29a22a8ee39d78466caf44a8eb3649f5",
+      "bytes": 5102
+    },
+    {
+      "path": "quantum/optimal_discrimination.py",
+      "sha256_blob": "7989de59576ef4ccb3b8c8f19ed695a113197d6c4e514c64e0f5399b2db34751",
+      "bytes": 3693
+    },
+    {
+      "path": "quantum/validate_optimal_discrimination.py",
+      "sha256_blob": "28cb82ed50c1d17a2fe56a160268edd2d3008cbabcd24d3764576fb13738b088",
+      "bytes": 8758
+    },
+    {
+      "path": "quantum/quantizer_composition.py",
+      "sha256_blob": "8ce62ed2f3cdf214ec793998b1ec8bf9e79cc64ffd0020ed24b48edc86286c90",
+      "bytes": 10633
+    },
+    {
+      "path": "tests/test_optimal_discrimination.py",
+      "sha256_blob": "2096f938602165c27024fc5538636bfa59e60ab9f1ef5e244e047c77ed246a0e",
+      "bytes": 8033
+    },
+    {
+      "path": "docs/research/hale-q-optimal-discrimination-2026-12.md",
+      "sha256_blob": "6dc193ecf4446095f1563136cfb2829fc4ce1e975b3f75b5dc9d437c04019a4b",
+      "bytes": 33341
+    },
+    {
+      "path": "docs/research/hale-q-capacity-2026-10.md",
+      "sha256_blob": "6126b2f5701014d7fd02993a498978ff66f06812a89cfa312fad391afc74de2c",
+      "bytes": 8668
+    },
+    {
+      "path": "docs/research/quantizer-composition-2026-10.md",
+      "sha256_blob": "3df6b9f5825a3c7e1a9d8e17c1229e18fc94ded4191b9f2ebebe58e308dacc2a",
+      "bytes": 8662
+    },
+    {
+      "path": "docs/research/evidence/hale-q-q1/validation/manifest.json",
+      "sha256_blob": "af8db39775686624a99d580dc09ff586dd3028023e325b25f91b7cf7f038aa00",
+      "bytes": 3555
+    },
+    {
+      "path": "docs/research/evidence/hale-q-q1/validation/reproduction.md",
+      "sha256_blob": "acd4c893a278aa9d6088523abb717a9791396a2ff574ce3db4ffa3a546d23f73",
+      "bytes": 9133
+    },
+    {
+      "path": "docs/IP.md",
+      "sha256_blob": "5904c93a85d3a2edb79f51bfb782b01e6e7a002f37bffa9395f906139cd50154",
+      "bytes": 9259
+    }
+  ],
+  "precos_usd_mtok": {
+    "input": 4.0,
+    "output": 20.0
+  },
+  "max_tokens": 64000,
+  "teto_estimado_usd": 1.6,
+  "attempt": 2,
+  "thinking": {
+    "type": "adaptive",
+    "display": "summarized"
+  },
+  "output_config": {
+    "effort": "low"
+  },
+  "sha256_adendo_utf8": "e331a4e16856efebed2a1e99ea0e14034078d7bce70dca207b5955e919133771",
+  "documento_promovido": true,
+  "stop_reason": "end_turn",
+  "tokens_entrada_estimados": 65576,
+  "custo_maximo_estimado_usd": 1.542304,
+  "arquivo_resumo_raciocinio": "q2-thinking-summary.partial.md",
+  "sha256_resumo_raciocinio": "a7fd85d9901d974763ca55fc1121cea088fccf00ec522908d3f5f334ad277788",
+  "bytes_resumo_raciocinio": 13360,
+  "thinking_tokens": 11200,
+  "output_tokens_excluding_thinking": 11392,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 65576,
+    "output_tokens": 22592,
+    "output_tokens_details": {
+      "thinking_tokens": 11200
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "tokens_entrada": 65576,
+  "tokens_saida": 22592,
+  "custo_efetivo_estimado_usd": 0.714144,
+  "marcador_final_presente": true,
+  "sha256_resultado": "49e0794a60da24d876666c164cd46a2b25d5a8e69f5482da8141921a8c43042d",
+  "arquivo_resultado": "hale-q-minimax-discrimination-2026-12.md"
+}
