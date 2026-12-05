@@ -33,3 +33,57 @@ GA-11: motivo da rejeição mais contagem controlada de admissões, não motivo 
 Pré-registrar critérios complementares em commit anterior às novas campanhas. Preservar critérios históricos. Explicar qualification-03/04: se existiram, versionar artefatos remanescentes ou registrar perda/indisponibilidade sem fabricar registros. Novas campanhas com IDs inéditos 07, 08 etc. Não sobrescrever. Publicar manifestos, eventos brutos, registros, SHA256SUMS e varredura de segredos. Demonstrar reanálise idêntica byte a byte e concordância dos veredictos das duas campanhas.
 Commits separados por componente R01–R05, NEG-01/02, GA-05, campanhas/relatório. Se CodeScene reprovar, decompor código; nunca relaxar gates. Executar compileall, testes específicos, suíte geral e PQC com HUBSTRY_REQUIRE_PQC=1, checks remotos e CodeScene. Preservar os 860 testes anteriormente aprovados, acrescentando os necessários.
 Atualizar relatório e descrição PR #39: SHA-base, SHA final, matriz GA-01…12, evidências, checks remotos, limitações. Se algum critério obrigatório não for cumprido, Gate A pendente. Não alegar Gate B, TRL 4 ou verificação integral. Encerrar com revisão independente ChatGPT e Claude Chat; decisão humana de merge.
+
+---
+
+# Complemento normativo — última rodada de qualificação M5b
+
+**Revisão:** ChatGPT e Claude Chat; complemento aprovado, incluindo o acréscimo sobre a procedência dos eventos do proxy.
+**Head revisado:** ae12bbfff19463e74d1e7f2ce47518ce755d2346.
+**PR:** #39, branch validation/hsl-v2-dlt-m5b.
+
+Este complemento prevalece sobre instruções operacionais conflitantes acima. A especificação M5a e seus adendos continuam normativos.
+
+## Decisão dos revisores
+
+A continuação anterior está aprovada como avanço parcial, sem merge e sem Gate A. R04, R05 e I-2 estão encerrados; preservar implementações e evidências. R02 permanece parcialmente atendido. R01, R03 e R06 são dependências da qualificação experimental. Esta é a última rodada de implementação prevista para M5b.
+
+## Ordem obrigatória
+
+### Etapa 1 — R01
+
+Completar os requisitos de instrumentação local do GA-04 e RL-05, conforme a especificação versionada. Restringir a execução ao laboratório isolado em loopback, com participantes, dados e chaves descartáveis de teste. Demonstrar cobertura por autotestes determinísticos e registros verificáveis das mensagens.
+
+Os eventos do proxy para adulteração, injeção, repetição e duplicação devem registrar attempt_id, connection_id, tipo de mensagem, ação aplicada e o SHA-256 do quadro antes e depois da ação. Esses campos são o insumo obrigatório do R06. Quando um campo não for aplicável, registrar explicitamente essa condição, sem inventar um digest; ausência de evidência causal necessária não autoriza PASS.
+
+### Etapa 2 — R03
+
+Concluir a correlação entre attempt_id, connection_id e digest da M1. Distinguir tentativas independentes, mensagens individuais e operações do protocolo. Preservar a semântica e a implementação original do motor.
+
+### Etapa 3 — R06
+
+Corrigir a classificação das aceitações no analisador. A contagem por papel é necessária, mas não suficiente. Cada aceitação deve possuir vínculo causal inequívoco com a mensagem efetivamente processada, incluindo o digest dessa mensagem.
+
+Distinguir aceitação legítima prevista; aceitação indevida de entrada inválida (FAIL crítico); evidência causal insuficiente (INCONCLUSIVE); e evidência ou instrumentação inválida (INVALID). Não inferir causalidade exclusivamente pela proximidade temporal.
+
+Adicionar fixtures sintéticas que comprovem a detecção de aceitação indevida mesmo quando a quantidade total de aceitações coincide com a expectativa registrada. Migrar o fixture antigo de timeout para o formato estruturado e remover legacy_timeout(), sem alterar evidências históricas. Esta migração pontual é autorizada; não excluir testes nem reduzir cobertura.
+
+### Etapa 4 — Qualificação dos controles
+
+Executar os controles NEG-01, NEG-02 e GA-05 conforme a seção Controles reais obrigatórios deste documento e a especificação normativa, exclusivamente no laboratório local autorizado. Demonstrar que o analisador distingue corretamente rejeições legítimas, recuperação prevista e falhas críticas. Preservar integralmente o motor de produção e o provedor. Caso alguma execução esteja indisponível por restrições do ambiente ou da ferramenta, registrar explicitamente o impedimento. Não contornar restrições nem substituir resultados reais por resultados simulados.
+
+### Etapa 5 — Campanhas finais
+
+Pré-registrar critérios complementares. Realizar qualification-07 e qualification-08 conforme GA-09: POS-01, NEG-01, NEG-02 honesto, CAP-02a e timeout declarado. GA-05 separado conforme a seção normativa anterior. Preservar evidências brutas, manifestos, hashes, resultados negativos e limitações. Demonstrar determinismo da reanálise e verificar concordância dos veredictos. Não sobrescrever campanhas anteriores.
+
+## Gates obrigatórios
+
+Sintaxe, suíte geral, suíte PQC com backend obrigatório, aprovação efetiva dos três gates do CodeScene, integridade do motor e provedor, preservação das evidências anteriores. Não reduzir thresholds, excluir testes ou alterar workflows para obter aprovação.
+
+## Critério de encerramento
+
+Se todos os requisitos experimentais e de instrumentação forem atendidos, submeter o Gate A à revisão independente de ChatGPT e Claude Chat. Caso contrário, encerrar M5b como qualificação parcial documentada, especificando objetivamente os requisitos pendentes. A transferência de pendências para M5c não constitui aprovação do Gate A. Nenhuma atividade de Gate B poderá começar antes da resolução dos requisitos obrigatórios de Gate A. Não iniciar M5c nesta execução.
+
+## Entrega
+
+Atualizar exclusivamente a PR #39 existente. Publicar SHA final, matriz GA-01 a GA-12, resultados, evidências, checks e impedimentos. Manter em draft. Não fazer merge. Não alterar o ledger TRL. A decisão final permanece com os dois revisores independentes e o pesquisador principal.
