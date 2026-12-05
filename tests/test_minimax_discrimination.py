@@ -25,7 +25,8 @@ def _primal_certifies(rhos, claimed, povm, tolerance):
     return all(checks)
 
 
-def _dual_certifies(rhos, claimed, prior, dual, tolerance):
+def _dual_certifies(rhos, claimed, dual_point, tolerance):
+    prior, dual = dual_point
     slack = dual - prior[:, None, None] * rhos
     checks = (abs(prior.sum() - 1.0) <= tolerance, prior.min() >= -tolerance,
               np.linalg.eigvalsh(slack).min() >= -tolerance,
@@ -37,7 +38,7 @@ def _certified(n, claimed, povm, prior, dual, tolerance=TOLERANCE):
     """True iff (povm, prior, dual) certify `claimed` as P_minimax(n)."""
     rhos = minimax.density_matrices(minimax.bloch_vectors(n))
     return bool(_primal_certifies(rhos, claimed, povm, tolerance)
-                and _dual_certifies(rhos, claimed, prior, dual, tolerance))
+                and _dual_certifies(rhos, claimed, (prior, dual), tolerance))
 
 
 @pytest.mark.parametrize("n", SIZES)
