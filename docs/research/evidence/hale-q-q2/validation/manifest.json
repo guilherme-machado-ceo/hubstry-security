@@ -139,8 +139,8 @@
     "docs/research/evidence/hale-q-q2/validation/compileall.log": "45c13513d46c0d0680c86d59621459e83a850278a7e1731e239d00e9fc9423f0",
     "docs/research/evidence/hale-q-q2/validation/environment-pip-freeze.txt": "22fb80d49e2dfb01d025c40d125e8a96cd349599492aaf6e2613b95bca7afa70",
     "docs/research/evidence/hale-q-q2/validation/environment.json": "5d4feb30d5fcdfc19866f8c59206eae7a99ac56185321f97b03ca2a66b6b747c",
-    "docs/research/evidence/hale-q-q2/validation/pytest-general.log": "188468e6f8a2fc215d5218a5bd8e3a9bc0b5ce4cf148b8ef2eed05120b0cadfc",
-    "docs/research/evidence/hale-q-q2/validation/pytest-q2b.log": "8ce1ee4ac45f21b578ad968b74685fcc951921122131483f503290cd7b45a333",
+    "docs/research/evidence/hale-q-q2/validation/pytest-general.log": "d58434a016c9fd51ddde4845c105a8ec589f0ee274412b8c47c66ee1c598ee5b",
+    "docs/research/evidence/hale-q-q2/validation/pytest-q2b.log": "9239b3902a48188fa7d773c79bf483c675eafd481dc9b2a084641c18b776bcd7",
     "docs/research/evidence/hale-q-q2/validation/reduced-results.json": "96ef23545de7262b471a00dbd78f10d795af547d8f800e78848c079dd5b9e9d1",
     "docs/research/evidence/hale-q-q2/validation/reproduction.md": "9f4e071b96913ff2f54709f0d8d467fe8e63fa57f71dec1d632bac58895c4f72",
     "docs/research/evidence/hale-q-q2/validation/run.log": "ceb24cd715880816cb3c3afbe548c70b0ff90fc44b647fff09ca5a7f148011dd",
@@ -149,6 +149,6 @@
     "quantum/minimax_discrimination.py": "a471ed364d4a650c6c64491f792096891931661f873eaa5e9001736da54222f1",
     "quantum/validate_minimax_discrimination.py": "f06dcbaf847cd833ecf176576a3a7e401bde0f9b3875e93c115c72312a6edef3",
     "requirements-research-q2b.txt": "4da97f8497af376e9fcb99995d6b26715f0122442bf3c8e0b14e338c8ac20c3b",
-    "tests/test_minimax_discrimination.py": "f619da94f90041680b6423cc4ed1226012ec982ee3cffa65f3ba1e2fe8ddc988"
+    "tests/test_minimax_discrimination.py": "ea4c4d70493fac205952635b1004bd5c199bfc97a6411b29a3625cf933ef73e7"
   }
 }

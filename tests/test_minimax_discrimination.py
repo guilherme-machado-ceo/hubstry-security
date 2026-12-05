@@ -84,8 +84,9 @@ def _exact_data(b, v):
     return q, d, f, 2 / f, [q / (f * x) for x in d]
 
 
-def _exact_povm_parts(b, v, q, d, t):
+def _exact_povm_parts(b, v, exact):
     """E_k = (t / (2 d^2)) [(2d - q) I + (q b - 2 d v) . sigma] as (trace, vector) pairs."""
+    q, d, _, t, _ = exact
     traces = [t * (2 * x - q) / x**2 for x in d]
     vectors = [[t * (q * bk[i] - 2 * x * v[i]) / (2 * x**2) for i in range(3)] for bk, x in zip(b, d)]
     return traces, vectors
@@ -103,9 +104,9 @@ def test_exact_rational_n4_values():
 
 
 def _n4_exact_povm():
-    q, d, _, t, prior = _exact_data(N4_B, N4_V)
-    traces, vectors = _exact_povm_parts(N4_B, N4_V, q, d, t)
-    return t, prior, traces, vectors
+    exact = _exact_data(N4_B, N4_V)
+    traces, vectors = _exact_povm_parts(N4_B, N4_V, exact)
+    return exact[3], exact[4], traces, vectors
 
 
 def test_exact_rational_n4_primal():
