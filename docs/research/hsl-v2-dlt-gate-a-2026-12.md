@@ -79,3 +79,17 @@ As regressões do analisador cobrem critérios alterados mesmo após regeneraç�
 `compileall` passou, a suíte geral registrou 679 testes aprovados e a execução direcionada com o backend PQC obrigatório registrou 20 testes aprovados. A primeira tentativa de carregar a nova configuração em teste de laboratório não localizou a biblioteca nativa. O teste de configuração foi movido para a suíte PQC e a execução direcionada usou a instalação local já disponível. A suíte PQC integral não foi reexecutada nesta continuação. O registro do smoke ficou no diretório temporário de testes e não foi promovido a campanha de qualificação.
 
 Não foram localizados artefatos de `qualification-03` e `qualification-04` no checkout ou no histórico Git consultado. A execução desses IDs e a causa da indisponibilidade não puderam ser confirmadas. Os pacotes históricos, os critérios pré-registrados, o motor e o provedor foram preservados. Esta rodada não qualifica o Gate A.
+
+## Encerramento da M5b em 05/12/2026 — qualificação parcial
+
+**Gate A não qualificado.** A última rodada prevista em `lab/hsl_v2_dlt/M5B-MISSION.md` (head `b5d327c`) não foi executada no escopo experimental: o executor reportou restrição da ferramenta quanto à R01, sem falha criptográfica observada. Não houve código novo nem execução das campanhas `qualification-07` e `qualification-08`. A reanálise dos cinco pacotes históricos reproduziu seus veredictos byte a byte, conforme relato do executor; não representa uma nova campanha ou reprodução independente. Os checks remotos de sintaxe, testes gerais, PQC e CodeScene passaram no head `b5d327c` ([CI](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/47531556138) · [CodeScene](https://codescene.io/projects/88632/delta/results/8752437)).
+
+**Pendências obrigatórias do Gate A, transferidas para o início da M5c antes de qualquer atividade de Gate B:**
+
+- R01: cobertura das oito ações de instrumentação do GA-04 e registros de procedência dos quadros conforme a missão normativa.
+- R03: correlação entre `attempt_id`, `connection_id` e digest da M1.
+- R06: vínculo causal de cada aceitação com a mensagem processada; o cenário de aceitação indevida com contagem coincidente e rejeição esperada ausente pode resultar em INCONCLUSIVE em vez de FAIL crítico. R02 permanece parcial, incluindo a migração do fixture legado de timeout.
+- NEG-01 e NEG-02 reais e GA-05 conforme RL-04, ainda NOT TESTED.
+- GA-09: duas campanhas reduzidas completas, incluindo o timeout declarado; demais requisitos obrigatórios de Gate A e revisão independente ainda pendentes.
+
+A transferência não constitui aprovação do Gate A. O merge desta PR, se aprovado pelo pesquisador principal, integra apenas a infraestrutura experimental parcial e as evidências positivas reduzidas, preservando os demais registros históricos. Os resultados experimentais ainda não foram reproduzidos independentemente e não constituem evidência de linha de base. Nenhuma evidência é promovida e o ledger TRL não é alterado.
