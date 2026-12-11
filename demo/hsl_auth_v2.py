@@ -231,27 +231,51 @@ def historical_observations(
     return observations
 
 
-def _format_text(value: Any, indent: int = 0) -> list[str]:
+def _queue_mapping_lines(
+    pending: list[tuple[Any, int, bool]],
+    value: dict[Any, Any],
+    indent: int,
+) -> None:
+    """Queue mapping entries in output order for the iterative formatter."""
     prefix = " " * indent
-    if isinstance(value, dict):
-        lines: list[str] = []
-        for key, child in value.items():
-            if isinstance(child, (dict, list)):
-                lines.append(f"{prefix}{key}:")
-                lines.extend(_format_text(child, indent + 2))
-            else:
-                lines.append(f"{prefix}{key}: {child}")
-        return lines
-    if isinstance(value, list):
-        lines = []
-        for child in value:
-            if isinstance(child, (dict, list)):
-                lines.append(f"{prefix}-")
-                lines.extend(_format_text(child, indent + 2))
-            else:
-                lines.append(f"{prefix}- {child}")
-        return lines
-    return [f"{prefix}{value}"]
+    for key, child in reversed(list(value.items())):
+        if isinstance(child, (dict, list)):
+            pending.append((child, indent + 2, False))
+            pending.append((f"{prefix}{key}:", 0, True))
+        else:
+            pending.append((f"{prefix}{key}: {child}", 0, True))
+
+
+def _queue_list_lines(
+    pending: list[tuple[Any, int, bool]],
+    value: list[Any],
+    indent: int,
+) -> None:
+    """Queue list entries in output order for the iterative formatter."""
+    prefix = " " * indent
+    for child in reversed(value):
+        if isinstance(child, (dict, list)):
+            pending.append((child, indent + 2, False))
+            pending.append((f"{prefix}-", 0, True))
+        else:
+            pending.append((f"{prefix}- {child}", 0, True))
+
+
+def _format_text(value: Any, indent: int = 0) -> list[str]:
+    """Format nested values without recursive calls."""
+    lines: list[str] = []
+    pending = [(value, indent, False)]
+    while pending:
+        child, child_indent, is_line = pending.pop()
+        if is_line:
+            lines.append(child)
+        elif isinstance(child, dict):
+            _queue_mapping_lines(pending, child, child_indent)
+        elif isinstance(child, list):
+            _queue_list_lines(pending, child, child_indent)
+        else:
+            lines.append(f"{' ' * child_indent}{child}")
+    return lines
 
 
 def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:

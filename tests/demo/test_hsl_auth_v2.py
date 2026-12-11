@@ -111,3 +111,19 @@ def test_current_json_cli_keeps_backend_diagnostic_off_stdout(monkeypatch, capsy
     captured = capsys.readouterr()
     assert json.loads(captured.out) == observed
     assert captured.err == "backend diagnostic\n"
+
+
+def test_text_formatter_preserves_nested_mapping_and_list_layout() -> None:
+    value = {
+        "mapping": {"entry": "value"},
+        "list": ["item", {"nested": "value"}],
+    }
+
+    assert demonstrator._format_text(value) == [
+        "mapping:",
+        "  entry: value",
+        "list:",
+        "  - item",
+        "  -",
+        "    nested: value",
+    ]
