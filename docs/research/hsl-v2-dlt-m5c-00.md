@@ -70,9 +70,11 @@ declaração estruturada e verifica que a declaração booleana deixa de passar.
 ## Reanálise histórica somente leitura
 
 A reanálise não chama `analyze(..., collecting=True)` e não grava arquivos. O
-teste `tests/lab/test_dlt_historical_reanalysis.py` reanalisa os cinco pacotes,
-compara o resultado serializado ao `verdicts.json` registrado e compara todos
-os bytes do diretório antes e depois da análise.
+teste `tests/lab/test_dlt_historical_reanalysis.py` verifica primeiro o
+`SHA256SUMS` de cada pacote e então reavalia os critérios e eventos arquivados
+com o mesmo avaliador de cenários. Ele compara o resultado serializado ao
+`verdicts.json` registrado e compara todos os bytes do diretório antes e depois
+da análise.
 
 | Pacote | SHA-256 de `verdicts.json` esperado |
 | --- | --- |
@@ -93,16 +95,12 @@ checks remotos devem incluir sintaxe, suíte geral, suíte PQC com backend real 
 CodeScene. Não são executadas campanhas adversariais reais, campanhas de
 qualificação ou qualquer atividade de Gate B.
 
-Para uma inspeção offline e somente leitura, a API usada pelo teste é:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python -m lab.hsl_v2_dlt.analyze \
-  --evidence docs/research/evidence/hsl-v2-dlt/qualification-01
-```
-
-A invocação acima é ilustrativa para um pacote. A suíte de regressão cobre os
-cinco pacotes e compara seus bytes em memória; não deve ser executada com
-`collecting=True` contra evidência histórica.
+A reanálise de regressão é executada pelo teste remoto para os cinco pacotes.
+Os manifestos históricos referenciam uma entrada de procedência que não pode ser
+extraída dos commits registrados no checkout de CI. Por isso, esta entrega não
+alega uma nova validação de procedência de fontes: ela verifica os checksums,
+reanalia os critérios e eventos arquivados e compara os veredictos byte a byte.
+A entrada histórica de procedência não foi alterada.
 
 ## Limites remanescentes
 
