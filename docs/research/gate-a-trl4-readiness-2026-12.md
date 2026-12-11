@@ -16,7 +16,7 @@ reprodução independente.
 | --- | --- |
 | Repositório | `guilherme-machado-ceo/hubstry-security` |
 | Branch desta análise | `research/gate-a-trl4-readiness` |
-| Base SHA | `db7f8337ab1f6d4e1faad9ca99b800d84e79a9a5` (`origin/main`) |
+| Base SHA | `a6a5afc06d47e2cf6472f761900bc180e172f795` (`origin/main`, merge da PR #46) |
 | Data da análise | 2026-12-11 |
 | Método | Leitura documental, de código, histórico Git/GitHub e de registros CI disponíveis |
 | Testes ou campanhas executados nesta missão | Não |
@@ -27,7 +27,7 @@ Foram consultados, em leitura: `docs/research/hsl-v2-dlt-gate-a-2026-12.md`,
 `lab/hsl_v2_dlt/M5B-MISSION.md`, critérios e fontes do laboratório,
 `tests/lab/`, `docs/mvp/MVP-00.md`, implementação/testes do MVP-00, o estado
 registrado em `docs/STATUS.md`, manifestos e veredictos históricos, PRs
-integradas #39, #42 e #43, a PR draft #46 e os checks CI associados.
+integradas #39, #42, #43 e #46, e os checks CI associados.
 
 Limitações do método:
 
@@ -35,15 +35,16 @@ Limitações do método:
 - resultados CI citados são registros históricos do GitHub, não resultados
   produzidos por esta análise;
 - registros históricos e resultados derivados de leitura não são evidência nova;
-- MVP-01 não integra a base analisada. A PR #46 permanece draft e não é tratada
-  como capacidade integrada em `main`.
+- MVP-01 foi integrada pela PR #46 no commit de merge
+  `a6a5afc06d47e2cf6472f761900bc180e172f795`; essa integração e sua CI não são
+  tratadas como capacidade de qualificação do DLT ou evidência de TRL.
 
 ## 3. Estado atual resumido
 
 | Área | Estado resumido |
 | --- | --- |
 | MVP-00 | Demonstrador local experimental integrado pela PR #42. Executa um handshake em processo local com ML-DSA-65 real quando o backend está disponível. |
-| MVP-01 | Demonstrador de dois nós em TCP loopback na PR #46, ainda draft e não integrado nesta base. Sua CI de PR é um registro de validação da branch, não uma qualificação do DLT. |
+| MVP-01 | Demonstrador de dois nós em TCP loopback integrado pela PR #46. Seu CI registra validação do código, não qualificação do DLT. |
 | M5c-00 | Correção limitada do contrato de evidência de timeout e reanálise offline dos pacotes históricos, integrada pela PR #43. |
 | Gate A | `PENDENTE`. O relatório M5b registra explicitamente Gate A não qualificado. |
 | Gate B | Futuro e fora do escopo. Nenhuma campanha Gate B foi localizada. |
@@ -282,14 +283,14 @@ ou promoção de TRL.
   de MVP e qualificação do DLT/Gate A.
 - **Estado:** `NÃO APLICÁVEL NESTA MISSÃO`.
 - **Evidência existente:** MVP-00 é demonstrador local integrado pela PR #42;
-  MVP-01 é PR #46 draft, não integrada na base desta análise.
+  MVP-01 foi integrado pela PR #46 no merge `a6a5afc06d47e2cf6472f761900bc180e172f795`.
 - **Fonte relacionada:** `docs/mvp/MVP-00.md`, PR #42, PR #46 e
   `docs/STATUS.md`.
 - **Método de verificação registrado:** leitura de implementação/documentação e
   de registros de PR/CI.
 - **O que foi efetivamente verificado:** MVP-00 distingue execução atual de
-  observação histórica e exige backend ML-DSA-65 real; PR #46 registra uma CI
-  de branch bem-sucedida, mas permanece draft.
+  observação histórica e exige backend ML-DSA-65 real; a PR #46 foi integrada
+  com registros CI bem-sucedidos, sem que isso a transforme em qualificação DLT.
 - **Lacuna concreta:** demonstradores não fornecem matriz adversarial,
   proveniência de laboratório, ambiente representativo, interoperabilidade
   ampla ou revisão independente.
@@ -335,14 +336,14 @@ registrado permite.
 
 | Categoria | MVP-00 | MVP-01 |
 | --- | --- | --- |
-| Capacidade demonstrada | Um handshake local com dois papéis e codecs HSL Auth v2 existentes, quando ML-DSA-65 real está disponível. | PR #46 draft registra dois processos independentes em TCP loopback; não está integrado na base desta análise. |
-| Integração local | Motor, codecs e `PQCProvider` do próprio repositório, com chaves efêmeras em memória. | Integração de dois nós em `127.0.0.1` na branch draft, conforme registro da PR. |
-| Evidência operacional | Execução atual rotulada `OBSERVED_CURRENT_RUN` e observação histórica separada. | Registro CI de PR bem-sucedido; não é observação integrada em `main`. |
+| Capacidade demonstrada | Um handshake local com dois papéis e codecs HSL Auth v2 existentes, quando ML-DSA-65 real está disponível. | Dois processos independentes em TCP loopback, integrados pela PR #46; permanece demonstrador local. |
+| Integração local | Motor, codecs e `PQCProvider` do próprio repositório, com chaves efêmeras em memória. | Integração de dois nós em `127.0.0.1` agora presente em `main`; loopback não representa ambiente operacional. |
+| Evidência operacional | Execução atual rotulada `OBSERVED_CURRENT_RUN` e observação histórica separada. | Registro CI pós-merge bem-sucedido e testes de dois nós; não é observação de ambiente operacional nem qualificação DLT. |
 | Evidência de qualificação | Nenhuma além de referências históricas claramente limitadas. | Nenhuma. |
-| Evidência de segurança | Regressões de protocolo e exigência de backend real; não é prova, auditoria ou certificação. | Nenhuma evidência adicional de qualificação de segurança pode ser inferida da PR draft. |
+| Evidência de segurança | Regressões de protocolo e exigência de backend real; não é prova, auditoria ou certificação. | Nenhuma evidência adicional de qualificação de segurança pode ser inferida do demonstrador integrado. |
 | Ambiente representativo | Não. Execução local não representa produção. | Não. TCP loopback não representa ambiente de produção. |
 | Interoperabilidade | Interna ao mesmo repositório/implementação. | Nenhuma interoperabilidade ampla observada. |
-| Requisito ainda não testado | Rede representativa, ciclo de vida de identidade, outro implementador, carga e revisão externa. | Integração em `main`, ambiente não-loopback representativo e qualquer relação com qualificação DLT. |
+| Requisito ainda não testado | Rede representativa, ciclo de vida de identidade, outro implementador, carga e revisão externa. | Ambiente não-loopback representativo, outro implementador, persistência/gestão de identidades e qualquer relação com qualificação DLT. |
 
 CI verde não qualifica o DLT. ML-DSA-65 real em demonstrador não constitui
 certificação, prova de segurança ou prontidão de produção. Nenhum MVP,
