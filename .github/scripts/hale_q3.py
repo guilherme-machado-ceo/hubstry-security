@@ -46,74 +46,117 @@ def request(endpoint, payload, key):
                  "content-type": "application/json"},
         method="POST"), timeout=180)
 
+def read_corpus():
+    sections, hashes = [], {}
+    for filename in FILES:
+        data = subprocess.check_output(["git", "show", "HEAD:" + filename])
+        hashes[filename] = hashlib.sha256(data).hexdigest()
+        sections.append("FILE: " + filename + "\n" + data.decode("utf-8"))
+    prompt = MISSION + "\n\n" + "\n\n".join(sections)
+    return {"model": MODEL, "messages": [{"role": "user", "content": prompt}]}, hashes
+
+
+def estimate_tokens(base, key):
+    with request("messages/count_tokens", base, key) as response:
+        tokens = json.load(response)["input_tokens"]
+    if not isinstance(tokens, int) or tokens < 0:
+        raise SystemExit("Invalid token estimate.")
+    return tokens
+
+
+def write_metadata(out, metadata):
+    (out / "metadata.json").write_text(
+        json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+
+def prepare_run(out, key):
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    base, hashes = read_corpus()
+    tokens = estimate_tokens(base, key)
+    estimated = (tokens * 4 + MAX_TOKENS * 20) / 1_000_000
+    metadata = {"model": MODEL, "effort": "max", "base_sha": sha,
+                "corpus_sha256": hashes,
+                "mission_sha256": hashlib.sha256(MISSION.encode()).hexdigest(),
+                "input_tokens_estimate": tokens, "max_tokens": MAX_TOKENS,
+                "estimated_max_usd": estimated, "budget_usd": BUDGET}
+    write_metadata(out, metadata)
+    print(f"Input tokens: {tokens}; estimated upper cost USD {estimated:.4f}")
+    if estimated > BUDGET:
+        raise SystemExit("Budget exceeded; no generation request sent.")
+    return base, metadata
+
+
+class StreamResult:
+    def __init__(self):
+        self.text = []
+        self.usage = {}
+        self.stop = None
+        self.completed = False
+        self.actual_model = None
+
+    def consume(self, event):
+        kind = event.get("type")
+        if kind == "error":
+            raise RuntimeError("API stream reported an error.")
+        if kind == "message_start":
+            self.usage.update(event["message"]["usage"])
+            self.actual_model = event["message"].get("model")
+        elif kind == "content_block_delta" and event["delta"].get("type") == "text_delta":
+            self.text.append(event["delta"]["text"])
+        elif kind == "message_delta":
+            self.usage.update(event.get("usage", {}))
+            self.stop = event["delta"].get("stop_reason") or self.stop
+        elif kind == "message_stop":
+            self.completed = True
+
+    def valid(self, report):
+        return (self.completed and self.stop == "end_turn"
+                and report.rstrip().endswith("\n" + MARKER))
+
+
+def generate(base, key, result):
+    payload = {**base, "max_tokens": MAX_TOKENS,
+               "thinking": {"type": "adaptive"},
+               "output_config": {"effort": "max"}, "stream": True}
+    with request("messages", payload, key) as response:
+        for line in response:
+            if line.startswith(b"data: "):
+                result.consume(json.loads(line[6:]))
+
+
+def preserve_result(out, metadata, result):
+    report = "".join(result.text)
+    ok = result.valid(report)
+    name = "hale-q-quantum-advantage-q3-2026-12.md" if ok else "hale-q3.partial.md"
+    encoded = report.encode("utf-8")
+    (out / name).write_bytes(encoded)
+    metadata.update({"complete": ok, "stop_reason": result.stop,
+                     "usage": result.usage, "actual_model": result.actual_model,
+                     "report_sha256": hashlib.sha256(encoded).hexdigest()})
+    if "input_tokens" in result.usage and "output_tokens" in result.usage:
+        metadata["estimated_actual_usd"] = (
+            result.usage["input_tokens"] * 4 + result.usage["output_tokens"] * 20
+        ) / 1_000_000
+    write_metadata(out, metadata)
+    return ok
+
+
 def run():
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         raise SystemExit("Missing configured ANTHROPIC_API_KEY.")
     out = Path(os.environ["RUNNER_TEMP"]) / "hale-q3"
     out.mkdir(exist_ok=False)
-    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    sections = []
-    hashes = {}
-    for filename in FILES:
-        data = subprocess.check_output(["git", "show", "HEAD:" + filename])
-        hashes[filename] = hashlib.sha256(data).hexdigest()
-        sections.append("FILE: " + filename + "\n" + data.decode("utf-8"))
-    messages = [{"role": "user", "content": MISSION + "\n\n" + "\n\n".join(sections)}]
-    base = {"model": MODEL, "messages": messages}
-    with request("messages/count_tokens", base, key) as response:
-        tokens = json.load(response)["input_tokens"]
-    if not isinstance(tokens, int) or tokens < 0:
-        raise SystemExit("Invalid token estimate.")
-    estimated = (tokens * 4 + MAX_TOKENS * 20) / 1_000_000
-    metadata = {"model": MODEL, "effort": "max", "base_sha": sha,
-                "corpus_sha256": hashes, "mission_sha256": hashlib.sha256(MISSION.encode()).hexdigest(),
-                "input_tokens_estimate": tokens, "max_tokens": MAX_TOKENS,
-                "estimated_max_usd": estimated, "budget_usd": BUDGET}
-    def write_metadata():
-        (out / "metadata.json").write_text(json.dumps(metadata, indent=2)+"\n", encoding="utf-8")
-    write_metadata()
-    print(f"Input tokens: {tokens}; estimated upper cost USD {estimated:.4f}")
-    if estimated > BUDGET:
-        raise SystemExit("Budget exceeded; no generation request sent.")
-    payload = {**base, "max_tokens": MAX_TOKENS, "thinking": {"type": "adaptive"},
-               "output_config": {"effort": "max"}, "stream": True}
-    text = []
-    usage = {}
-    stop = None
-    completed = False
+    base, metadata = prepare_run(out, key)
+    result = StreamResult()
     try:
-        with request("messages", payload, key) as response:
-            for line in response:
-                if not line.startswith(b"data: "):
-                    continue
-                event = json.loads(line[6:])
-                kind = event.get("type")
-                if kind == "error":
-                    raise RuntimeError("API stream reported an error.")
-                if kind == "message_start":
-                    usage.update(event["message"]["usage"])
-                    metadata["actual_model"] = event["message"].get("model")
-                if kind == "content_block_delta" and event["delta"].get("type") == "text_delta":
-                    text.append(event["delta"]["text"])
-                if kind == "message_delta":
-                    usage.update(event.get("usage", {}))
-                    stop = event["delta"].get("stop_reason") or stop
-                if kind == "message_stop":
-                    completed = True
+        generate(base, key, result)
     finally:
-        report = "".join(text)
-        ok = completed and stop == "end_turn" and report.rstrip().endswith("\n" + MARKER)
-        name = "hale-q-quantum-advantage-q3-2026-12.md" if ok else "hale-q3.partial.md"
-        encoded = report.encode("utf-8")
-        (out / name).write_bytes(encoded)
-        metadata.update({"complete": ok, "stop_reason": stop, "usage": usage,
-                         "report_sha256": hashlib.sha256(encoded).hexdigest()})
-        if "input_tokens" in usage and "output_tokens" in usage:
-            metadata["estimated_actual_usd"] = (usage["input_tokens"]*4 + usage["output_tokens"]*20)/1_000_000
-        write_metadata()
+        ok = preserve_result(out, metadata, result)
     if not ok:
         raise SystemExit("Incomplete report, preserved as partial; no retry.")
     print("Complete report saved as artifact; scientific review pending.")
+
+
 if __name__ == "__main__":
     run()
