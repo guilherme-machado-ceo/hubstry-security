@@ -231,34 +231,24 @@ def historical_observations(
     return observations
 
 
-def _queue_mapping_lines(
+def _queue_collection_lines(
     pending: list[tuple[Any, int, bool]],
-    value: dict[Any, Any],
+    value: dict[Any, Any] | list[Any],
     indent: int,
 ) -> None:
-    """Queue mapping entries in output order for the iterative formatter."""
+    """Queue mapping or list entries in output order for the formatter."""
     prefix = " " * indent
-    for key, child in reversed(list(value.items())):
+    if isinstance(value, dict):
+        entries = [(f"{prefix}{key}:", child) for key, child in value.items()]
+    else:
+        entries = [(f"{prefix}-", child) for child in value]
+
+    for label, child in reversed(entries):
         if isinstance(child, (dict, list)):
             pending.append((child, indent + 2, False))
-            pending.append((f"{prefix}{key}:", 0, True))
+            pending.append((label, 0, True))
         else:
-            pending.append((f"{prefix}{key}: {child}", 0, True))
-
-
-def _queue_list_lines(
-    pending: list[tuple[Any, int, bool]],
-    value: list[Any],
-    indent: int,
-) -> None:
-    """Queue list entries in output order for the iterative formatter."""
-    prefix = " " * indent
-    for child in reversed(value):
-        if isinstance(child, (dict, list)):
-            pending.append((child, indent + 2, False))
-            pending.append((f"{prefix}-", 0, True))
-        else:
-            pending.append((f"{prefix}- {child}", 0, True))
+            pending.append((f"{label} {child}", 0, True))
 
 
 def _format_text(value: Any, indent: int = 0) -> list[str]:
@@ -269,10 +259,8 @@ def _format_text(value: Any, indent: int = 0) -> list[str]:
         child, child_indent, is_line = pending.pop()
         if is_line:
             lines.append(child)
-        elif isinstance(child, dict):
-            _queue_mapping_lines(pending, child, child_indent)
-        elif isinstance(child, list):
-            _queue_list_lines(pending, child, child_indent)
+        elif isinstance(child, (dict, list)):
+            _queue_collection_lines(pending, child, child_indent)
         else:
             lines.append(f"{' ' * child_indent}{child}")
     return lines
