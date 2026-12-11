@@ -32,16 +32,12 @@ def clock_evidence(events, spec):
 
 
 def declared_timeout(errors, expected):
-    if len(errors) != 1 or errors[0].get("exc_class") != "TimeoutError":
+    if len(errors) != 1:
+        return False
+    error = errors[0]
+    if error.get("kind") != "frame_error" or error.get("exc_class") != "TimeoutError":
         return False
     declaration = expected.get("intentional_timeout")
     fields = ("node_id", "role", "step")
     return (isinstance(declaration, dict)
-            and all(declaration.get(key) and declaration[key] == errors[0].get(key) for key in fields))
-
-
-def legacy_timeout(errors, expected):
-    # Compatibility for the original context-free synthetic classifier fixture.
-    # Recorded scenario evidence always supplies a node_id and needs a structured declaration.
-    return (expected.get("intentional_timeout") is True
-            and errors == [{"kind": "frame_error", "exc_class": "TimeoutError"}])
+            and all(declaration.get(key) and declaration[key] == error.get(key) for key in fields))
