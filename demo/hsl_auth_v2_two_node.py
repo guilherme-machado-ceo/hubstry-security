@@ -1,7 +1,7 @@
 """Two-process, TCP-loopback demonstration of the existing HSL Auth v2 flow.
 
-Run ``python -m demo.hsl_auth_v2_two_node --json``. The demonstrator uses the
-real ML-DSA-65 liboqs backend and never falls back to simulated cryptography.
+Run ``python -m demo.hsl_auth_v2_two_node --json``. The demonstrator requires
+the real ML-DSA-65 liboqs backend and has no cryptographic fallback.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import struct
 import sys
 import time
 from contextlib import closing, redirect_stdout
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 from io import StringIO
 from pathlib import Path
@@ -24,6 +24,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 LOOPBACK_ADDRESS = "127.0.0.1"
 MAX_FRAME_PAYLOAD = 4096
 DEFAULT_TIMEOUT_SECONDS = 2.0
+CLEANUP_GRACE_SECONDS = 0.25
 INITIATOR_ID = "initiator"
 RESPONDER_ID = "responder"
 
@@ -53,33 +54,83 @@ class TransportError(DemoError):
 
 
 class NodeFailure(DemoError):
-    """Raised when either independent node reports a failed handshake."""
+    """Raised when the controller cannot establish a complete run result."""
+
+
+class ChildProcessFailure(DemoError):
+    """Raised only by the explicit child-process-failure test seam."""
 
 
 class FaultPlan(str, Enum):
-    """Deterministic test seams; normal CLI execution always uses NONE."""
+    """Internal real-process test seams; the presentation CLI exposes none."""
 
     NONE = "none"
-    MALFORMED_CHALLENGE = "malformed_challenge"
+    INVALID_RESPONSE_SIGNATURE = "invalid_response_signature"
+    INVALID_VERIFY_SIGNATURE = "invalid_verify_signature"
+    WRONG_RESPONDER_PUBLIC_KEY = "wrong_responder_public_key"
     MALFORMED_RESPONSE = "malformed_response"
-    CORRUPT_RESPONSE_SIGNATURE = "corrupt_response_signature"
-    CORRUPT_VERIFY_SIGNATURE = "corrupt_verify_signature"
-    STALL_BEFORE_RESPONSE = "stall_before_response"
-    CLOSE_AFTER_CHALLENGE = "close_after_challenge"
+    TRUNCATED_RESPONSE_FRAME = "truncated_response_frame"
+    OVERSIZED_RESPONSE_FRAME = "oversized_response_frame"
+    TIMEOUT_BEFORE_RESPONSE = "timeout_before_response"
+    RESPONDER_PREMATURE_CLOSE = "responder_premature_close"
     TRANSPORT_ERROR = "transport_error"
+    CHILD_PROCESS_FAILURE = "child_process_failure"
+
+
+@dataclass(frozen=True)
+class BackendReport:
+    algorithm: str
+    detected: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class NodeOutcome:
+    role: str
+    pid: int | None
+    status: str
+    error_type: str | None = None
+    error: str | None = None
+    session_id: str | None = None
+    backend_detected: dict[str, Any] | None = None
+    exitcode: int | None = None
+
+    def public_result(self) -> dict[str, Any]:
+        return {
+            "status": self.status,
+            "error_type": self.error_type,
+            "error": self.error,
+            "backend_detected": self.backend_detected,
+            "exitcode": self.exitcode,
+        }
 
 
 @dataclass(frozen=True)
 class TwoNodeRun:
-    """Private controller result; CLI serialization exposes only public fields."""
-
-    session_id: str
+    authenticated: bool
+    result: str
+    session_id: str | None
     duration_ms: float
     port: int
-    initiator_pid: int
-    responder_pid: int
-    initiator_exitcode: int
-    responder_exitcode: int
+    algorithm: str
+    backend_detected: dict[str, Any]
+    initiator: NodeOutcome
+    responder: NodeOutcome
+
+    @property
+    def initiator_pid(self) -> int | None:
+        return self.initiator.pid
+
+    @property
+    def responder_pid(self) -> int | None:
+        return self.responder.pid
+
+    @property
+    def initiator_exitcode(self) -> int | None:
+        return self.initiator.exitcode
+
+    @property
+    def responder_exitcode(self) -> int | None:
+        return self.responder.exitcode
 
     def public_result(self) -> dict[str, Any]:
         return {
@@ -87,17 +138,22 @@ class TwoNodeRun:
             "transport": "tcp-loopback",
             "initiator": INITIATOR_ID,
             "responder": RESPONDER_ID,
-            "algorithm": "ML-DSA-65",
-            "authenticated": True,
-            "result": "PASS",
+            "algorithm": self.algorithm,
+            "backend_detected": self.backend_detected,
+            "authenticated": self.authenticated,
+            "result": self.result,
             "session_id": self.session_id,
             "session_id_note": "Public correlation identifier only; not a cryptographic key or secret.",
             "duration_ms": self.duration_ms,
+            "nodes": {
+                INITIATOR_ID: self.initiator.public_result(),
+                RESPONDER_ID: self.responder.public_result(),
+            },
         }
 
 
 @dataclass
-class _NodeControllers:
+class _Controllers:
     responder_process: Any = None
     responder_control: Any = None
     initiator_process: Any = None
@@ -105,24 +161,10 @@ class _NodeControllers:
 
 
 @dataclass(frozen=True)
-class _InitiatorConfiguration:
-    port: int
-    responder_public_key: bytes
-    timeout_seconds: float
-    fault: FaultPlan
-
-
-@dataclass(frozen=True)
-class _HandshakeExchange:
-    responder_ready: dict[str, Any]
-    initiator_result: dict[str, Any]
-    responder_result: dict[str, Any]
-
-
-@dataclass(frozen=True)
 class _RunConfiguration:
-    timeout_seconds: float
+    deadline: float
     fault: FaultPlan
+    responder_public_key: bytes | None = None
 
 
 def validate_loopback_address(address: str) -> str:
@@ -135,21 +177,29 @@ def validate_loopback_address(address: str) -> str:
 def _remaining_timeout(deadline: float) -> float:
     remaining = deadline - time.monotonic()
     if remaining <= 0:
-        raise TimeoutError("transport frame timeout")
+        raise TimeoutError("two-node demonstrator deadline exceeded")
     return remaining
+
+
+def _with_socket_deadline(sock: socket.socket, deadline: float) -> float | None:
+    previous_timeout = sock.gettimeout()
+    sock.settimeout(_remaining_timeout(deadline))
+    return previous_timeout
 
 
 def _read_exact(sock: socket.socket, size: int, deadline: float) -> bytes:
     chunks: list[bytes] = []
     remaining = size
     while remaining:
-        sock.settimeout(_remaining_timeout(deadline))
+        previous_timeout = _with_socket_deadline(sock, deadline)
         try:
             chunk = sock.recv(remaining)
         except socket.timeout as error:
             raise TimeoutError("transport frame timeout") from error
         except OSError as error:
             raise TransportError(f"transport receive failed: {error}") from error
+        finally:
+            sock.settimeout(previous_timeout)
         if not chunk:
             raise TransportClosed("peer closed transport before completing a frame")
         chunks.append(chunk)
@@ -157,29 +207,38 @@ def _read_exact(sock: socket.socket, size: int, deadline: float) -> bytes:
     return b"".join(chunks)
 
 
-def receive_frame(sock: socket.socket, timeout_seconds: float) -> bytes:
-    """Receive one length-prefixed demonstrator frame under a shared deadline."""
-    previous_timeout = sock.gettimeout()
-    deadline = time.monotonic() + timeout_seconds
-    try:
-        length = struct.unpack("!I", _read_exact(sock, 4, deadline))[0]
-        if not 0 < length <= MAX_FRAME_PAYLOAD:
-            raise FrameError("frame payload length is outside the demonstrator limit")
-        return _read_exact(sock, length, deadline)
-    finally:
-        sock.settimeout(previous_timeout)
+def receive_frame(sock: socket.socket, deadline: float) -> bytes:
+    """Receive one bounded frame under the single demonstrator deadline."""
+    length = struct.unpack("!I", _read_exact(sock, 4, deadline))[0]
+    if not 0 < length <= MAX_FRAME_PAYLOAD:
+        raise FrameError("frame payload length is outside the demonstrator limit")
+    return _read_exact(sock, length, deadline)
 
 
-def send_frame(sock: socket.socket, payload: bytes) -> None:
-    """Send one bounded length-prefixed demonstrator frame."""
+def send_frame(sock: socket.socket, payload: bytes, deadline: float) -> None:
+    """Send one bounded frame and restore the caller's socket timeout."""
     if not isinstance(payload, bytes) or not 0 < len(payload) <= MAX_FRAME_PAYLOAD:
         raise FrameError("frame payload length is outside the demonstrator limit")
+    previous_timeout = _with_socket_deadline(sock, deadline)
     try:
         sock.sendall(struct.pack("!I", len(payload)) + payload)
     except socket.timeout as error:
         raise TimeoutError("transport frame timeout") from error
     except OSError as error:
         raise TransportError(f"transport send failed: {error}") from error
+    finally:
+        sock.settimeout(previous_timeout)
+
+
+def _send_raw(sock: socket.socket, data: bytes, deadline: float) -> None:
+    """Write intentionally invalid framing only for an internal fault seam."""
+    previous_timeout = _with_socket_deadline(sock, deadline)
+    try:
+        sock.sendall(data)
+    except OSError as error:
+        raise TransportError(f"transport raw send failed: {error}") from error
+    finally:
+        sock.settimeout(previous_timeout)
 
 
 def _ensure_repository_imports() -> None:
@@ -209,7 +268,6 @@ def _load_real_components() -> tuple[Any, Any, Any, Any, Any, Any]:
 
 
 def _new_provider() -> Any:
-    """Create the public provider and convert backend failures to demo errors."""
     PQCProvider, _, _, _, _, _ = _load_real_components()
     try:
         return PQCProvider()
@@ -219,34 +277,72 @@ def _new_provider() -> Any:
         ) from error
 
 
-def _preflight_backend() -> None:
+def _backend_report(provider: Any) -> BackendReport:
+    _, _, _, _, _, required_algorithm = _load_real_components()
+    algorithm = provider.sig_entry.identifier
+    detected = provider.backend_metadata()
+    selected = detected.get("algorithms", {}).get(algorithm, {})
+    if algorithm != required_algorithm or not selected.get("available", False):
+        raise RealBackendUnavailable("The detected backend does not provide required ML-DSA-65.")
+    return BackendReport(
+        algorithm=algorithm,
+        detected={
+            "liboqs_python_version": detected.get("liboqs_python_version"),
+            "oqs_version": detected.get("oqs_version"),
+            "algorithm": algorithm,
+            "backend_mechanism": selected.get("backend_mechanism"),
+            "available": selected.get("available"),
+        },
+    )
+
+
+def _preflight_backend() -> BackendReport:
     try:
-        provider = _new_provider()
+        return _backend_report(_new_provider())
     except RealBackendUnavailable:
         raise
     except RuntimeError as error:
         raise RealBackendUnavailable(
             "The real ML-DSA-65 liboqs backend is unavailable; no fallback exists."
         ) from error
-    _, _, _, _, _, algorithm = _load_real_components()
-    metadata = provider.backend_metadata()
-    if not metadata.get("algorithms", {}).get(algorithm, {}).get("available", False):
-        raise RealBackendUnavailable("The detected backend does not provide ML-DSA-65.")
 
 
 def _send_control(connection: Any, message: dict[str, Any]) -> None:
     connection.send(message)
 
 
-def _node_error(connection: Any, role: str, error: Exception) -> None:
+def _outcome_message(outcome: NodeOutcome) -> dict[str, Any]:
+    return {"kind": "outcome", "outcome": outcome}
+
+
+def _node_error(connection: Any, role: str, error: Exception, backend: BackendReport | None) -> None:
     _send_control(
         connection,
-        {
-            "status": "error",
-            "role": role,
-            "error_type": type(error).__name__,
-            "error": str(error),
-        },
+        _outcome_message(
+            NodeOutcome(
+                role=role,
+                pid=None,
+                status="error",
+                error_type=type(error).__name__,
+                error=str(error),
+                backend_detected=backend.detected if backend else None,
+            )
+        ),
+    )
+
+
+def _node_success(connection: Any, role: str, session_id: str, backend: BackendReport) -> None:
+    _send_control(
+        connection,
+        _outcome_message(
+            NodeOutcome(
+                role=role,
+                pid=None,
+                status="ok",
+                session_id=session_id,
+                backend_detected=backend.detected,
+            )
+        ),
     )
 
 
@@ -254,107 +350,8 @@ def _mutate(payload: bytes) -> bytes:
     return payload[:-1] + bytes([payload[-1] ^ 1])
 
 
-def _response_payload(response: Any, fault: FaultPlan, timeout_seconds: float) -> bytes:
-    if fault is FaultPlan.STALL_BEFORE_RESPONSE:
-        time.sleep(timeout_seconds * 1.5)
-    if fault is FaultPlan.TRANSPORT_ERROR:
-        raise TransportError("injected transport error")
-    payload = response.to_bytes()
-    if fault is FaultPlan.MALFORMED_RESPONSE:
-        return payload[:1]
-    if fault is FaultPlan.CORRUPT_RESPONSE_SIGNATURE:
-        return _mutate(payload)
-    return payload
-
-
-def _responder_node(connection: Any, timeout_seconds: float, fault: FaultPlan) -> None:
-    """Run the responder in an independently spawned process."""
-    try:
-        validate_loopback_address(LOOPBACK_ADDRESS)
-        with redirect_stdout(sys.stderr):
-            provider = _new_provider()
-        _, Engine, Challenge, _, Verify, _ = _load_real_components()
-        keypair = provider.generate_sig_keypair()
-        with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as listener:
-            listener.bind((LOOPBACK_ADDRESS, 0))
-            listener.listen(1)
-            listener.settimeout(timeout_seconds)
-            _send_control(
-                connection,
-                {"status": "ready", "port": listener.getsockname()[1], "public_key": keypair.public_key},
-            )
-            peer = connection.recv()
-            peer_key = peer["public_key"]
-            engine = Engine(RESPONDER_ID, keypair, {INITIATOR_ID: peer_key}, provider)
-            try:
-                stream, _ = listener.accept()
-            except socket.timeout as error:
-                raise TimeoutError("responder accept timeout") from error
-            with closing(stream):
-                challenge_payload = receive_frame(stream, timeout_seconds)
-                if fault is FaultPlan.MALFORMED_CHALLENGE:
-                    challenge_payload = challenge_payload[:1]
-                challenge = Challenge.from_bytes(challenge_payload)
-                if fault is FaultPlan.CLOSE_AFTER_CHALLENGE:
-                    raise TransportClosed("responder closed after challenge")
-                response = engine.respond(challenge)
-                send_frame(stream, _response_payload(response, fault, timeout_seconds))
-                verify_payload = receive_frame(stream, timeout_seconds)
-                verify = Verify.from_bytes(verify_payload)
-                session = engine.complete(verify)
-        _send_control(connection, {"status": "ok", "role": RESPONDER_ID, "session_id": session.session_id.hex()})
-    except Exception as error:
-        _node_error(connection, RESPONDER_ID, error)
-    finally:
-        connection.close()
-
-
-def _connect_loopback(port: int, timeout_seconds: float) -> socket.socket:
-    """Open a bounded connection to the only allowed demonstrator endpoint."""
-    validate_loopback_address(LOOPBACK_ADDRESS)
-    try:
-        return socket.create_connection((LOOPBACK_ADDRESS, port), timeout=timeout_seconds)
-    except OSError as error:
-        raise TransportError(f"loopback connection failed: {error}") from error
-
-
-def _initiator_node(connection: Any, configuration: _InitiatorConfiguration) -> None:
-    """Run the initiator in an independently spawned process."""
-    port = configuration.port
-    responder_public_key = configuration.responder_public_key
-    timeout_seconds = configuration.timeout_seconds
-    fault = configuration.fault
-    try:
-        validate_loopback_address(LOOPBACK_ADDRESS)
-        with redirect_stdout(sys.stderr):
-            provider = _new_provider()
-        _, Engine, _, Response, _, _ = _load_real_components()
-        keypair = provider.generate_sig_keypair()
-        _send_control(connection, {"status": "identity", "public_key": keypair.public_key})
-        connection.recv()
-        engine = Engine(INITIATOR_ID, keypair, {RESPONDER_ID: responder_public_key}, provider)
-        stream = _connect_loopback(port, timeout_seconds)
-        with closing(stream):
-            challenge = engine.initiate(RESPONDER_ID)
-            challenge_payload = challenge.to_bytes()
-            if fault is FaultPlan.MALFORMED_CHALLENGE:
-                challenge_payload = challenge_payload[:1]
-            send_frame(stream, challenge_payload)
-            response = Response.from_bytes(receive_frame(stream, timeout_seconds))
-            verify, session = engine.finish(response)
-            verify_payload = verify.to_bytes()
-            if fault is FaultPlan.CORRUPT_VERIFY_SIGNATURE:
-                verify_payload = _mutate(verify_payload)
-            send_frame(stream, verify_payload)
-        _send_control(connection, {"status": "ok", "role": INITIATOR_ID, "session_id": session.session_id.hex()})
-    except Exception as error:
-        _node_error(connection, INITIATOR_ID, error)
-    finally:
-        connection.close()
-
-
-def _receive_control(connection: Any, timeout_seconds: float) -> dict[str, Any]:
-    if not connection.poll(timeout_seconds):
+def _receive_control(connection: Any, deadline: float) -> dict[str, Any]:
+    if not connection.poll(_remaining_timeout(deadline)):
         raise TimeoutError("node control channel timeout")
     try:
         return connection.recv()
@@ -362,138 +359,257 @@ def _receive_control(connection: Any, timeout_seconds: float) -> dict[str, Any]:
         raise TransportClosed("node closed its control channel unexpectedly") from error
 
 
-def _require_status(message: dict[str, Any], status: str) -> dict[str, Any]:
-    if message.get("status") != status:
-        raise NodeFailure(
-            f"{message.get('role', 'node')} failed with {message.get('error_type', 'unexpected result')}: "
-            f"{message.get('error', '')}"
-        )
-    return message
+def _responder_fault_payload(stream: socket.socket, response: Any, configuration: _RunConfiguration) -> bytes:
+    fault = configuration.fault
+    if fault is FaultPlan.INVALID_RESPONSE_SIGNATURE:
+        return _mutate(response.to_bytes())
+    if fault is FaultPlan.MALFORMED_RESPONSE:
+        return b"\x02"
+    if fault is FaultPlan.TRUNCATED_RESPONSE_FRAME:
+        _send_raw(stream, struct.pack("!I", 8) + b"x", configuration.deadline)
+        stream.shutdown(socket.SHUT_WR)
+        raise FrameError("injected truncated response frame")
+    if fault is FaultPlan.OVERSIZED_RESPONSE_FRAME:
+        _send_raw(stream, struct.pack("!I", MAX_FRAME_PAYLOAD + 1), configuration.deadline)
+        raise FrameError("injected oversized response frame")
+    if fault is FaultPlan.TIMEOUT_BEFORE_RESPONSE:
+        time.sleep(max(0.0, _remaining_timeout(configuration.deadline)) + 0.01)
+        raise TimeoutError("injected responder timeout")
+    if fault is FaultPlan.RESPONDER_PREMATURE_CLOSE:
+        raise TransportClosed("injected responder premature close")
+    if fault is FaultPlan.TRANSPORT_ERROR:
+        raise TransportError("injected transport error")
+    if fault is FaultPlan.CHILD_PROCESS_FAILURE:
+        raise ChildProcessFailure("injected responder child-process failure")
+    return response.to_bytes()
 
 
-def _wait_for_exit(process: Any, timeout_seconds: float) -> int:
-    process.join(timeout_seconds)
-    if process.is_alive():
-        raise TimeoutError(f"{process.name} did not exit before the cleanup deadline")
-    return process.exitcode
+def _responder_node(connection: Any, configuration: _RunConfiguration) -> None:
+    """Run the responder in an independently spawned process."""
+    backend: BackendReport | None = None
+    try:
+        validate_loopback_address(LOOPBACK_ADDRESS)
+        with redirect_stdout(sys.stderr):
+            provider = _new_provider()
+        backend = _backend_report(provider)
+        _, Engine, Challenge, _, Verify, _ = _load_real_components()
+        identity = provider.generate_sig_keypair()
+        announced = identity
+        if configuration.fault is FaultPlan.WRONG_RESPONDER_PUBLIC_KEY:
+            announced = provider.generate_sig_keypair()
+        with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as listener:
+            listener.bind((LOOPBACK_ADDRESS, 0))
+            listener.listen(1)
+            previous_timeout = _with_socket_deadline(listener, configuration.deadline)
+            try:
+                _send_control(
+                    connection,
+                    {"kind": "ready", "port": listener.getsockname()[1], "public_key": announced.public_key},
+                )
+                peer = _receive_control(connection, configuration.deadline)
+                engine = Engine(RESPONDER_ID, identity, {INITIATOR_ID: peer["public_key"]}, provider)
+                stream, _ = listener.accept()
+            except socket.timeout as error:
+                raise TimeoutError("responder accept timeout") from error
+            finally:
+                listener.settimeout(previous_timeout)
+            with closing(stream):
+                challenge = Challenge.from_bytes(receive_frame(stream, configuration.deadline))
+                response = engine.respond(challenge)
+                payload = _responder_fault_payload(stream, response, configuration)
+                send_frame(stream, payload, configuration.deadline)
+                verify = Verify.from_bytes(receive_frame(stream, configuration.deadline))
+                session = engine.complete(verify)
+        _node_success(connection, RESPONDER_ID, session.session_id.hex(), backend)
+    except ChildProcessFailure as error:
+        _node_error(connection, RESPONDER_ID, error, backend)
+        raise
+    except Exception as error:
+        _node_error(connection, RESPONDER_ID, error, backend)
+    finally:
+        connection.close()
 
 
-def _cleanup_process(process: Any) -> None:
+def _connect_loopback(deadline: float, port: int) -> socket.socket:
+    validate_loopback_address(LOOPBACK_ADDRESS)
+    try:
+        return socket.create_connection((LOOPBACK_ADDRESS, port), timeout=_remaining_timeout(deadline))
+    except OSError as error:
+        raise TransportError(f"loopback connection failed: {error}") from error
+
+
+def _initiator_node(connection: Any, configuration: _RunConfiguration) -> None:
+    """Run the initiator in an independently spawned process."""
+    backend: BackendReport | None = None
+    try:
+        validate_loopback_address(LOOPBACK_ADDRESS)
+        with redirect_stdout(sys.stderr):
+            provider = _new_provider()
+        backend = _backend_report(provider)
+        _, Engine, _, Response, _, _ = _load_real_components()
+        identity = provider.generate_sig_keypair()
+        _send_control(connection, {"kind": "identity", "public_key": identity.public_key})
+        start = _receive_control(connection, configuration.deadline)
+        engine = Engine(INITIATOR_ID, identity, {RESPONDER_ID: start["public_key"]}, provider)
+        with closing(_connect_loopback(configuration.deadline, start["port"])) as stream:
+            send_frame(stream, engine.initiate(RESPONDER_ID).to_bytes(), configuration.deadline)
+            response = Response.from_bytes(receive_frame(stream, configuration.deadline))
+            verify, session = engine.finish(response)
+            payload = verify.to_bytes()
+            if configuration.fault is FaultPlan.INVALID_VERIFY_SIGNATURE:
+                payload = _mutate(payload)
+            send_frame(stream, payload, configuration.deadline)
+        _node_success(connection, INITIATOR_ID, session.session_id.hex(), backend)
+    except Exception as error:
+        _node_error(connection, INITIATOR_ID, error, backend)
+    finally:
+        connection.close()
+
+
+def _missing_outcome(role: str, pid: int | None, error: Exception) -> NodeOutcome:
+    return NodeOutcome(role, pid, "error", type(error).__name__, str(error))
+
+
+def _collect_outcome(connection: Any, role: str, pid: int | None, deadline: float) -> NodeOutcome:
+    try:
+        message = _receive_control(connection, deadline)
+    except Exception as error:
+        return _missing_outcome(role, pid, error)
+    outcome = message.get("outcome") if message.get("kind") == "outcome" else None
+    if not isinstance(outcome, NodeOutcome):
+        return _missing_outcome(role, pid, NodeFailure("node did not report an outcome"))
+    return replace(outcome, pid=pid)
+
+
+def _cleanup_wait_seconds(deadline: float) -> float:
+    return max(0.0, min(CLEANUP_GRACE_SECONDS, deadline - time.monotonic()))
+
+
+def _cleanup_process(process: Any, deadline: float) -> int | None:
+    """Terminate, then kill if needed, without replacing the original failure."""
     if process is None:
-        return
+        return None
+    if process.is_alive():
+        process.join(_cleanup_wait_seconds(deadline))
     if process.is_alive():
         process.terminate()
-    process.join(DEFAULT_TIMEOUT_SECONDS)
-    process.close()
+        process.join(_cleanup_wait_seconds(deadline))
+    if process.is_alive():
+        process.kill()
+        process.join(_cleanup_wait_seconds(deadline))
+    exitcode = process.exitcode
+    if not process.is_alive():
+        try:
+            process.close()
+        except ValueError:
+            pass
+    return exitcode
 
 
-def _start_responder(
-    controllers: _NodeControllers,
-    context: Any,
-    configuration: _RunConfiguration,
-) -> dict[str, Any]:
-    timeout_seconds = configuration.timeout_seconds
-    fault = configuration.fault
+def _close_connection(connection: Any) -> None:
+    if connection is not None:
+        try:
+            connection.close()
+        except (OSError, ValueError):
+            pass
+
+
+def _start_responder(controllers: _Controllers, configuration: _RunConfiguration) -> dict[str, Any]:
+    context = multiprocessing.get_context("spawn")
     parent, child = context.Pipe()
-    process = context.Process(
-        name="mvp-01-responder",
-        target=_responder_node,
-        args=(child, timeout_seconds, fault),
-    )
+    process = context.Process(target=_responder_node, args=(child, configuration), name="mvp-01-responder")
     process.start()
     child.close()
     controllers.responder_process = process
     controllers.responder_control = parent
-    return _require_status(_receive_control(parent, timeout_seconds), "ready")
+    ready = _receive_control(parent, configuration.deadline)
+    if ready.get("kind") != "ready":
+        raise NodeFailure("responder did not report readiness")
+    return ready
 
 
-def _start_initiator(
-    controllers: _NodeControllers,
-    context: Any,
-    responder_ready: dict[str, Any],
-    configuration: _RunConfiguration,
-) -> None:
-    timeout_seconds = configuration.timeout_seconds
-    fault = configuration.fault
+def _start_initiator(controllers: _Controllers, configuration: _RunConfiguration) -> None:
+    context = multiprocessing.get_context("spawn")
     parent, child = context.Pipe()
-    configuration = _InitiatorConfiguration(
-        port=responder_ready["port"],
-        responder_public_key=responder_ready["public_key"],
-        timeout_seconds=timeout_seconds,
-        fault=fault,
-    )
-    process = context.Process(
-        name="mvp-01-initiator",
-        target=_initiator_node,
-        args=(child, configuration),
-    )
+    process = context.Process(target=_initiator_node, args=(child, configuration), name="mvp-01-initiator")
     process.start()
     child.close()
     controllers.initiator_process = process
     controllers.initiator_control = parent
 
 
-def _coordinate_nodes(
-    controllers: _NodeControllers,
-    responder_ready: dict[str, Any],
-    timeout_seconds: float,
-) -> _HandshakeExchange:
-    identity = _require_status(_receive_control(controllers.initiator_control, timeout_seconds), "identity")
+def _collect_run(controllers: _Controllers, ready: dict[str, Any], configuration: _RunConfiguration) -> tuple[NodeOutcome, NodeOutcome]:
+    identity = _receive_control(controllers.initiator_control, configuration.deadline)
+    if identity.get("kind") != "identity":
+        raise NodeFailure("initiator did not report its public identity")
     _send_control(controllers.responder_control, {"public_key": identity["public_key"]})
-    _send_control(controllers.initiator_control, {"command": "start"})
-    initiator_result = _require_status(
-        _receive_control(controllers.initiator_control, timeout_seconds * 2),
-        "ok",
+    _send_control(
+        controllers.initiator_control,
+        {"port": ready["port"], "public_key": ready["public_key"]},
     )
-    responder_result = _require_status(
-        _receive_control(controllers.responder_control, timeout_seconds * 2),
-        "ok",
+    initiator = _collect_outcome(
+        controllers.initiator_control,
+        INITIATOR_ID,
+        controllers.initiator_process.pid,
+        configuration.deadline,
     )
-    return _HandshakeExchange(responder_ready, initiator_result, responder_result)
+    responder = _collect_outcome(
+        controllers.responder_control,
+        RESPONDER_ID,
+        controllers.responder_process.pid,
+        configuration.deadline,
+    )
+    return initiator, responder
 
 
-def _completed_run(
-    controllers: _NodeControllers,
-    exchange: _HandshakeExchange,
-    started: float,
-    timeout_seconds: float,
-) -> TwoNodeRun:
-    initiator_exitcode = _wait_for_exit(controllers.initiator_process, timeout_seconds)
-    responder_exitcode = _wait_for_exit(controllers.responder_process, timeout_seconds)
-    if initiator_exitcode != 0 or responder_exitcode != 0:
-        raise NodeFailure("a node exited with a nonzero status")
-    if exchange.initiator_result["session_id"] != exchange.responder_result["session_id"]:
-        raise NodeFailure("nodes reported different public session identifiers")
+def _finalize_outcomes(controllers: _Controllers, outcomes: tuple[NodeOutcome, NodeOutcome], deadline: float) -> tuple[NodeOutcome, NodeOutcome]:
+    initiator, responder = outcomes
+    initiator_exit = _cleanup_process(controllers.initiator_process, deadline)
+    responder_exit = _cleanup_process(controllers.responder_process, deadline)
+    _close_connection(controllers.initiator_control)
+    _close_connection(controllers.responder_control)
+    return replace(initiator, exitcode=initiator_exit), replace(responder, exitcode=responder_exit)
+
+
+def _run_result(backend: BackendReport, started: float, port: int, initiator: NodeOutcome, responder: NodeOutcome) -> TwoNodeRun:
+    authenticated = (
+        initiator.status == "ok"
+        and responder.status == "ok"
+        and initiator.session_id == responder.session_id
+        and initiator.exitcode == 0
+        and responder.exitcode == 0
+    )
     return TwoNodeRun(
-        session_id=exchange.initiator_result["session_id"],
+        authenticated=authenticated,
+        result="PASS" if authenticated else "FAIL",
+        session_id=initiator.session_id if authenticated else None,
         duration_ms=round((time.perf_counter() - started) * 1000, 3),
-        port=exchange.responder_ready["port"],
-        initiator_pid=controllers.initiator_process.pid,
-        responder_pid=controllers.responder_process.pid,
-        initiator_exitcode=initiator_exitcode,
-        responder_exitcode=responder_exitcode,
+        port=port,
+        algorithm=backend.algorithm,
+        backend_detected=backend.detected,
+        initiator=initiator,
+        responder=responder,
     )
 
 
-def _close_controllers(controllers: _NodeControllers) -> None:
-    for connection in (controllers.responder_control, controllers.initiator_control):
-        if connection is not None:
-            connection.close()
-    _cleanup_process(controllers.initiator_process)
-    _cleanup_process(controllers.responder_process)
-
-
-def _run_loopback_nodes(configuration: _RunConfiguration) -> TwoNodeRun:
-    controllers = _NodeControllers()
+def _run_loopback_nodes(backend: BackendReport, timeout_seconds: float, fault: FaultPlan) -> TwoNodeRun:
     started = time.perf_counter()
-    context = multiprocessing.get_context("spawn")
+    deadline = started + timeout_seconds
+    configuration = _RunConfiguration(deadline, fault)
+    controllers = _Controllers()
+    port = 0
+    outcomes = (
+        _missing_outcome(INITIATOR_ID, None, TimeoutError("initiator did not start")),
+        _missing_outcome(RESPONDER_ID, None, TimeoutError("responder did not start")),
+    )
     try:
-        responder_ready = _start_responder(controllers, context, configuration)
-        _start_initiator(controllers, context, responder_ready, configuration)
-        exchange = _coordinate_nodes(controllers, responder_ready, configuration.timeout_seconds)
-        return _completed_run(controllers, exchange, started, configuration.timeout_seconds)
+        ready = _start_responder(controllers, configuration)
+        port = ready["port"]
+        _start_initiator(controllers, configuration)
+        outcomes = _collect_run(controllers, ready, configuration)
     finally:
-        _close_controllers(controllers)
+        outcomes = _finalize_outcomes(controllers, outcomes, deadline)
+    return _run_result(backend, started, port, outcomes[0], outcomes[1])
 
 
 def run_two_node(
@@ -506,15 +622,15 @@ def run_two_node(
     validate_loopback_address(address)
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive")
-    _preflight_backend()
-    return _run_loopback_nodes(_RunConfiguration(timeout_seconds, fault))
+    return _run_loopback_nodes(_preflight_backend(), timeout_seconds, fault)
 
 
 def _failure_result(error: Exception) -> dict[str, Any]:
     return {
         "demo": "mvp-01-two-node",
         "transport": "tcp-loopback",
-        "algorithm": "ML-DSA-65",
+        "algorithm": None,
+        "backend_detected": None,
         "authenticated": False,
         "result": "FAIL",
         "error": {"type": type(error).__name__, "message": str(error)},
@@ -547,9 +663,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if arguments.json:
             with redirect_stdout(captured_output):
-                result = run_two_node().public_result()
+                run = run_two_node()
         else:
-            result = run_two_node().public_result()
+            run = run_two_node()
     except RealBackendUnavailable as error:
         _write_backend_diagnostic(captured_output)
         print(f"ERROR: {error}", file=sys.stderr)
@@ -561,7 +677,10 @@ def main(argv: list[str] | None = None) -> int:
         _write_result(_failure_result(error), arguments.json)
         return 1
     _write_backend_diagnostic(captured_output)
-    _write_result(result, arguments.json)
+    _write_result(run.public_result(), arguments.json)
+    if not run.authenticated:
+        print("ERROR: two-node authentication failed", file=sys.stderr)
+        return 1
     return 0
 
 

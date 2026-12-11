@@ -82,7 +82,7 @@ Exemplo de falha sem o backend liboqs disponível:
 ```json
 {
   "demo": "mvp-01-two-node",
-  "algorithm": "ML-DSA-65",
+  "algorithm": null,
   "authenticated": false,
   "result": "FAIL",
   "error": {"type": "RealBackendUnavailable", "message": "..."}
@@ -136,3 +136,52 @@ MVP-01 é um demonstrador experimental, não um serviço de produção. Ele não
 O demonstrador não imprime nem persiste chaves privadas, sementes ou segredos.
 A presença de ML-DSA-65 real e de TCP loopback nesta demonstração não constitui
 alegação de prontidão de produção ou segurança comprovada.
+
+## Resultados e falhas de dois nós
+
+A saída positiva deriva `algorithm` da instância real de `PQCProvider` e inclui
+uma projeção não secreta de `backend_detected`: versões liboqs/liboqs-python,
+identificador selecionado, mecanismo e disponibilidade. Isso registra o
+backend observado; não torna o algoritmo configurável nem relaxa a exigência
+ML-DSA-65 do HSL Auth v2.
+
+Cada execução usa um único prazo monotônico compartilhado por controle de
+processos, conexão, accept, leitura e escrita de frames, recepção do cabeçalho
+e corpo, encerramento e limpeza. Antes de liberar o resultado, o controlador
+coleta os resultados dos dois nós, incluindo causas distintas quando ambos as
+reportam. A limpeza encerra o processo, aguarda até o limite, usa `kill()` como
+reserva se necessário, preserva exitcodes conhecidos e só então tenta fechar o
+objeto de processo. O listener e o stream do respondedor são context-managed;
+a porta efêmera é testada novamente após cada execução.
+
+As falhas abaixo são seams internos de teste Python. Elas não são opções da CLI
+de apresentação:
+
+| Classe de teste | Resultado esperado |
+| --- | --- |
+| Assinatura `Response` inválida | iniciador reporta falha de autenticação da resposta; nunca `PASS` |
+| Assinatura `Verify` inválida | respondedor reporta falha de autenticação do verify; nunca `PASS` |
+| Chave pública do respondedor errada | iniciador rejeita assinatura real contra âncora pública distinta |
+| Resposta malformada | codec HSL Auth v2 rejeita os bytes |
+| Frame truncado | iniciador reporta fechamento de transporte |
+| Cabeçalho com tamanho acima de 4 KiB | iniciador rejeita antes de ler/alocar corpo |
+| Timeout antes da resposta | iniciador reporta `TimeoutError` dentro do prazo compartilhado |
+| Respondedor encerrado prematuramente | iniciador reporta fechamento de transporte |
+| Erro de transporte injetado | respondedor reporta `TransportError` |
+| Falha de processo filho | respondedor reporta falha injetada e termina com exitcode não zero |
+
+`tests/demo/test_hsl_auth_v2_two_node.py` cobre framing, cabeçalho recebido
+acima do limite, restauração de timeout, recusa de conexão, serialização de
+falhas, preservação de causas dos dois nós e caminhos de cleanup sem backend.
+`tests/pqc/test_mvp_01_two_node.py` executa o caminho positivo e toda a matriz
+acima com ML-DSA-65/liboqs real em processos `spawn`; com
+`HUBSTRY_REQUIRE_PQC=1`, backend ausente falha a coleta em vez de pular o teste.
+O subprocesso da CLI também possui limite externo de 20 segundos.
+
+## Limite de interpretação adicional
+
+MVP-01 faz uma execução de demonstração e uma matriz de falhas controladas. Não
+é benchmark representativo de desempenho, throughput, latência de produção ou
+capacidade de rede. MVP-00 permanece um demonstrador local separado: ele não
+depende deste transporte de dois processos, e MVP-01 não reclassifica seus
+resultados históricos ou atuais.

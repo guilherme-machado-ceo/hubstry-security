@@ -4,10 +4,15 @@ import json
 import multiprocessing
 import socket
 import struct
+import time
 
 import pytest
 
 import demo.hsl_auth_v2_two_node as demonstrator
+
+
+def _deadline(seconds: float = 0.1) -> float:
+    return time.monotonic() + seconds
 
 
 @pytest.mark.parametrize("address", ("0.0.0.0", "192.0.2.1", "localhost", "::1", "127.0.0.2"))
@@ -20,12 +25,23 @@ def test_framing_rejects_empty_and_oversized_payloads():
     left, right = socket.socketpair()
     try:
         with pytest.raises(demonstrator.FrameError):
-            demonstrator.send_frame(left, b"")
+            demonstrator.send_frame(left, b"", _deadline())
         with pytest.raises(demonstrator.FrameError):
-            demonstrator.send_frame(left, b"x" * (demonstrator.MAX_FRAME_PAYLOAD + 1))
+            demonstrator.send_frame(left, b"x" * (demonstrator.MAX_FRAME_PAYLOAD + 1), _deadline())
         right.sendall(struct.pack("!I", 0))
         with pytest.raises(demonstrator.FrameError):
-            demonstrator.receive_frame(left, 0.1)
+            demonstrator.receive_frame(left, _deadline())
+    finally:
+        left.close()
+        right.close()
+
+
+def test_framing_rejects_oversized_received_header_before_payload_read():
+    left, right = socket.socketpair()
+    try:
+        right.sendall(struct.pack("!I", demonstrator.MAX_FRAME_PAYLOAD + 1))
+        with pytest.raises(demonstrator.FrameError):
+            demonstrator.receive_frame(left, _deadline())
     finally:
         left.close()
         right.close()
@@ -38,18 +54,20 @@ def test_framing_reports_premature_close_and_restores_timeout():
         right.sendall(struct.pack("!I", 2) + b"x")
         right.close()
         with pytest.raises(demonstrator.TransportClosed):
-            demonstrator.receive_frame(left, 0.1)
+            demonstrator.receive_frame(left, _deadline())
         assert left.gettimeout() is None
     finally:
         left.close()
 
 
-def test_framing_reports_timeout_and_restores_timeout():
+def test_framing_timeout_and_send_restore_prior_socket_timeout():
     left, right = socket.socketpair()
     try:
         left.settimeout(None)
         with pytest.raises(TimeoutError):
-            demonstrator.receive_frame(left, 0.01)
+            demonstrator.receive_frame(left, _deadline(0.01))
+        assert left.gettimeout() is None
+        demonstrator.send_frame(left, b"frame", _deadline())
         assert left.gettimeout() is None
     finally:
         left.close()
@@ -63,7 +81,7 @@ def test_connection_refused_is_a_transport_failure():
     reservation.close()
 
     with pytest.raises(demonstrator.TransportError):
-        demonstrator._connect_loopback(port, 0.1)
+        demonstrator._connect_loopback(_deadline(), port)
 
 
 def test_missing_backend_fails_before_child_processes_start(monkeypatch):
@@ -90,11 +108,8 @@ def test_missing_backend_fails_before_child_processes_start(monkeypatch):
         demonstrator.LoopbackAddressError("non-loopback rejected"),
     ),
 )
-def test_json_failures_are_nonzero_and_never_report_authentication(monkeypatch, capsys, error):
-    def fail_run():
-        raise error
-
-    monkeypatch.setattr(demonstrator, "run_two_node", fail_run)
+def test_json_parent_failures_are_nonzero_and_never_report_authentication(monkeypatch, capsys, error):
+    monkeypatch.setattr(demonstrator, "run_two_node", lambda: (_ for _ in ()).throw(error))
 
     assert demonstrator.main(["--json"]) != 0
     captured = capsys.readouterr()
@@ -105,27 +120,62 @@ def test_json_failures_are_nonzero_and_never_report_authentication(monkeypatch, 
     assert captured.err.startswith("ERROR:")
 
 
-def test_success_json_contains_only_public_handshake_metadata(monkeypatch, capsys):
-    run = demonstrator.TwoNodeRun(
-        session_id="ab" * 16,
-        duration_ms=1.0,
-        port=12345,
-        initiator_pid=1,
-        responder_pid=2,
-        initiator_exitcode=0,
-        responder_exitcode=0,
-    )
+def test_failed_run_json_preserves_both_node_causes(monkeypatch, capsys):
+    initiator = demonstrator.NodeOutcome("initiator", 10, "error", "HSLAuthError", "response authentication failed", exitcode=0)
+    responder = demonstrator.NodeOutcome("responder", 11, "error", "TransportClosed", "peer closed", exitcode=0)
+    run = demonstrator.TwoNodeRun(False, "FAIL", None, 1.0, 12345, "ML-DSA-65", {"available": True}, initiator, responder)
     monkeypatch.setattr(demonstrator, "run_two_node", lambda: run)
 
-    assert demonstrator.main(["--json"]) == 0
+    assert demonstrator.main(["--json"]) == 1
     payload = json.loads(capsys.readouterr().out)
-    serialized = json.dumps(payload).lower()
-    assert payload["authenticated"] is True
-    assert payload["transport"] == "tcp-loopback"
-    assert payload["session_id"] == "ab" * 16
-    assert "private_key" not in serialized
-    assert "secret_key" not in serialized
-    assert "seed" not in serialized
+    assert payload["authenticated"] is False
+    assert payload["nodes"]["initiator"]["error_type"] == "HSLAuthError"
+    assert payload["nodes"]["responder"]["error_type"] == "TransportClosed"
+    assert payload["nodes"]["initiator"]["exitcode"] == 0
+    assert payload["nodes"]["responder"]["exitcode"] == 0
+
+
+class _FakeProcess:
+    def __init__(self, alive, exitcode=None, survives_terminate=False):
+        self.alive = alive
+        self.exitcode = exitcode
+        self.survives_terminate = survives_terminate
+        self.terminated = self.killed = self.closed = False
+
+    def is_alive(self):
+        return self.alive
+
+    def terminate(self):
+        self.terminated = True
+        if not self.survives_terminate:
+            self.alive = False
+            self.exitcode = -15
+
+    def kill(self):
+        self.killed = True
+        self.alive = False
+        self.exitcode = -9
+
+    def join(self, _timeout):
+        return None
+
+    def close(self):
+        if self.alive:
+            raise ValueError("cannot close alive process")
+        self.closed = True
+
+
+def test_cleanup_preserves_exitcodes_and_uses_kill_after_terminate():
+    exited = _FakeProcess(False, 0)
+    terminated = _FakeProcess(True)
+    killed = _FakeProcess(True, survives_terminate=True)
+
+    assert demonstrator._cleanup_process(exited, _deadline()) == 0
+    assert demonstrator._cleanup_process(terminated, _deadline()) == -15
+    assert demonstrator._cleanup_process(killed, _deadline()) == -9
+    assert exited.closed and terminated.closed and killed.closed
+    assert terminated.terminated and not terminated.killed
+    assert killed.terminated and killed.killed
 
 
 def test_fault_injection_is_not_a_presentation_cli_option():
