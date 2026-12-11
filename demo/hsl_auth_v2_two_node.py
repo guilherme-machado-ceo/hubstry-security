@@ -152,6 +152,14 @@ class TwoNodeRun:
         }
 
 
+@dataclass(frozen=True)
+class _CollectedRun:
+    started: float
+    port: int
+    initiator: NodeOutcome
+    responder: NodeOutcome
+
+
 @dataclass
 class _Controllers:
     responder_process: Any = None
@@ -591,7 +599,9 @@ def _finalize_outcomes(controllers: _Controllers, outcomes: tuple[NodeOutcome, N
     return replace(initiator, exitcode=initiator_exit), replace(responder, exitcode=responder_exit)
 
 
-def _run_result(backend: BackendReport, started: float, port: int, initiator: NodeOutcome, responder: NodeOutcome) -> TwoNodeRun:
+def _run_result(backend: BackendReport, collected: _CollectedRun) -> TwoNodeRun:
+    initiator = collected.initiator
+    responder = collected.responder
     authenticated = (
         initiator.status == "ok"
         and responder.status == "ok"
@@ -603,8 +613,8 @@ def _run_result(backend: BackendReport, started: float, port: int, initiator: No
         authenticated=authenticated,
         result="PASS" if authenticated else "FAIL",
         session_id=initiator.session_id if authenticated else None,
-        duration_ms=round((time.perf_counter() - started) * 1000, 3),
-        port=port,
+        duration_ms=round((time.perf_counter() - collected.started) * 1000, 3),
+        port=collected.port,
         algorithm=backend.algorithm,
         backend_detected=backend.detected,
         initiator=initiator,
@@ -629,7 +639,7 @@ def _run_loopback_nodes(backend: BackendReport, timeout_seconds: float, fault: F
         outcomes = _collect_run(controllers, ready, configuration)
     finally:
         outcomes = _finalize_outcomes(controllers, outcomes, deadline)
-    return _run_result(backend, started, port, outcomes[0], outcomes[1])
+    return _run_result(backend, _CollectedRun(started, port, outcomes[0], outcomes[1]))
 
 
 def run_two_node(
