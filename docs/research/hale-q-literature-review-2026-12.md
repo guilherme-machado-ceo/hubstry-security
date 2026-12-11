@@ -3,6 +3,9 @@
 **Data:** 11/12/2026 (BRT). **Estado:** DRAFT — procedência, cobertura e coerência a revisar pelo Manus; confirmação humana/externa pendente.  
 **Direção científica:** Guilherme Gonçalves Machado. Trabalho documental assistido por ChatGPT.  
 **Base do repositório:** `01635a29e8ac3313748c2cc2c8b7a583aaa33d5d` (main após PR #42).
+**LIT-01-R1:** localizadores Rybotycki/Jorgenson conferidos na revisão documental
+da CLAIMS-01 (PR #49), assistida por IA; essa conferência não substitui revisão
+humana ou externa. A revisão continua exploratória e DRAFT.
 
 ## 1. Escopo e limites
 
@@ -20,11 +23,22 @@ Eldar et al. (2003) mostram que a otimização de detecção de erro mínimo adm
 
 D'Ariano et al. (2005), §§ II–III, tratam discriminação minimax sem prior conhecida, inclusive N estados. Łuczak (2025), Teorema 9, estabelece a relação minimax–Bayes e prior menos favorável sob condições gerais. Esses resultados não demonstram, sem especialização adicional, a fórmula da Q2b, sua unicidade ou seus valores. Distinga Q1 (prior uniforme/erro médio) de Q2b (pior acerto individual).
 
-**Antecedente direto da geometria.** Rybotycki et al. (2025; preprint de abril de 2024), pp. 2–3 do PDF arXiv, apresentam vetores de Bloch da forma (sin θ cos θ, sin² θ, cos θ), junto de sua curva oposta, em um ensaio de certificação dimensional com preparações e medidas parametrizadas. Esta é a mesma parametrização geométrica que aparece na Q1b, §5.1. O objetivo, o conjunto finito de ângulos e as medidas são distintos. A identificação é suficiente para afastar qualquer alegação de exclusividade da parametrização na literatura publicada; não estabelece a cronologia completa dos trabalhos do autor HALE-Q e não invalida os teoremas de discriminação para a grade específica.
+**Antecedente direto da geometria.** Rybotycki et al. (2025; DOI
+10.1038/s41598-025-27248-7), na versão editorial de 05/12/2025, descrevem na
+seção de representação de Bloch, no parágrafo anterior à Fig. 1, vetores de
+medição da forma (sin φ cos φ, sin² φ, cos φ) e vetores de preparação com o
+sinal oposto; a Fig. 2 oferece apoio visual. A eq. (3) é a matriz de
+probabilidades F_kj = Tr(M_k P_j), não a parametrização. O arXiv:2404.06792 é
+registrado sem fixar a versão do preprint. Esta é a mesma parametrização
+geométrica que aparece na Q1b, §5.1. O objetivo, o conjunto finito de ângulos e
+as medidas são distintos. A identificação é suficiente para afastar qualquer
+alegação de exclusividade da parametrização na literatura publicada; não
+estabelece a cronologia completa dos trabalhos do autor HALE-Q e não invalida
+os teoremas de discriminação para a grade específica.
 
 ### B. Identidades finitas e convergência
 
-Jorgenson et al. (2024) tratam o resolvente do círculo discreto com expressões racionais em polinômios de Chebyshev. Smajlović et al. (preprint 2024) desenvolvem relações com polinômios de Fibonacci e Lucas; sua §3.1 cita diretamente Jorgenson e sua §4 usa somas deslocadas. A partir da eq. (36) de Jorgenson (versão de autor de 30/10/2023), tomando os pontos coincidentes e torção zero, temos o resolvente diagonal
+Jorgenson et al. (2024) tratam o resolvente do círculo discreto com expressões racionais em polinômios de Chebyshev. Smajlović et al. (preprint 2024) desenvolvem relações com polinômios de Fibonacci e Lucas; sua §3.1 cita diretamente Jorgenson e sua §4 usa somas deslocadas. A versão pública fixada é arXiv:2305.00202v1, §4, eqs. (40)–(42), para a família de somas do resolvente e a extensão meromorfa. A eq. (36) é mantida somente como localizador da versão de autor de 30/10/2023; a numeração depende da versão. Tomando os pontos coincidentes e torção zero, temos o resolvente diagonal
 
 G_m(s) = (1/m) Σ_{j=0}^{m-1} 1/(s + 2 sin²(πj/m)).
 
@@ -48,13 +62,13 @@ Legenda: **G** = método/resultado geral conhecido; **E** = equivalência espec�
 
 | Alegação / fonte interna | Hipótese e domínio | Fonte mais próxima | Status | Diferença ou pendência | Confiança |
 |---|---|---|---|---|---|
-| Estados de referência, curva de Viviani (Q1b §5.1) | Qubit puro, θ na grade uniforme | rybotycki2025, pp. 2–3/Fig. 2, eq. (3) | E: parametrização geométrica | Grade de n endereços e objetivo de discriminação não são os da testemunha de dimensão. Cronologia autoral pendente. | Alta |
+| Estados de referência, curva de Viviani (Q1b §5.1) | Qubit puro, θ na grade uniforme | rybotycki2025, seção de Bloch, prosa anterior à Fig. 1 e Fig. 2; eq. (3) é matriz de probabilidades | E: parametrização geométrica | Grade de n endereços e objetivo de discriminação não são os da testemunha de dimensão. Cronologia autoral pendente. | Alta |
 | Q1b, SDP primal-dual e certificados | Erro mínimo, prior uniforme | eldar2003, §IV; bae2013, §2.3 | G | Especializar na curva e grade; novidade não reside no SDP. | Alta |
 | Q1b, valor ótimo par 2/n e ímpar (1+R_n)/n, R_n=(1+(1−cos(π/n))²)^(-1/2) | Uma cópia, n estados equiprováveis | baeHwang2013; samsonov2009 | P/NL | Método geométrico conhecido; fórmula dessa grade e certificados específicos não localizados. Comparação integral dos artigos pendente. | Média |
 | Q2b, minimax/least favourable prior e condições de otimalidade | Pior acerto individual, POVM | dariano2005, §§II–III; luczak2025, Teorema 9 | G | Aplicação específica e certificados. | Alta |
 | Q2b, P_minimax = 2/max F_n, F_n(v)=(1−||v||²) Σ1/(1−v·b_k) | Família HALE-Q, n≥3, máximo interior | dariano2005; luczak2025; samsonov2009 | P/NL | Não se encontrou a expressão específica; derivação pode ser consequência de condições gerais. | Média |
 | Q2b, unicidade de maximizador, prior, POVM e dual | Hipóteses de concavidade estrita e máximo interior | luczak2025; bae2013 | P/NL | Não inferir unicidade do teorema minimax geral; verificar especialista. | Média |
-| MATH-01, soma finita para n par | v=(0,a,0), n=2m, a∈(-1,1) | jorgenson2024, eq. (36) e Teorema 1; smajlovic2024, §3.1 | E: soma por reparametrização | Otimização e classificação do máximo continuam distintas da avaliação da soma. | Alta para reparametrização |
+| MATH-01, soma finita para n par | v=(0,a,0), n=2m, a∈(-1,1) | jorgenson2024, arXiv:2305.00202v1 §4, eqs. (40)–(42); eq. (36) somente na versão de autor de 30/10/2023; smajlovic2024, §3.1 | E: soma por reparametrização | Otimização e classificação do máximo continuam distintas da avaliação da soma. | Alta para reparametrização |
 | Q2b, limite n·P_minimax=3√6/4 | n→∞ na família de referência | trefethen2014 | P/NL | Quadratura é técnica conhecida; constante específica não localizada. | Média |
 | MATH-01, taxa/efeito do módulo 4 no ótimo | Subsequência par, ótimo univariado | jorgenson2024; trefethen2014 | P/NT | A própria soma tem precedentes; taxa e sinal para o máximo exigem prova, não inspecionada nesta sprint. | Média |
 | Q3-R1, baselines clássico e quântico ideal e objetivo médio | RAC 2→1, recursos explicitados | ambainis2008; tavakoli2018 | G | Controle metodológico, não diferencial do HALE-Q. | Alta |
@@ -92,8 +106,8 @@ Bae, Joonwoo (2013). *Structure of minimum-error quantum state discrimination*. 
 ### R5 — jorgenson2024 (eixo B)
 Jorgenson, Jay; Karlsson, Anders; Smajlović, Lejla (2024). *The resolvent kernel on the discrete circle and twisted cosecant sums*. Journal of Mathematical Analysis and Applications 538, 128454. [DOI](https://doi.org/10.1016/j.jmaa.2024.128454) [arXiv](https://arxiv.org/abs/2305.00202)
 
-- Pertinência/localizador: Teorema 1; eq. (36) na versão dos autores de 30/10/2023: soma espectral do resolvente e expressão racional por Chebyshev.
-- Acesso/estado: Versão de autor integral consultada em trechos; publicação confirmada no editor.
+- Pertinência/localizador: arXiv:2305.00202v1, §4, eqs. (40)–(42): família de somas do resolvente e extensão meromorfa. A eq. (36) é da versão de autor de 30/10/2023; a numeração depende da versão.
+- Acesso/estado: Versão pública v1 e versão de autor consultadas em trechos; publicação confirmada no editor.
 
 ### R6 — trefethen2014 (eixo B)
 Trefethen, Lloyd N.; Weideman, J. A. C. (2014). *The Exponentially Convergent Trapezoidal Rule*. SIAM Review 56, 385--458. [DOI](https://doi.org/10.1137/130932132) 
@@ -152,8 +166,8 @@ Gallego, Rodrigo; Brunner, Nicolas; Hadley, Christopher; Acín, Antonio (2010). 
 ### R15 — rybotycki2025 (eixo A/C)
 Rybotycki, Tomasz; Białecki, Tomasz; Batle, Josep; Tworzydło, Jakub; Bednorz, Adam (2025). *Cross-platform certification of the qubit space with a minimal number of parameters*. Scientific Reports 15, 43201. [DOI](https://doi.org/10.1038/s41598-025-27248-7) [arXiv](https://arxiv.org/abs/2404.06792)
 
-- Pertinência/localizador: Preprint, pp. 2–3, Fig. 2 e eq. (3): vetores de preparação e medição em curvas de Viviani opostas, mesma parametrização de Bloch; testemunha de dimensão, não discriminação minimax.
-- Acesso/estado: PDF arXiv consultado nas páginas pertinentes; publicação confirmada no PubMed/PMC.
+- Pertinência/localizador: versão editorial de 05/12/2025, DOI 10.1038/s41598-025-27248-7, seção de Bloch, prosa anterior à Fig. 1 e Fig. 2: vetores de preparação e medição em curvas de Viviani opostas; eq. (3) é matriz de probabilidades, não a parametrização. Testemunha de dimensão, não discriminação minimax.
+- Acesso/estado: Versão editorial identificada por DOI consultada nos localizadores; arXiv:2404.06792 registrado sem versão de preprint fixada.
 
 ## 5. Recomendações e critério de encerramento
 

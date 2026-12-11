@@ -109,3 +109,20 @@ Consultas exatas em busca web, agrupadas por finalidade:
 Tentativas sem dados via `https://api.crossref.org/works/10.1016/j.jmaa.2024.128454`, `https://api.crossref.org/works/10.1103/PhysRevA.108.042608` e `https://api.openalex.org/works/https://doi.org/10.1103/PhysRevA.72.032310`. Os DOIs foram então validados nas páginas dos editores/periódicos, no PDF de autor ou indexador PubMed. O acesso à página da Nature de R15 via leitura direta falhou; PubMed confirmou metadados, arXiv PDF permitiu verificar a formulação. Não alegamos pesquisa exaustiva em OpenAlex/Crossref.
 
 O conjunto final contém 15 trabalhos (nove leads e seis inclusões). Base bibliográfica congelada para revisão do Manus; busca adicional humana/externa necessária antes de reivindicação de originalidade ou prioridade. Não houve execução experimental nem consulta às branches em curso.
+
+
+## LIT-01-R1 — correção documental de 11/12/2026
+
+LIT-01-R1: correção de localizadores conforme CLAIMS-01 §5; sem nova busca.
+
+- Rybotycki et al.: localizador atualizado para a versão editorial identificada
+  pelo DOI `10.1038/s41598-025-27248-7`, seção de representação de Bloch,
+  parágrafo anterior à Fig. 1 e Fig. 2. A eq. (3) é a matriz de probabilidades
+  `F_kj = Tr(M_k P_j)`, não a parametrização. O arXiv:2404.06792 permanece sem
+  versão de preprint fixada.
+- Jorgenson, Karlsson e Smajlović: localizador público fixado em
+  arXiv:2305.00202v1, §4, eqs. (40)–(42). A eq. (36) permanece somente como
+  referência à versão de autor de 30/10/2023; a numeração depende da versão.
+
+Esta entrada corrige localizadores já registrados. Não adiciona referências,
+consultas, classificações de anterioridade ou conclusões de originalidade.
