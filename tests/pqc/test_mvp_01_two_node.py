@@ -42,6 +42,7 @@ FAULT_CASES = (
 def _assert_port_released(port: int) -> None:
     released = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     try:
+        released.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         released.bind((LOOPBACK_ADDRESS, port))
     finally:
         released.close()

@@ -359,28 +359,44 @@ def _receive_control(connection: Any, deadline: float) -> dict[str, Any]:
         raise TransportClosed("node closed its control channel unexpectedly") from error
 
 
-def _responder_fault_payload(stream: socket.socket, response: Any, configuration: _RunConfiguration) -> bytes:
-    fault = configuration.fault
-    if fault is FaultPlan.INVALID_RESPONSE_SIGNATURE:
-        return _mutate(response.to_bytes())
-    if fault is FaultPlan.MALFORMED_RESPONSE:
-        return b"\x02"
+def _simple_fault_payload(response: Any, fault: FaultPlan) -> bytes | None:
+    payloads = {
+        FaultPlan.INVALID_RESPONSE_SIGNATURE: _mutate(response.to_bytes()),
+        FaultPlan.MALFORMED_RESPONSE: b"\x02",
+    }
+    return payloads.get(fault)
+
+
+def _emit_raw_fault(stream: socket.socket, fault: FaultPlan, deadline: float) -> None:
     if fault is FaultPlan.TRUNCATED_RESPONSE_FRAME:
-        _send_raw(stream, struct.pack("!I", 8) + b"x", configuration.deadline)
+        _send_raw(stream, struct.pack("!I", 8) + b"x", deadline)
         stream.shutdown(socket.SHUT_WR)
         raise FrameError("injected truncated response frame")
     if fault is FaultPlan.OVERSIZED_RESPONSE_FRAME:
-        _send_raw(stream, struct.pack("!I", MAX_FRAME_PAYLOAD + 1), configuration.deadline)
+        _send_raw(stream, struct.pack("!I", MAX_FRAME_PAYLOAD + 1), deadline)
         raise FrameError("injected oversized response frame")
+
+
+def _raise_planned_fault(fault: FaultPlan, deadline: float) -> None:
     if fault is FaultPlan.TIMEOUT_BEFORE_RESPONSE:
-        time.sleep(max(0.0, _remaining_timeout(configuration.deadline)) + 0.01)
+        time.sleep(max(0.0, _remaining_timeout(deadline)) + 0.01)
         raise TimeoutError("injected responder timeout")
-    if fault is FaultPlan.RESPONDER_PREMATURE_CLOSE:
-        raise TransportClosed("injected responder premature close")
-    if fault is FaultPlan.TRANSPORT_ERROR:
-        raise TransportError("injected transport error")
-    if fault is FaultPlan.CHILD_PROCESS_FAILURE:
-        raise ChildProcessFailure("injected responder child-process failure")
+    errors = {
+        FaultPlan.RESPONDER_PREMATURE_CLOSE: (TransportClosed, "injected responder premature close"),
+        FaultPlan.TRANSPORT_ERROR: (TransportError, "injected transport error"),
+        FaultPlan.CHILD_PROCESS_FAILURE: (ChildProcessFailure, "injected responder child-process failure"),
+    }
+    if fault in errors:
+        error_type, message = errors[fault]
+        raise error_type(message)
+
+
+def _responder_fault_payload(stream: socket.socket, response: Any, configuration: _RunConfiguration) -> bytes:
+    payload = _simple_fault_payload(response, configuration.fault)
+    if payload is not None:
+        return payload
+    _emit_raw_fault(stream, configuration.fault, configuration.deadline)
+    _raise_planned_fault(configuration.fault, configuration.deadline)
     return response.to_bytes()
 
 
@@ -398,6 +414,7 @@ def _responder_node(connection: Any, configuration: _RunConfiguration) -> None:
         if configuration.fault is FaultPlan.WRONG_RESPONDER_PUBLIC_KEY:
             announced = provider.generate_sig_keypair()
         with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as listener:
+            listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             listener.bind((LOOPBACK_ADDRESS, 0))
             listener.listen(1)
             previous_timeout = _with_socket_deadline(listener, configuration.deadline)
