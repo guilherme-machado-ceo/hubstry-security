@@ -165,28 +165,43 @@ def _read_historical_artifacts(
     return manifest_path, manifest, verdicts
 
 
+def _copy_recorded_fields(
+    manifest: dict[str, Any],
+    fields: tuple[tuple[str, str], ...],
+) -> dict[str, Any]:
+    """Copy named fields that are explicitly present in an artifact manifest."""
+    return {
+        output_field: manifest[source_field]
+        for source_field, output_field in fields
+        if source_field in manifest
+    }
+
+
+def _recorded_group(
+    manifest: dict[str, Any],
+    group_name: str,
+    fields: tuple[str, ...],
+) -> dict[str, Any]:
+    """Return one populated metadata group or no group for absent fields."""
+    values = _copy_recorded_fields(manifest, tuple((field, field) for field in fields))
+    return {group_name: values} if values else {}
+
+
 def _compose_historical_metadata(
     manifest: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Collect recorded optional metadata without inferring absent values."""
-    observation_metadata: dict[str, Any] = {}
-    for field in ("commit", "backend", "argv"):
-        if field in manifest:
-            output_field = "command" if field == "argv" else field
-            observation_metadata[output_field] = manifest[field]
-
-    date = {key: manifest[key] for key in ("utc_start", "utc_end") if key in manifest}
-    if date:
-        observation_metadata["date"] = date
-    environment = {key: manifest[key] for key in ("host", "python") if key in manifest}
-    if environment:
-        observation_metadata["environment"] = environment
-    if "limitations" in manifest:
-        observation_metadata["limitations"] = manifest["limitations"]
-
-    result_metadata = {
-        field: manifest[field] for field in ("status", "reason") if field in manifest
-    }
+    """Compose optional observation and result metadata from recorded values."""
+    observation_metadata = _copy_recorded_fields(
+        manifest,
+        (("commit", "commit"), ("backend", "backend"), ("argv", "command")),
+    )
+    observation_metadata.update(_recorded_group(manifest, "date", ("utc_start", "utc_end")))
+    observation_metadata.update(_recorded_group(manifest, "environment", ("host", "python")))
+    observation_metadata.update(_copy_recorded_fields(manifest, (("limitations", "limitations"),)))
+    result_metadata = _copy_recorded_fields(
+        manifest,
+        (("status", "status"), ("reason", "reason")),
+    )
     return observation_metadata, result_metadata
 
 
