@@ -147,7 +147,8 @@ ML-DSA-65 do HSL Auth v2.
 
 Cada execução usa um único prazo monotônico compartilhado por controle de
 processos, conexão, accept, leitura e escrita de frames, recepção do cabeçalho
-e corpo, encerramento e limpeza. Antes de liberar o resultado, o controlador
+e corpo, encerramento e limpeza. Após esse prazo, a limpeza tem uma pequena
+janela limitada para coletar exitcodes e liberar recursos. Antes de liberar o resultado, o controlador
 coleta os resultados dos dois nós, incluindo causas distintas quando ambos as
 reportam. A limpeza encerra o processo, aguarda até o limite, usa `kill()` como
 reserva se necessário, preserva exitcodes conhecidos e só então tenta fechar o

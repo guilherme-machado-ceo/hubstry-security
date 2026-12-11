@@ -482,7 +482,10 @@ def _collect_outcome(connection: Any, role: str, pid: int | None, deadline: floa
 
 
 def _cleanup_wait_seconds(deadline: float) -> float:
-    return max(0.0, min(CLEANUP_GRACE_SECONDS, deadline - time.monotonic()))
+    remaining = deadline - time.monotonic()
+    if remaining > 0:
+        return min(CLEANUP_GRACE_SECONDS, remaining)
+    return CLEANUP_GRACE_SECONDS
 
 
 def _cleanup_process(process: Any, deadline: float) -> int | None:
