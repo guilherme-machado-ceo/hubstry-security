@@ -7,6 +7,8 @@ import subprocess
 from urllib.request import Request, urlopen
 
 MODEL = "claude-opus-5-5"
+API_VERSION = "2026-10-21"
+PREFLIGHT_LIMIT = 1.80
 MAX_TOKENS = 64000
 BUDGET = 2.00
 MARKER = "HALE_Q3_DOCUMENT_COMPLETE"
@@ -42,7 +44,7 @@ def request(endpoint, payload, key):
     return urlopen(Request(
         "https://api.anthropic.com/v1/" + endpoint,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01",
+        headers={"x-api-key": key, "anthropic-version": API_VERSION,
                  "content-type": "application/json"},
         method="POST"), timeout=180)
 
@@ -59,7 +61,7 @@ def read_corpus():
 def estimate_tokens(base, key):
     with request("messages/count_tokens", base, key) as response:
         tokens = json.load(response)["input_tokens"]
-    if not isinstance(tokens, int) or tokens < 0:
+    if type(tokens) is not int or tokens < 0:
         raise SystemExit("Invalid token estimate.")
     return tokens
 
@@ -69,21 +71,22 @@ def write_metadata(out, metadata):
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
 
-def prepare_run(out, key):
+def prepare_run(out, key, metadata):
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     base, hashes = read_corpus()
     tokens = estimate_tokens(base, key)
     estimated = (tokens * 4 + MAX_TOKENS * 20) / 1_000_000
-    metadata = {"model": MODEL, "effort": "max", "base_sha": sha,
+    metadata.update({"model": MODEL, "effort": "max", "api_version": API_VERSION, "base_sha": sha,
                 "corpus_sha256": hashes,
                 "mission_sha256": hashlib.sha256(MISSION.encode()).hexdigest(),
                 "input_tokens_estimate": tokens, "max_tokens": MAX_TOKENS,
-                "estimated_max_usd": estimated, "budget_usd": BUDGET}
+                "estimated_max_usd": estimated, "budget_usd": BUDGET,
+                "preflight_limit_usd": PREFLIGHT_LIMIT})
     write_metadata(out, metadata)
     print(f"Input tokens: {tokens}; estimated upper cost USD {estimated:.4f}")
-    if estimated > BUDGET:
+    if estimated > PREFLIGHT_LIMIT:
         raise SystemExit("Budget exceeded; no generation request sent.")
-    return base, metadata
+    return base
 
 
 class StreamResult:
@@ -135,37 +138,67 @@ def generate(base, key, result):
                 result.consume(json.loads(line[6:]))
 
 
+def estimated_usage_cost(usage):
+    # No caching requested. If reported, price cache writes conservatively at
+    # the 1-hour write rate; Opus 5.5 cache reads are 0.05x input price.
+    rates = {"input_tokens": 4, "output_tokens": 20,
+             "cache_creation_input_tokens": 8, "cache_read_input_tokens": 0.20}
+    if not {"input_tokens", "output_tokens"} <= usage.keys():
+        return None
+    values = {field: usage.get(field, 0) for field in rates}
+    if any(type(value) is not int or value < 0 for value in values.values()):
+        return None
+    return sum(values[field] * rate for field, rate in rates.items()) / 1_000_000
+
+
+def record_cost(metadata, result):
+    cost = estimated_usage_cost(result.usage)
+    metadata["estimated_actual_usd"] = cost
+    metadata["usage_valid"] = cost is not None
+    metadata["estimated_over_budget"] = cost is not None and cost > BUDGET
+    return cost is not None and cost <= BUDGET
+
+
 def preserve_result(out, metadata, result):
     report = "".join(result.text)
-    ok = result.valid(report)
+    cost_ok = record_cost(metadata, result)
+    ok = result.valid(report) and cost_ok
     name = "hale-q-quantum-advantage-q3-2026-12.md" if ok else "hale-q3.partial.md"
     encoded = report.encode("utf-8")
     (out / name).write_bytes(encoded)
     metadata.update({"complete": ok, "stop_reason": result.stop,
                      "usage": result.usage, "actual_model": result.actual_model,
                      "report_sha256": hashlib.sha256(encoded).hexdigest()})
-    if "input_tokens" in result.usage and "output_tokens" in result.usage:
-        metadata["estimated_actual_usd"] = (
-            result.usage["input_tokens"] * 4 + result.usage["output_tokens"] * 20
-        ) / 1_000_000
     write_metadata(out, metadata)
     return ok
 
 
+def preflight(out, metadata):
+    try:
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        if not key:
+            raise SystemExit("Missing configured ANTHROPIC_API_KEY.")
+        base = prepare_run(out, key, metadata)
+        return base, key
+    except (Exception, SystemExit) as exc:
+        metadata["preflight_error_type"] = type(exc).__name__
+        write_metadata(out, metadata)
+        raise
+
+
 def run():
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        raise SystemExit("Missing configured ANTHROPIC_API_KEY.")
     out = Path(os.environ["RUNNER_TEMP"]) / "hale-q3"
     out.mkdir(exist_ok=False)
-    base, metadata = prepare_run(out, key)
+    metadata = {"model": MODEL, "api_version": API_VERSION, "complete": False,
+                "budget_usd": BUDGET, "preflight_limit_usd": PREFLIGHT_LIMIT}
+    base, key = preflight(out, metadata)
     result = StreamResult()
     try:
         generate(base, key, result)
     finally:
         ok = preserve_result(out, metadata, result)
     if not ok:
-        raise SystemExit("Incomplete report, preserved as partial; no retry.")
+        raise SystemExit("Incomplete or unverified report, preserved as partial; no retry.")
     print("Complete report saved as artifact; scientific review pending.")
 
 
