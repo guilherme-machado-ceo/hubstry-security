@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -34,3 +36,21 @@ def test_demonstrator_runs_hsl_auth_v2_with_real_mldsa65_backend() -> None:
     assert len(result["session_id"]) == 32
     assert "not a cryptographic key or secret" in result["session_id_note"]
     assert result["duration_ms"] >= 0
+
+
+def test_demonstrator_cli_runs_with_real_mldsa65_backend() -> None:
+    completed = subprocess.run(
+        [sys.executable, "-m", "demo.hsl_auth_v2", "--json"],
+        cwd=REPOSITORY_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    result = json.loads(completed.stdout)
+    assert result["classification"] == "OBSERVED_CURRENT_RUN"
+    assert result["signature_algorithm"] == "ML-DSA-65"
+    assert result["backend_detected"]["algorithm_available"] is True
+    assert result["backend_detected"]["mechanism"] == "ML-DSA-65"
+    assert result["handshake_result"] == "SUCCESS"

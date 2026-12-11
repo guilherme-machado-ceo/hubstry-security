@@ -20,6 +20,18 @@ def test_historical_observations_are_explicitly_historical_and_complete() -> Non
         assert observation["classification"] == "HISTORICAL_OBSERVATION"
         assert observation["execution"] == "Not executed by this command; read from a versioned artifact."
         assert observation["origin"].startswith("docs/research/evidence/")
+        assert observation["m5b_context"] == {
+            "report": "docs/research/hsl-v2-dlt-gate-a-2026-12.md",
+            "campaign_scope": (
+                "Reduced historical campaign only; it does not represent an integral "
+                "qualification campaign."
+            ),
+            "gate_a_status": "PENDING / NOT QUALIFIED",
+            "limitations": (
+                "The M5b report records that the full test matrix and Gate B remain "
+                "outside this campaign."
+            ),
+        }
         assert observation["commit"]
         assert observation["date"]
         assert observation["environment"]

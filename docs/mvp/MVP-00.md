@@ -60,8 +60,10 @@ This mode is separate from a current execution. It performs no handshake and
 loads no cryptographic backend. Each record is labelled
 `HISTORICAL_OBSERVATION` and includes fields when the source artifact records
 them: origin, commit, start/end date, environment, backend, command, status,
-reason and verdicts. A `limitations` field is displayed only when it exists in
-the source manifest. Missing metadata is not inferred.
+reason and verdicts. A top-level `limitations` field is displayed only when
+it exists in the source manifest. The separate `m5b_context` field cites the
+M5b report for the campaign scope and Gate A status. Missing metadata is not
+inferred.
 
 The current offline query reads these artifacts:
 
@@ -73,6 +75,14 @@ The current offline query reads these artifacts:
 Both artifacts record commit `d5fabef59429c697e29de8a27f983361f1eb4604`.
 They are historical records, not results created by the CLI invocation.
 
+The [M5b Gate A report](../research/hsl-v2-dlt-gate-a-2026-12.md) records
+that this was a **reduced** campaign, not an integral qualification campaign.
+Its positive PASS verdicts cover only `POS-01`, `CAP-02a` and
+`TRANSPORT-SPLIT`; the full matrix and Gate B remain outside its scope. The
+report records Gate A as pending and concludes that Gate A is not qualified.
+The historical CLI output repeats this M5b source, reduced-scope statement and
+Gate A status for every displayed artifact.
+
 For machine-readable presentation or archival output, add `--json` to either
 mode.
 
@@ -81,9 +91,10 @@ mode.
 - `tests/demo/test_hsl_auth_v2.py` verifies the offline CLI contract,
   evidence classifications, unrecorded-metadata handling and no-backend error
   exit behavior without invoking cryptography.
-- `tests/pqc/test_demo_hsl_auth_v2.py` runs one integration handshake only with
-  the real ML-DSA-65 backend. It skips locally when the backend is absent, but
-  fails collection when `HUBSTRY_REQUIRE_PQC=1`, as in CI.
+- `tests/pqc/test_demo_hsl_auth_v2.py` runs the real ML-DSA-65 handshake
+  through both the Python entry point and the executable CLI subprocess. It
+  skips locally when the backend is absent, but fails collection when
+  `HUBSTRY_REQUIRE_PQC=1`, as in CI.
 - Existing GitHub Actions jobs discover these tests. Workflows are intentionally
   unchanged.
 - The MVP performs one handshake per execution. It is not a benchmark and does
