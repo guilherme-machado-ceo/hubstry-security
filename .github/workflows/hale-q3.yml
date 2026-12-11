@@ -1,0 +1,33 @@
+name: HALE-Q3 (manual, Opus MAX)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hale-q3-manual
+  cancel-in-progress: false
+
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exactly one Q3 generation
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 .github/scripts/hale_q3.py
+      - name: Preserve report and metadata (including partial)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hale-q3-${{ github.run_id }}
+          path: ${{ runner.temp }}/hale-q3/
+          if-no-files-found: ignore
+          retention-days: 14
