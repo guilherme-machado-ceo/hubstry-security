@@ -1,0 +1,42 @@
+name: HALE-Q3 (manual, Opus MAX)
+# Dispatch only on main, once per intended experiment. Other refs, reruns,
+# or unconfirmed runs skip the paid job. Concurrency serializes dispatches;
+# a second confirmed manual dispatch can still generate a second charge.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_paid_run:
+        description: "Confirm one paid generation (estimated preflight <= USD 1.80). Do not dispatch twice."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hale-q3-manual
+  cancel-in-progress: false
+
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.confirm_paid_run == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exactly one Q3 generation
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 .github/scripts/hale_q3.py
+      - name: Preserve report and metadata (including partial)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hale-q3-${{ github.run_id }}
+          path: ${{ runner.temp }}/hale-q3/
+          if-no-files-found: ignore
+          retention-days: 14
