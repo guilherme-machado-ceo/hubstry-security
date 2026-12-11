@@ -190,7 +190,14 @@ def _new_provider() -> Any:
 
 
 def _preflight_backend() -> None:
-    provider = _new_provider()
+    try:
+        provider = _new_provider()
+    except RealBackendUnavailable:
+        raise
+    except RuntimeError as error:
+        raise RealBackendUnavailable(
+            "The real ML-DSA-65 liboqs backend is unavailable; no fallback exists."
+        ) from error
     _, _, _, _, _, algorithm = _load_real_components()
     metadata = provider.backend_metadata()
     if not metadata.get("algorithms", {}).get(algorithm, {}).get("available", False):
