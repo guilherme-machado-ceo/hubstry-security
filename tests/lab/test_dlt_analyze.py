@@ -15,10 +15,12 @@ def test_synthetic_unexpected_acceptance_detected():
     assert verdict == {"verdict": "FAIL", "critical": True, "reason": "unexpected acceptance"}
 
 
-def test_transport_timeout_differs_by_expectation():
-    fixture = [{"kind": "frame_error", "exc_class": "TimeoutError"}]
+def test_transport_timeout_requires_a_structured_declaration():
+    timeout = {"node_id": "B", "role": "responder", "step": "receive_verify"}
+    fixture = [dict(timeout, kind="frame_error", exc_class="TimeoutError")]
     assert classify(fixture, {})["verdict"] == "INVALID"
-    assert classify(fixture, {"intentional_timeout": True})["verdict"] == "PASS"
+    assert classify(fixture, {"intentional_timeout": True})["verdict"] == "INVALID"
+    assert classify(fixture, {"intentional_timeout": timeout})["verdict"] == "PASS"
 
 
 def test_missing_evidence_and_characterization_are_distinguished():
