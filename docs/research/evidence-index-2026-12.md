@@ -18,8 +18,8 @@ TRL 4.
 | --- | --- |
 | Repositório | `guilherme-machado-ceo/hubstry-security` |
 | Branch | `research/evidence-index-01` |
-| Base SHA | `1282148b083f5fd0bbcd99681bab123010fa5346` (`origin/main`) |
-| Contexto da base | Merge da PR #47 em `main` |
+| Base SHA | `45b867bef8f3c2b5c2e0921d9821733fe50f85e6` (`origin/main`) |
+| Contexto da base | Merge da PR #48 em `main`, após a PR #49 |
 | Data da análise | 2026-12-11 |
 | Método | Leitura de arquivos versionados, histórico Git e metadados públicos de PR/CI |
 | Testes, builds, instalações, campanhas ou reanálises executados nesta missão | Não |
@@ -27,8 +27,8 @@ TRL 4.
 
 Fontes consultadas em leitura incluem documentação MVP, relatórios M5b/M5c-00,
 matriz Gate A/TRL, artefatos históricos DLT, documentação técnica/científica
-versionada, PRs #39, #42, #43, #44, #45, #46 e #47 e seus registros públicos de
-checks/CI quando disponíveis.
+versionada, PRs #39, #42, #43, #44, #45, #46, #47, #48 e #49 e seus
+registros públicos de checks/CI quando disponíveis.
 
 A análise não acessou documentos privados, não buscou novos papers e não
 recalculou hashes, resultados ou provas. Um resultado de CI citado é um registro
@@ -44,6 +44,7 @@ público daquele run, não uma nova execução desta missão.
 | `PR ABERTA` | Registro público aberto, sem merge confirmado. |
 | `DRAFT` | PR aberta marcada como draft. |
 | `HISTÓRICO` | Artefato ou resultado registrado de execução passada. |
+| `PENDENTE` | Lacuna ou critério reconhecido, ainda sem evidência suficiente de encerramento. |
 | `INCONCLUSIVO` | Não há base auditável suficiente para a conclusão solicitada. |
 | `NÃO VERIFICADO` | Campo, link, hash ou resultado não pôde ser confirmado nesta leitura. |
 | `NÃO APLICÁVEL` | Item não se aplica ao escopo factual desta missão. |
@@ -77,6 +78,12 @@ documentação versionada que as declara.
   pendente/não qualificado; Gate B não foi localizado como campanha executada.
 - M5c-00 integrou uma correção limitada do contrato de timeout e reanálise
   somente leitura. Não fechou R01, R03, R06, GA-05 ou o restante de R02.
+- M5d-00/PR #47 foi integrada como matriz documental de prontidão: mantém Gate
+  A `PENDENTE` e TRL 4 não estabelecido.
+- CLAIMS-01/PR #49 foi integrada como matriz de precedência para alegações
+  externas; suas formulações prevalecem sobre as deste inventário.
+- HALE-Q4-00/PR #48 foi integrada como investigação delimitada de robustez
+  binária; não é evidência de robustez física geral ou vantagem quântica.
 - PR #44/LIT-01 e PR #45/HALE-Q3-R1 estão `DRAFT`, abertas e atrás de `main`;
   seus registros não são parte integrada da base atual.
 - MATH-01 não possui branch, PR, relatório, commit, teste ou resultado final
@@ -191,21 +198,32 @@ abertos.
 
 | Campo | Registro factual |
 | --- | --- |
-| Nome | M5d-00 explicitamente identificado |
-| Categoria | `DOCUMENTAÇÃO` |
-| Status | `INCONCLUSIVO` |
-| PR/commit/branch | `NÃO VERIFICADO` |
-| Documento | `NÃO VERIFICADO` |
+| Nome | M5d-00 — matriz Gate A / TRL 4 de prontidão e lacunas |
+| Categoria | `DOCUMENTAÇÃO`, `PLANEJAMENTO`, `CI` |
+| Status | `INTEGRADO` |
+| PR/branch/head | [PR #47](https://github.com/guilherme-machado-ceo/hubstry-security/pull/47), `research/gate-a-trl4-readiness`, `01828d8facb1a62e28a0f806179c084810462557` |
+| Merge | `1282148b083f5fd0bbcd99681bab123010fa5346` |
+| Documento | `docs/research/gate-a-trl4-readiness-2026-12.md` |
+| CI/check confirmado | [run 48803643011](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/48803643011): checks públicos concluídos com sucesso no head da PR |
 
-Nenhum relatório, branch, PR ou commit identificado literalmente como M5d-00
-foi localizado nas fontes autorizadas. A [PR #47](https://github.com/guilherme-machado-ceo/hubstry-security/pull/47) integrou a matriz
-`docs/research/gate-a-trl4-readiness-2026-12.md`, mas o seu título e conteúdo a
-classificam como matriz Gate A/TRL de planejamento, não como M5d-00. Este
-inventário não relabela PR #47/M5c-00 por inferência.
+**Demonstra no escopo:** matriz documental que separa evidência técnica,
+experimental e histórica de qualificação formal, segurança, ambiente
+representativo, interoperabilidade e prontidão tecnológica. Registra critérios
+objetivos e lacunas para R01, R02 real, R03, R06 e GA-05.
 
-**Não demonstra:** uma missão M5d concluída, qualificação, Gate A, Gate B ou
-TRL 4. **Próximo artefato:** se houver uma missão M5d futura, ela precisa de
-identificador, escopo, PR/commit e resultado auditáveis.
+**Não demonstra:** uma missão experimental M5d concluída, Gate A qualificado,
+Gate B iniciado ou TRL 4. A matriz é planejamento factual, não decisão de
+qualificação.
+
+**Inconsistência editorial registrada:** a linha 301 do próprio documento M5d
+contém a expressão “MVP-01, se integrado no futuro”, contraditória com as
+linhas 38 e 286, que registram o merge da PR #46. O inventário registra a
+divergência; não altera o M5d-00. Para estado de integração, prevalecem os
+metadados de merge da PR #46 e os registros explícitos das linhas 38/286.
+
+**Pendências:** Gate A permanece `PENDENTE / NÃO QUALIFICADO`, com R01, R02
+real, R03, R06 e GA-05 abertas, além dos controles negativos e campanhas
+pré-registradas descritos na matriz.
 
 ### 5.5 LIT-01 / PR #44
 
@@ -215,7 +233,7 @@ identificador, escopo, PR/commit e resultado auditáveis.
 | Status | `DRAFT` e `PR ABERTA` |
 | PR/branch/head | [PR #44](https://github.com/guilherme-machado-ceo/hubstry-security/pull/44), `research/hale-q-literature-01`, `0638d66df16223ddbba52725f220fc269be4c020` |
 | Merge | Não confirmado; PR aberta, draft e `behind` |
-| Arquivos na PR | relatório de revisão, `hale-q-references.bib` e log de buscas; ausentes da base `1282148…` |
+| Arquivos na PR | relatório de revisão, `hale-q-references.bib` e log de buscas; ausentes da base `45b867b…` |
 | CI/check confirmado | [run 48784998703](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/48784998703): checks públicos concluídos com sucesso no head/base histórico da PR |
 
 **Descrição factual:** o relatório LIT-01 se identifica como revisão
@@ -239,11 +257,16 @@ foram contabilizados como bases pesquisadas.
 - **não localizado:** somente resultado limitado da busca, nunca prova de
   novidade.
 
-**Divergência registrada:** LIT-01 aponta a parametrização Rybotycki para uma
-equação específica, enquanto uma auto-verificação posterior registrada aponta
-que essa equação é uma matriz de probabilidade na versão consultada e recomenda
-citar o texto anterior à Fig. 1/Fig. 2. A relação geométrica permanece
-registrada; o pinpoint citation é `INCONCLUSIVO`.
+**Localizadores corrigidos pela §5 da CLAIMS-01:** para Rybotycki et al., usar
+a versão editorial de 05/12/2025 identificada pelo DOI
+`10.1038/s41598-025-27248-7`, na prosa da seção de Bloch imediatamente anterior
+à Fig. 1, com a Fig. 2 como apoio visual. A eq. (3) do PDF consultado é matriz
+de probabilidades, não a parametrização. Para Jorgenson, Karlsson e Smajlović,
+usar arXiv `2305.00202v1`, §4, eqs. (40)–(42) da versão v1 de maio de 2023; a
+eq. (36) citada pela LIT-01 pertence a uma versão de autor de 30/10/2023. Esses
+localizadores sustentam relação geométrica/redução algébrica limitada, não
+equivalência de problemas minimax, maximizador, taxa, originalidade ou
+cronologia completa das versões HALE-Q.
 
 **Não demonstra:** originalidade confirmada, prioridade jurídica, patenteabilidade,
 cobertura exaustiva, segurança, vantagem quântica ou resultado científico
@@ -286,7 +309,37 @@ de estados, outros codings HALE-Q, hardware ou vantagem quântica geral. As
 rotas de cross-check compartilham partes do modelo físico e/ou formulação,
 portanto não excluem erro de modelo de cenário.
 
-### 5.7 MATH-01
+### 5.7 HALE-Q4-00 / PR #48
+
+| Campo | Registro factual |
+| --- | --- |
+| Nome | HALE-Q4-00 — robustez binária sob despolarização e desfasamento |
+| Categoria | `CÓDIGO`, `TESTE`, `CI`, `DOCUMENTAÇÃO`, `EXPERIMENTO` |
+| Status | `INTEGRADO` |
+| PR/branch/head | [PR #48](https://github.com/guilherme-machado-ceo/hubstry-security/pull/48), `research/hale-q-q4-robustness`, `f86e8440c09ef1232c939f3d10460b81f71ea05e` |
+| Merge | `45b867bef8f3c2b5c2e0921d9821733fe50f85e6` |
+| Documento | `docs/research/hale-q-q4-robustness-2026-12.md` |
+| CI/check confirmado | [run 48808709811](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/48808709811): syntax, general tests, PQC required-backend e CodeScene concluídos com sucesso no head da PR |
+
+**Demonstra no escopo:** investigação de métricas binárias por pares para as
+famílias E-lit, E-ratio, E-repo e controle equatorial, em `n = 4, 8, 12`, sob
+canais ideais de um qubit e grade de ruído declarada como escolha metodológica.
+O relatório registra os runs `48805497787` e `48805881888`, digest
+`71339fbbfe729b4796aaf257cbbf82d1cd4b86f9d8191d8d72a025de9fbdb0cd` e 1199
+testes aprovados com 7 skipped como resultados documentados, não recalculados
+por este inventário.
+
+**Não demonstra:** QRAC 2→1, discriminação global de `n` rótulos sob ruído,
+modelo de hardware, robustez física geral, correção de erros, vantagem quântica,
+originalidade ou promoção de TRL. A preservação de E-lit sob desfasamento em Z
+depende da orientação do canal e não é superioridade geral.
+
+**Limitações/dependências/pendências:** a interpretação de `r` e `D = {1..n}`
+é documentalmente ambígua; varredura de orientações, canal X, amortecimento de
+amplitude e média sobre rotações não pertencem ao CI original. O avaliador
+QRAC da PR #45 não está integrado.
+
+### 5.8 MATH-01
 
 | Campo | Registro factual |
 | --- | --- |
@@ -298,16 +351,15 @@ portanto não excluem erro de modelo de cenário.
 Não foi localizado ref/branch, PR, commit, relatório autônomo, teste, hash ou
 resultado final auditável identificado como MATH-01. LIT-01 registra precedente
 para a soma finita, mas mantém otimizador, taxa e efeito módulo 4 como hipótese
-ou parcial/não testado. Documento descendente de planejamento também marca
-MATH-01/Q4 como não testado na base congelada; isso é contexto posterior, não
-resultado incorporado nesta base.
+ou parcial/não testado. HALE-Q4-00 integrada é investigação distinta de
+robustez binária e não fornece resultado final para MATH-01.
 
 **Próximo passo permitido como planejamento:** definir corpus, prova/objetivo,
 critério de aceitação, revisão independente e artefato versionado. Não há
 resultado matemático a alegar a partir de sessão incompleta ou de ausência de
 entrega final.
 
-### 5.8 Gate A, Gate B e TRL
+### 5.9 Gate A, Gate B e TRL
 
 | Tema | Categoria | Status | Registro factual |
 | --- | --- | --- | --- |
@@ -319,7 +371,7 @@ entrega final.
 | Ambiente representativo | `EXPERIMENTO` | `NÃO VERIFICADO` | MVPs usam ambiente local; loopback não é ambiente operacional. |
 | Interoperabilidade | `PLANEJAMENTO` | `NÃO VERIFICADO` | Não foi localizada evidência de outro implementador/ambiente. |
 | Prontidão tecnológica / TRL | `PLANEJAMENTO` | `INCONCLUSIVO` | `docs/TRL.md` registra TRL 4 como alvo, não estabelecido. |
-| Gate A | `PLANEJAMENTO` | `INCONCLUSIVO` | M5b registra Gate A não qualificado. |
+| Gate A | `PLANEJAMENTO` | `PENDENTE` | M5d-00 registra Gate A pendente; resultados positivos reduzidos, reanálise histórica e CI não constituem qualificação. |
 | Gate B | `PLANEJAMENTO` | `NÃO APLICÁVEL` | Futuro; nenhuma campanha localizada. |
 
 Declarações obrigatórias de separação:
@@ -335,59 +387,21 @@ Ausência de falha não equivale a prova de segurança.
 Teste positivo não equivale a certificação.
 ```
 
-## 6. Matriz de evidência versus alegação
+## 6. Precedência para alegações externas
 
-| Alegação | Classificação | Evidência | PR/commit | Link | O que é demonstrado | O que não é demonstrado | Limitação | Validação pendente | Formulação permitida |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Demonstrador experimental HSL Auth v2 com ML-DSA-65 | `SUSTENTADA NO ESCOPO` | MVP-00 integrado e CI registrado | PR #42 / `01635a29…` | [PR #42](https://github.com/guilherme-machado-ceo/hubstry-security/pull/42) | Fluxo local e backend real quando disponível | Produção, certificação, segurança formal | Um handshake local | Ambiente/validação independente | “O repositório contém um demonstrador experimental de autenticação HSL Auth v2 com ML-DSA-65.” |
-| Dois processos autenticam por TCP loopback | `SUSTENTADA NO ESCOPO` | MVP-01 integrado e CI de PR registrado | PR #46 / `a6a5afc…` | [PR #46](https://github.com/guilherme-machado-ceo/hubstry-security/pull/46) | Demonstração local de dois nós | Ambiente representativo e interoperabilidade ampla | Apenas `127.0.0.1` | Ambiente externo/independente | “A MVP-01 demonstra autenticação entre dois processos locais por TCP loopback.” |
-| Contrato estruturado de timeout foi saneado | `SUSTENTADA NO ESCOPO` | M5c-00 e testes documentados | PR #43 / `db7f833…` | [PR #43](https://github.com/guilherme-machado-ceo/hubstry-security/pull/43) | Regra de classificação/fixtures | Timeout real e Gate A | Emissores reais incompletos | Campanha declarada real | “A M5c-00 saneou o contrato estruturado de evidências de timeout.” |
-| DLT histórico reduziu cenários positivos | `HISTÓRICA` | Pacotes qualification 01/02/05/06 | PR #39 / registros de manifesto | [PR #39](https://github.com/guilherme-machado-ceo/hubstry-security/pull/39) | Resultado histórico reduzido registrado | Nova validação ou matriz integral | Procedência histórica limitada | Reprodução independente e controles faltantes | “O repositório preserva registros históricos de campanhas DLT reduzidas.” |
-| Gate A concluído | `NÃO SUSTENTADA` | M5b e matriz Gate A registram pendências | PR #39/#47 | [PR #47](https://github.com/guilherme-machado-ceo/hubstry-security/pull/47) | Lacunas e critérios futuros | Qualificação | R01/R02/R03/R06/GA-05 abertos | Controles e revisão independente | Não usar esta alegação. |
-| TRL 4 alcançado | `NÃO SUSTENTADA` | `docs/TRL.md` e matriz Gate A | Base atual | [main](https://github.com/guilherme-machado-ceo/hubstry-security/tree/main) | TRL 4 é alvo/planejamento | Promoção de TRL | Sistema não qualificado | Evidência representativa e decisão formal | Não usar esta alegação. |
-| LIT-01 confirma originalidade | `NÃO SUSTENTADA` | PR #44 draft e revisão exploratória | PR #44 / `0638d66…` | [PR #44](https://github.com/guilherme-machado-ceo/hubstry-security/pull/44) | Literatura relacionada registrada | Originalidade, prioridade ou patenteabilidade | Draft, cobertura não sistemática | Revisão externa/integral | “A revisão LIT-01 identificou literatura relacionada e registrou limitações metodológicas.” |
-| HALE-Q3-R1 demonstra vantagem quântica geral | `NÃO SUSTENTADA` | PR #45 draft, família/n limitados | PR #45 / `67699cf…` | [PR #45](https://github.com/guilherme-machado-ceo/hubstry-security/pull/45) | Resultado computado delimitado | Vantagem geral, originalidade ou TRL | Draft, escopo restrito | Auditoria, outros cenários e revisão | “Os resultados HALE-Q permanecem delimitados ao escopo experimental documentado.” |
-| MATH-01 possui resultado matemático final | `INCONCLUSIVA` | Nenhum artefato final localizado | `NÃO VERIFICADO` | `NÃO VERIFICADO` | Apenas hipótese/plano citado em LIT-01 | Teorema ou resultado | Sem PR/relatório auditável | Prova e revisão independente | Não alegar resultado final. |
+Para redação de edital, prospecção, apresentação técnica e classificação de
+alegações, `docs/research/grant-claims-matrix-2026-12.md` (CLAIMS-01) é a fonte
+normativa deste inventário. Suas seções 3 e 4 definem evidência, redação
+permitida, redação excessiva e limitações; a seção 5 define os localizadores
+documentais de LIT-01; as seções 6, 7 e 8 definem contexto externo, texto
+reutilizável e evidências prioritárias de reunião.
 
-## 7. Formulações factuais permitidas
+Este inventário cataloga evidências e seus limites. Em caso de divergência sobre
+formulação externa, prevalece CLAIMS-01. Em caso de divergência sobre escopo ou
+limitações técnicas de um artefato, prevalece o documento técnico versionado
+que as declara.
 
-Use formulações conservadoras somente quando acompanhadas do registro
-correspondente:
-
-- “O repositório contém um demonstrador experimental de autenticação HSL Auth
-  v2 com ML-DSA-65.” — MVP-00/PR #42.
-- “A MVP-01 demonstra autenticação entre dois processos locais por TCP
-  loopback.” — MVP-01/PR #46.
-- “Os checks identificados foram executados no GitHub Actions no SHA registrado.”
-  — somente com link de run e SHA.
-- “A M5c-00 saneou o contrato estruturado de evidências de timeout.” — PR #43.
-- “A matriz Gate A documenta lacunas e critérios de verificação futuros.” — PR
-  #47.
-- “A revisão LIT-01 identificou literatura relacionada e registrou limitações
-  metodológicas.” — PR #44 draft.
-- “Os resultados HALE-Q permanecem delimitados ao escopo experimental
-  documentado.” — PR #45 draft.
-
-## 8. Formulações proibidas ou não sustentadas
-
-Não usar, com base neste inventário:
-
-- “TRL 4 alcançado”;
-- “Gate A concluído”;
-- “Gate B iniciado”;
-- “sistema seguro de produção”;
-- “certificação”;
-- “interoperabilidade ampla”;
-- “vantagem quântica geral”;
-- “originalidade confirmada”;
-- “PQC elimina o risco quântico”;
-- “proteção absoluta contra computadores quânticos”;
-- “evidência histórica revalidada”, quando a procedência está limitada;
-- “resultado científico definitivo”, para revisão exploratória ou draft;
-- “ambiente representativo”, para execução somente em loopback;
-- “benchmark de desempenho”, sem benchmark formal.
-
-## 9. Lacunas e validações pendentes
+## 7. Lacunas e validações pendentes
 
 1. **Gate A:** R01, R02 real, R03, R06, GA-05, NEG-01, NEG-02, timeout real
    declarado, saturação/indisponibilidade e campanhas 07/08 pré-registradas.
@@ -402,7 +416,7 @@ Não usar, com base neste inventário:
 6. **MATH-01:** objetivo formal, corpus auditável, relatório, prova, testes e
    revisão independente.
 
-## 10. Prioridades para editais e prospecção
+## 8. Prioridades para editais e prospecção
 
 Em edital ou conversa técnica, usar este inventário para:
 
@@ -418,7 +432,7 @@ atualização de sistemas, validação antecipada e evolução de padrões/requi
 de resiliência. Evitar linguagem alarmista, promessas absolutas ou medo como
 substituto de evidência.
 
-## 11. Limitações do inventário
+## 9. Limitações do inventário
 
 - É uma leitura factual de fontes versionadas e públicas, não auditoria.
 - Não reexecuta CI, campanhas, cálculos, buscas bibliográficas ou testes.
@@ -431,14 +445,16 @@ substituto de evidência.
 - Ausência de registro nesta base não prova inexistência em fontes privadas,
   externas ou futuras.
 
-## 12. Conclusão
+## 10. Conclusão
 
 O repositório contém evidência factual de código, testes e CI para
 demonstradores locais; uma correção limitada do contrato de timeout; registros
-históricos DLT reduzidos; e investigações literária/QRAC ainda em drafts
-separados. A evidência é suficiente para descrever capacidades delimitadas e
-lacunas de validação, não para decidir qualificação formal, Gate A, Gate B,
-segurança de produção ou TRL 4.
+históricos DLT reduzidos; matriz M5d-00 de lacunas; CLAIMS-01 como precedência
+de comunicação externa; HALE-Q4-00 integrada como estudo delimitado de robustez
+binária; e investigações LIT-01/HALE-Q3-R1 ainda em drafts separados. A
+evidência é suficiente para descrever capacidades delimitadas e lacunas de
+validação, não para decidir qualificação formal, Gate A, Gate B, segurança de
+produção ou TRL 4.
 
 A próxima ação recomendada para uso externo é vincular cada afirmação ao PR,
 commit e CI listados, declarar ambiente e limitações, e usar lacunas como
