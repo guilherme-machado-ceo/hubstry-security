@@ -95,6 +95,14 @@ class TwoNodeRun:
         }
 
 
+@dataclass
+class _NodeControllers:
+    responder_process: Any = None
+    responder_control: Any = None
+    initiator_process: Any = None
+    initiator_control: Any = None
+
+
 def validate_loopback_address(address: str) -> str:
     """Accept only the exact loopback endpoint used by this demonstrator."""
     if address != LOOPBACK_ADDRESS:
@@ -357,6 +365,115 @@ def _cleanup_process(process: Any) -> None:
     process.close()
 
 
+def _start_responder(
+    controllers: _NodeControllers,
+    context: Any,
+    timeout_seconds: float,
+    fault: FaultPlan,
+) -> dict[str, Any]:
+    parent, child = context.Pipe()
+    process = context.Process(
+        name="mvp-01-responder",
+        target=_responder_node,
+        args=(child, timeout_seconds, fault),
+    )
+    process.start()
+    child.close()
+    controllers.responder_process = process
+    controllers.responder_control = parent
+    return _require_status(_receive_control(parent, timeout_seconds), "ready")
+
+
+def _start_initiator(
+    controllers: _NodeControllers,
+    context: Any,
+    responder_ready: dict[str, Any],
+    timeout_seconds: float,
+    fault: FaultPlan,
+) -> None:
+    parent, child = context.Pipe()
+    process = context.Process(
+        name="mvp-01-initiator",
+        target=_initiator_node,
+        args=(child, responder_ready["port"], responder_ready["public_key"], timeout_seconds, fault),
+    )
+    process.start()
+    child.close()
+    controllers.initiator_process = process
+    controllers.initiator_control = parent
+
+
+def _coordinate_nodes(
+    controllers: _NodeControllers,
+    timeout_seconds: float,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    identity = _require_status(_receive_control(controllers.initiator_control, timeout_seconds), "identity")
+    _send_control(controllers.responder_control, {"public_key": identity["public_key"]})
+    _send_control(controllers.initiator_control, {"command": "start"})
+    initiator_result = _require_status(
+        _receive_control(controllers.initiator_control, timeout_seconds * 2),
+        "ok",
+    )
+    responder_result = _require_status(
+        _receive_control(controllers.responder_control, timeout_seconds * 2),
+        "ok",
+    )
+    return initiator_result, responder_result
+
+
+def _completed_run(
+    controllers: _NodeControllers,
+    responder_ready: dict[str, Any],
+    initiator_result: dict[str, Any],
+    responder_result: dict[str, Any],
+    started: float,
+    timeout_seconds: float,
+) -> TwoNodeRun:
+    initiator_exitcode = _wait_for_exit(controllers.initiator_process, timeout_seconds)
+    responder_exitcode = _wait_for_exit(controllers.responder_process, timeout_seconds)
+    if initiator_exitcode != 0 or responder_exitcode != 0:
+        raise NodeFailure("a node exited with a nonzero status")
+    if initiator_result["session_id"] != responder_result["session_id"]:
+        raise NodeFailure("nodes reported different public session identifiers")
+    return TwoNodeRun(
+        session_id=initiator_result["session_id"],
+        duration_ms=round((time.perf_counter() - started) * 1000, 3),
+        port=responder_ready["port"],
+        initiator_pid=controllers.initiator_process.pid,
+        responder_pid=controllers.responder_process.pid,
+        initiator_exitcode=initiator_exitcode,
+        responder_exitcode=responder_exitcode,
+    )
+
+
+def _close_controllers(controllers: _NodeControllers) -> None:
+    for connection in (controllers.responder_control, controllers.initiator_control):
+        if connection is not None:
+            connection.close()
+    _cleanup_process(controllers.initiator_process)
+    _cleanup_process(controllers.responder_process)
+
+
+def _run_loopback_nodes(timeout_seconds: float, fault: FaultPlan) -> TwoNodeRun:
+    controllers = _NodeControllers()
+    started = time.perf_counter()
+    context = multiprocessing.get_context("spawn")
+    try:
+        responder_ready = _start_responder(controllers, context, timeout_seconds, fault)
+        _start_initiator(controllers, context, responder_ready, timeout_seconds, fault)
+        initiator_result, responder_result = _coordinate_nodes(controllers, timeout_seconds)
+        return _completed_run(
+            controllers,
+            responder_ready,
+            initiator_result,
+            responder_result,
+            started,
+            timeout_seconds,
+        )
+    finally:
+        _close_controllers(controllers)
+
+
 def run_two_node(
     *,
     address: str = LOOPBACK_ADDRESS,
@@ -368,58 +485,7 @@ def run_two_node(
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive")
     _preflight_backend()
-    started = time.perf_counter()
-    context = multiprocessing.get_context("spawn")
-    responder_parent = responder_child = initiator_parent = initiator_child = None
-    responder = initiator = None
-    try:
-        responder_parent, responder_child = context.Pipe()
-        responder = context.Process(
-            name="mvp-01-responder",
-            target=_responder_node,
-            args=(responder_child, timeout_seconds, fault),
-        )
-        responder.start()
-        responder_child.close()
-        ready = _require_status(_receive_control(responder_parent, timeout_seconds), "ready")
-        port = ready["port"]
-        responder_public_key = ready["public_key"]
-
-        initiator_parent, initiator_child = context.Pipe()
-        initiator = context.Process(
-            name="mvp-01-initiator",
-            target=_initiator_node,
-            args=(initiator_child, port, responder_public_key, timeout_seconds, fault),
-        )
-        initiator.start()
-        initiator_child.close()
-        identity = _require_status(_receive_control(initiator_parent, timeout_seconds), "identity")
-        _send_control(responder_parent, {"public_key": identity["public_key"]})
-        _send_control(initiator_parent, {"command": "start"})
-
-        initiator_result = _require_status(_receive_control(initiator_parent, timeout_seconds * 2), "ok")
-        responder_result = _require_status(_receive_control(responder_parent, timeout_seconds * 2), "ok")
-        initiator_exitcode = _wait_for_exit(initiator, timeout_seconds)
-        responder_exitcode = _wait_for_exit(responder, timeout_seconds)
-        if initiator_exitcode != 0 or responder_exitcode != 0:
-            raise NodeFailure("a node exited with a nonzero status")
-        if initiator_result["session_id"] != responder_result["session_id"]:
-            raise NodeFailure("nodes reported different public session identifiers")
-        return TwoNodeRun(
-            session_id=initiator_result["session_id"],
-            duration_ms=round((time.perf_counter() - started) * 1000, 3),
-            port=port,
-            initiator_pid=initiator.pid,
-            responder_pid=responder.pid,
-            initiator_exitcode=initiator_exitcode,
-            responder_exitcode=responder_exitcode,
-        )
-    finally:
-        for connection in (responder_parent, responder_child, initiator_parent, initiator_child):
-            if connection is not None:
-                connection.close()
-        _cleanup_process(initiator)
-        _cleanup_process(responder)
+    return _run_loopback_nodes(timeout_seconds, fault)
 
 
 def _failure_result(error: Exception) -> dict[str, Any]:
