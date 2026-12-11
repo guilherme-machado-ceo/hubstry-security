@@ -103,6 +103,27 @@ class _NodeControllers:
     initiator_control: Any = None
 
 
+@dataclass(frozen=True)
+class _InitiatorConfiguration:
+    port: int
+    responder_public_key: bytes
+    timeout_seconds: float
+    fault: FaultPlan
+
+
+@dataclass(frozen=True)
+class _HandshakeExchange:
+    responder_ready: dict[str, Any]
+    initiator_result: dict[str, Any]
+    responder_result: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class _RunConfiguration:
+    timeout_seconds: float
+    fault: FaultPlan
+
+
 def validate_loopback_address(address: str) -> str:
     """Accept only the exact loopback endpoint used by this demonstrator."""
     if address != LOOPBACK_ADDRESS:
@@ -295,14 +316,12 @@ def _connect_loopback(port: int, timeout_seconds: float) -> socket.socket:
         raise TransportError(f"loopback connection failed: {error}") from error
 
 
-def _initiator_node(
-    connection: Any,
-    port: int,
-    responder_public_key: bytes,
-    timeout_seconds: float,
-    fault: FaultPlan,
-) -> None:
+def _initiator_node(connection: Any, configuration: _InitiatorConfiguration) -> None:
     """Run the initiator in an independently spawned process."""
+    port = configuration.port
+    responder_public_key = configuration.responder_public_key
+    timeout_seconds = configuration.timeout_seconds
+    fault = configuration.fault
     try:
         validate_loopback_address(LOOPBACK_ADDRESS)
         provider = _new_provider()
@@ -368,9 +387,10 @@ def _cleanup_process(process: Any) -> None:
 def _start_responder(
     controllers: _NodeControllers,
     context: Any,
-    timeout_seconds: float,
-    fault: FaultPlan,
+    configuration: _RunConfiguration,
 ) -> dict[str, Any]:
+    timeout_seconds = configuration.timeout_seconds
+    fault = configuration.fault
     parent, child = context.Pipe()
     process = context.Process(
         name="mvp-01-responder",
@@ -388,14 +408,21 @@ def _start_initiator(
     controllers: _NodeControllers,
     context: Any,
     responder_ready: dict[str, Any],
-    timeout_seconds: float,
-    fault: FaultPlan,
+    configuration: _RunConfiguration,
 ) -> None:
+    timeout_seconds = configuration.timeout_seconds
+    fault = configuration.fault
     parent, child = context.Pipe()
+    configuration = _InitiatorConfiguration(
+        port=responder_ready["port"],
+        responder_public_key=responder_ready["public_key"],
+        timeout_seconds=timeout_seconds,
+        fault=fault,
+    )
     process = context.Process(
         name="mvp-01-initiator",
         target=_initiator_node,
-        args=(child, responder_ready["port"], responder_ready["public_key"], timeout_seconds, fault),
+        args=(child, configuration),
     )
     process.start()
     child.close()
@@ -405,8 +432,9 @@ def _start_initiator(
 
 def _coordinate_nodes(
     controllers: _NodeControllers,
+    responder_ready: dict[str, Any],
     timeout_seconds: float,
-) -> tuple[dict[str, Any], dict[str, Any]]:
+) -> _HandshakeExchange:
     identity = _require_status(_receive_control(controllers.initiator_control, timeout_seconds), "identity")
     _send_control(controllers.responder_control, {"public_key": identity["public_key"]})
     _send_control(controllers.initiator_control, {"command": "start"})
@@ -418,14 +446,12 @@ def _coordinate_nodes(
         _receive_control(controllers.responder_control, timeout_seconds * 2),
         "ok",
     )
-    return initiator_result, responder_result
+    return _HandshakeExchange(responder_ready, initiator_result, responder_result)
 
 
 def _completed_run(
     controllers: _NodeControllers,
-    responder_ready: dict[str, Any],
-    initiator_result: dict[str, Any],
-    responder_result: dict[str, Any],
+    exchange: _HandshakeExchange,
     started: float,
     timeout_seconds: float,
 ) -> TwoNodeRun:
@@ -433,12 +459,12 @@ def _completed_run(
     responder_exitcode = _wait_for_exit(controllers.responder_process, timeout_seconds)
     if initiator_exitcode != 0 or responder_exitcode != 0:
         raise NodeFailure("a node exited with a nonzero status")
-    if initiator_result["session_id"] != responder_result["session_id"]:
+    if exchange.initiator_result["session_id"] != exchange.responder_result["session_id"]:
         raise NodeFailure("nodes reported different public session identifiers")
     return TwoNodeRun(
-        session_id=initiator_result["session_id"],
+        session_id=exchange.initiator_result["session_id"],
         duration_ms=round((time.perf_counter() - started) * 1000, 3),
-        port=responder_ready["port"],
+        port=exchange.responder_ready["port"],
         initiator_pid=controllers.initiator_process.pid,
         responder_pid=controllers.responder_process.pid,
         initiator_exitcode=initiator_exitcode,
@@ -454,22 +480,15 @@ def _close_controllers(controllers: _NodeControllers) -> None:
     _cleanup_process(controllers.responder_process)
 
 
-def _run_loopback_nodes(timeout_seconds: float, fault: FaultPlan) -> TwoNodeRun:
+def _run_loopback_nodes(configuration: _RunConfiguration) -> TwoNodeRun:
     controllers = _NodeControllers()
     started = time.perf_counter()
     context = multiprocessing.get_context("spawn")
     try:
-        responder_ready = _start_responder(controllers, context, timeout_seconds, fault)
-        _start_initiator(controllers, context, responder_ready, timeout_seconds, fault)
-        initiator_result, responder_result = _coordinate_nodes(controllers, timeout_seconds)
-        return _completed_run(
-            controllers,
-            responder_ready,
-            initiator_result,
-            responder_result,
-            started,
-            timeout_seconds,
-        )
+        responder_ready = _start_responder(controllers, context, configuration)
+        _start_initiator(controllers, context, responder_ready, configuration)
+        exchange = _coordinate_nodes(controllers, responder_ready, configuration.timeout_seconds)
+        return _completed_run(controllers, exchange, started, configuration.timeout_seconds)
     finally:
         _close_controllers(controllers)
 
@@ -485,7 +504,7 @@ def run_two_node(
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be positive")
     _preflight_backend()
-    return _run_loopback_nodes(timeout_seconds, fault)
+    return _run_loopback_nodes(_RunConfiguration(timeout_seconds, fault))
 
 
 def _failure_result(error: Exception) -> dict[str, Any]:
