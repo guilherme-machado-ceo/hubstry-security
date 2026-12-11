@@ -153,21 +153,29 @@ def _rational_sqrt(value: Fraction) -> Fraction | None:
     return Fraction(num, den)
 
 
-def _sqrt_candidates(value: Surd):
-    """Triples (p, q, e) with p + q sqrt(e) a possible root: p^2 + e q^2 = a, 2pq = b."""
-    if not value.b:
-        yield _rational_sqrt(value.a), Fraction(0), 1
-        for e in (2, 3):
-            yield Fraction(0), _rational_sqrt(value.a / e), e
-        return
+def _signed(value: Fraction | None, sign: int) -> Fraction | None:
+    return None if value is None else sign * value
+
+
+def _rational_candidates(a: Fraction) -> list[tuple]:
+    """Roots of a rational a: p, or q sqrt(2), or q sqrt(3)."""
+    return [(_rational_sqrt(a), Fraction(0), 1), (Fraction(0), _rational_sqrt(a / 2), 2),
+            (Fraction(0), _rational_sqrt(a / 3), 3)]
+
+
+def _irrational_candidates(value: Surd) -> list[tuple]:
+    """Roots p + q sqrt(d) of a + b sqrt(d): p^2 and d q^2 solve t^2 - a t + d b^2 / 4 = 0."""
     disc = _rational_sqrt(value.a * value.a - value.d * value.b * value.b)
     if disc is None:
-        return
-    for p2 in ((value.a + disc) / 2, (value.a - disc) / 2):
-        q = _rational_sqrt((value.a - p2) / value.d)
-        if q is not None and value.b < 0:
-            q = -q
-        yield _rational_sqrt(p2), q, value.d
+        return []
+    sign = _sign(value.b)
+    return [(_rational_sqrt(p2), _signed(_rational_sqrt((value.a - p2) / value.d), sign), value.d)
+            for p2 in ((value.a + disc) / 2, (value.a - disc) / 2)]
+
+
+def _sqrt_candidates(value: Surd) -> list[tuple]:
+    """Triples (p, q, e) with p + q sqrt(e) a possible root: p^2 + e q^2 = a, 2pq = b."""
+    return _irrational_candidates(value) if value.b else _rational_candidates(value.a)
 
 
 def exact_sqrt(value: Surd) -> Surd | None:
@@ -260,17 +268,24 @@ def float_vectors(n: int, encoding: str = "reference") -> np.ndarray:
     return bloch_vectors(n) if encoding == "reference" else equatorial_bloch_vectors(n)
 
 
-def integer_coordinates(vectors) -> tuple[np.ndarray, np.ndarray, int, int]:
-    """Write exact vectors as (A + B sqrt d) / m with integer (n, 3) arrays A and B."""
-    values = [value for vector in vectors for value in vector]
+def _common_root(values: list[Surd]) -> int:
     roots = {value.d for value in values} - {1}
     if len(roots) > 1:
         raise ValueError("the coordinates mix sqrt(2) and sqrt(3)")
-    d = roots.pop() if roots else 1
-    m = math.lcm(*(part.denominator for value in values for part in (value.a, value.b)))
-    a = np.array([[int(value.a * m) for value in vector] for vector in vectors], dtype=np.int64)
-    b = np.array([[int(value.b * m) for value in vector] for vector in vectors], dtype=np.int64)
-    return a, b, d, m
+    return roots.pop() if roots else 1
+
+
+def _scaled(values: list[Fraction], m: int, n: int) -> np.ndarray:
+    """Rational coordinates times m as an integer (n, 3) array."""
+    return np.array([int(value * m) for value in values], dtype=np.int64).reshape(n, 3)
+
+
+def integer_coordinates(vectors) -> tuple[np.ndarray, np.ndarray, int, int]:
+    """Write exact vectors as (A + B sqrt d) / m with integer (n, 3) arrays A and B."""
+    values = list(itertools.chain.from_iterable(vectors))
+    rational, irrational = [value.a for value in values], [value.b for value in values]
+    m = math.lcm(*(value.denominator for value in rational + irrational))
+    return _scaled(rational, m, len(vectors)), _scaled(irrational, m, len(vectors)), _common_root(values), m
 
 
 # --- balanced labelings ------------------------------------------------------------------
