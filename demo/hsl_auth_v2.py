@@ -50,7 +50,7 @@ def _ensure_repository_imports() -> None:
 
 
 def _load_real_components() -> tuple[Any, Any, Any, Any, Any, Any]:
-    """Load the established HSL and PQC interfaces after requiring liboqs."""
+    """Load the established HSL and public PQC interfaces."""
     _ensure_repository_imports()
     try:
         from hsl.hsl_auth_v2 import (
@@ -152,41 +152,82 @@ def run_current_handshake() -> dict[str, Any]:
     }
 
 
+def _read_historical_artifacts(
+    evidence_root: Path,
+    relative_campaign: str,
+) -> tuple[Path, dict[str, Any], dict[str, Any]]:
+    """Load one versioned campaign manifest and its verdicts without executing it."""
+    campaign = evidence_root / relative_campaign
+    manifest_path = campaign / "manifest.json"
+    verdicts_path = campaign / "verdicts.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    verdicts = json.loads(verdicts_path.read_text(encoding="utf-8"))
+    return manifest_path, manifest, verdicts
+
+
+def _compose_historical_metadata(
+    manifest: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Collect recorded optional metadata without inferring absent values."""
+    observation_metadata: dict[str, Any] = {}
+    for field in ("commit", "backend", "argv"):
+        if field in manifest:
+            output_field = "command" if field == "argv" else field
+            observation_metadata[output_field] = manifest[field]
+
+    date = {key: manifest[key] for key in ("utc_start", "utc_end") if key in manifest}
+    if date:
+        observation_metadata["date"] = date
+    environment = {key: manifest[key] for key in ("host", "python") if key in manifest}
+    if environment:
+        observation_metadata["environment"] = environment
+    if "limitations" in manifest:
+        observation_metadata["limitations"] = manifest["limitations"]
+
+    result_metadata = {
+        field: manifest[field] for field in ("status", "reason") if field in manifest
+    }
+    return observation_metadata, result_metadata
+
+
+def _assemble_historical_observation(
+    evidence_root: Path,
+    manifest_path: Path,
+    manifest: dict[str, Any],
+    verdicts: dict[str, Any],
+) -> dict[str, Any]:
+    """Build one labelled offline observation from recorded artifact data."""
+    observation_metadata, result_metadata = _compose_historical_metadata(manifest)
+    observation: dict[str, Any] = {
+        "classification": "HISTORICAL_OBSERVATION",
+        "execution": "Not executed by this command; read from a versioned artifact.",
+        "origin": str(manifest_path.relative_to(evidence_root)),
+        "m5b_context": M5B_HISTORICAL_CONTEXT,
+        "result": {"verdicts": verdicts},
+    }
+    observation["result"].update(result_metadata)
+    observation.update(observation_metadata)
+    return observation
+
+
 def historical_observations(
     evidence_root: Path = REPOSITORY_ROOT,
 ) -> list[dict[str, Any]]:
     """Read, without executing, the versioned HSL v2 DLT evidence artifacts."""
     observations: list[dict[str, Any]] = []
     for relative_campaign in HISTORICAL_CAMPAIGNS:
-        campaign = evidence_root / relative_campaign
-        manifest_path = campaign / "manifest.json"
-        verdicts_path = campaign / "verdicts.json"
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        verdicts = json.loads(verdicts_path.read_text(encoding="utf-8"))
-
-        observation: dict[str, Any] = {
-            "classification": "HISTORICAL_OBSERVATION",
-            "execution": "Not executed by this command; read from a versioned artifact.",
-            "origin": str(manifest_path.relative_to(evidence_root)),
-            "m5b_context": M5B_HISTORICAL_CONTEXT,
-            "result": {"verdicts": verdicts},
-        }
-        for field in ("commit", "backend", "argv"):
-            if field in manifest:
-                output_field = "command" if field == "argv" else field
-                observation[output_field] = manifest[field]
-        date = {key: manifest[key] for key in ("utc_start", "utc_end") if key in manifest}
-        if date:
-            observation["date"] = date
-        environment = {key: manifest[key] for key in ("host", "python") if key in manifest}
-        if environment:
-            observation["environment"] = environment
-        for field in ("status", "reason"):
-            if field in manifest:
-                observation["result"][field] = manifest[field]
-        if "limitations" in manifest:
-            observation["limitations"] = manifest["limitations"]
-        observations.append(observation)
+        manifest_path, manifest, verdicts = _read_historical_artifacts(
+            evidence_root,
+            relative_campaign,
+        )
+        observations.append(
+            _assemble_historical_observation(
+                evidence_root,
+                manifest_path,
+                manifest,
+                verdicts,
+            )
+        )
     return observations
 
 
@@ -213,8 +254,8 @@ def _format_text(value: Any, indent: int = 0) -> list[str]:
     return [f"{prefix}{value}"]
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Run a current real-backend handshake or inspect offline evidence."""
+def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
+    """Parse the demonstrator's stable public CLI options."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--historical",
@@ -226,38 +267,66 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="emit the selected result as JSON",
     )
-    arguments = parser.parse_args(argv)
+    return parser.parse_args(argv)
 
-    captured_backend_output = StringIO()
-    try:
-        if arguments.historical:
-            result: Any = historical_observations()
-        elif arguments.json:
-            with redirect_stdout(captured_backend_output):
-                result = run_current_handshake()
-        else:
-            result = run_current_handshake()
-    except RealBackendUnavailable as error:
-        diagnostic = captured_backend_output.getvalue()
-        if diagnostic:
-            print(diagnostic, file=sys.stderr, end="")
-        print(f"ERROR: {error}", file=sys.stderr)
-        return 2
-    except (OSError, ValueError, RuntimeError) as error:
-        diagnostic = captured_backend_output.getvalue()
-        if diagnostic:
-            print(diagnostic, file=sys.stderr, end="")
-        print(f"ERROR: {error}", file=sys.stderr)
-        return 1
 
+def _execute_selected_mode(
+    arguments: argparse.Namespace,
+    captured_backend_output: StringIO,
+) -> Any:
+    """Run the selected mode, isolating backend diagnostics from JSON stdout."""
+    if arguments.historical:
+        return historical_observations()
+    if arguments.json:
+        with redirect_stdout(captured_backend_output):
+            return run_current_handshake()
+    return run_current_handshake()
+
+
+def _write_captured_diagnostic(captured_backend_output: StringIO) -> None:
+    """Forward backend diagnostics to stderr without altering their content."""
     diagnostic = captured_backend_output.getvalue()
     if diagnostic:
         print(diagnostic, file=sys.stderr, end="")
-    if arguments.json:
+
+
+def _error_exit(
+    error: Exception,
+    exit_code: int,
+    captured_backend_output: StringIO,
+) -> int:
+    """Write a CLI error and preserve any captured backend diagnostic."""
+    _write_captured_diagnostic(captured_backend_output)
+    print(f"ERROR: {error}", file=sys.stderr)
+    return exit_code
+
+
+def _serialize_result(result: Any, json_output: bool) -> None:
+    """Write a current or historical result in the selected output format."""
+    if json_output:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:
         print("\n".join(_format_text(result)))
+
+
+def _run_cli(arguments: argparse.Namespace) -> int:
+    """Execute the selected mode and map expected failures to CLI exit codes."""
+    captured_backend_output = StringIO()
+    try:
+        result = _execute_selected_mode(arguments, captured_backend_output)
+    except RealBackendUnavailable as error:
+        return _error_exit(error, 2, captured_backend_output)
+    except (OSError, ValueError, RuntimeError) as error:
+        return _error_exit(error, 1, captured_backend_output)
+
+    _write_captured_diagnostic(captured_backend_output)
+    _serialize_result(result, arguments.json)
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run a current real-backend handshake or inspect offline evidence."""
+    return _run_cli(_parse_arguments(argv))
 
 
 if __name__ == "__main__":

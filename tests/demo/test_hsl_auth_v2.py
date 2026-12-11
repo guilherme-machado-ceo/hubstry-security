@@ -96,3 +96,18 @@ def test_current_cli_fails_without_real_backend(monkeypatch, capsys) -> None:
 
     assert demonstrator.main([]) == 2
     assert "backend missing" in capsys.readouterr().err
+
+
+def test_current_json_cli_keeps_backend_diagnostic_off_stdout(monkeypatch, capsys) -> None:
+    observed = {"classification": "OBSERVED_CURRENT_RUN"}
+
+    def run_with_diagnostic():
+        print("backend diagnostic")
+        return observed
+
+    monkeypatch.setattr(demonstrator, "run_current_handshake", run_with_diagnostic)
+
+    assert demonstrator.main(["--json"]) == 0
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == observed
+    assert captured.err == "backend diagnostic\n"
