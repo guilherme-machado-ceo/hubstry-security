@@ -3,7 +3,7 @@
 from collections import Counter
 
 from .rejection_evidence import rejections_match
-from .transport_evidence import declared_timeout, legacy_timeout
+from .transport_evidence import declared_timeout
 
 
 def _result(verdict, reason, *, critical=False):
@@ -27,7 +27,7 @@ def classify(events, expected, *, valid=True):
 
 def _expected_result(events, expected, matching):
     errors = [e for e in events if e["kind"] == "frame_error"]
-    timed_out = declared_timeout(errors, expected) or legacy_timeout(errors, expected)
+    timed_out = declared_timeout(errors, expected)
     if errors and not timed_out:
         return _result("INVALID", "unexpected transport error")
     return _outcome_result(events, expected, matching, timed_out)
