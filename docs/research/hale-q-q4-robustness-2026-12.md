@@ -12,7 +12,9 @@ Rótulos epistêmicos: DERIVED (dedução matemática), OBSERVED (valor no log d
 O corpus autoral (privado, não copiado para o repositório) define em HALE-Q v1.0, Sec. 2.1, o estado
 `cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩` com `θ = π·h(r)`, `φ = 2π·g(r)`, `h(r) = 1 − 1/r`, `g(r) = r mod 1`, e escreve o argumento como `f₀/n`, isto é, uma frequência onde se espera uma razão.
 
-**DOCUMENTARY_LIMITATION.** O texto não decide como `r` é obtido. Nenhuma leitura é tratada como canônica; ambas são reportadas separadamente.
+**Conferência de procedência (2026-12-11).** Na revisão documental assistida por ChatGPT, foram conferidas diretamente as fórmulas da Sec. 2.1 e as regras de endereçamento e normalização `frequency/f₀` da Sec. 4.1 no whitepaper HALE-Q v1.0 de outubro de 2025, disponibilizado pelo pesquisador principal. A transcrição acima e as regras de bit abaixo correspondem ao texto consultado. O corpus permanece privado.
+
+**DOCUMENTARY_LIMITATION.** A Sec. 2.1 usa uma frequência como argumento de funções descritas como razões; a Sec. 4.1 usa uma razão normalizada. Nenhuma leitura é tratada como canônica; ambas são reportadas separadamente. A decisão interpretativa permanece com o pesquisador principal.
 
 | Família | Definição | Índices | Procedência |
 |---|---|---|---|
@@ -54,15 +56,16 @@ Essa separação distingue a **degenerescência do endereçamento**, já present
 | equatorial | 4 | 8 | 12 | nenhum |
 
 - **E-lit (DERIVED).** `θ = π(1 − k)`. Para `k` ímpar o estado é `±|0⟩`; para `k` par é `|1⟩` com fase global. A fase `φ = 2π/k` não tem efeito físico.
-  - Na leitura literal, a família tem exatamente dois estados físicos, `|0⟩` e `|1⟩`, para qualquer `n`.
-  - O protocolo da Sec. 4.1 (bit 0 ↦ `f₀/(2i+1)`, bit 1 ↦ `f₀/(2i+2)`) reduz-se à codificação na base computacional: bit 0 → `|0⟩`, bit 1 → `|1⟩`.
-  - Não há subdivisão microtonal nos estados resultantes.
+  - Na leitura literal, a família tem exatamente dois estados físicos, `|0⟩` e `|1⟩`, para `n ≥ 2`; para `n = 1` existe apenas `|0⟩`.
+  - **DERIVED / DOCUMENTARY_LIMITATION:** `θ = π(1 − k)` sai do intervalo polar usual `[0, π]` já em `k = 2`. A fórmula de estado continua matematicamente avaliável, mas isso reforça a ambiguidade interpretativa; não prova que uma leitura específica era pretendida.
+  - Os endereços individuais da Sec. 4.1 (bit 0 ↦ `f₀/(2i+1)`, bit 1 ↦ `f₀/(2i+2)`), quando mapeados isoladamente pela fórmula de estado da leitura E-lit, correspondem aos raios da base computacional: bit 0 → `|0⟩`, bit 1 → `|1⟩`.
+  - Não há subdivisão microtonal nos estados individuais resultantes. Isso não demonstra a equivalência de toda a sequência de operações, portas, quantização ou decodificação do pseudocódigo autoral, que está **NOT_TESTED**.
 - **E-repo (OBSERVED, consistente com Q1b).** A colisão `ρ_{n/4} = ρ_{3n/4}` para `4 | n` é a mesma já registrada em `hale-q-optimal-discrimination-2026-12.md`.
 - **E-ratio (DERIVED).** `θ_k = π(1 − 1/k)` é estritamente crescente e `φ = 0`, então a família é injetiva. O pior par sem ruído é `(n−1, n)`, com `T = sin(π/(2n(n−1)))`: 0,1305 / 0,0280 / 0,0119 para n = 4 / 8 / 12. Os estados se acumulam perto de `|1⟩`.
 
 ### 3.2 Despolarização (DERIVED + OBSERVED)
 
-**DERIVED.** Para todo par, `T(p) = (1 − p)·T(0)` e `P_Helstrom(p) = 1/2 + (1 − p)·T(0)/2`. A ordenação entre famílias não muda com `p`; **nenhuma família resiste melhor à despolarização**. Em `p = 1` todos os pares colapsam.
+**DERIVED.** Para todo par, `T(p) = (1 − p)·T(0)` e `P_Helstrom(p) = 1/2 + (1 − p)·T(0)/2`. Para `0 ≤ p < 1`, a ordenação das distâncias iniciais é preservada: todas sofrem a mesma contração relativa (quando a distância inicial é não nula). As distâncias absolutas podem ser diferentes. Em `p = 1` todos os pares colapsam, com `T = 0` e `P_Helstrom = 1/2`, de modo que todas as famílias empatam. A despolarização é isotrópica e a comparação dessas métricas independe de uma rotação global dos estados.
 
 **OBSERVED.** O teste `test_depolarizing_is_affine` confirma a relação para todos os pares, famílias e `n`, com tolerância de `1e-12`.
 
@@ -99,11 +102,15 @@ Interpretação (DERIVED a partir da contração de Bloch):
 
 ### 3.4 Robustez × capacidade de distinguir endereços
 
-A família mais robusta ao desfasamento (E-lit) é justamente a que distingue menos endereços: 2 raios, isto é, um bit clássico na base Z. E-ratio não colapsa, mas suas margens binárias já são pequenas sem ruído (`T_min` ≈ 0,012 em n=12). **Resistência ao ruído não deve ser lida como capacidade de endereçamento.** Os resultados não indicam vantagem de nenhuma leitura HALE-Q sobre codificações padrão; E-lit coincide com a codificação binária padrão.
+Na orientação testada, E-lit conserva seus dois raios distintos sob desfasamento no eixo Z, mas possui apenas dois estados físicos para `n ≥ 2`. E-ratio não colapsa nesse canal, embora suas margens binárias já sejam pequenas sem ruído (`T_min` ≈ 0,012 em n=12). **Resistência ao ruído não deve ser lida como capacidade de endereçamento.** E-lit coincide, como conjunto de raios, com a codificação binária na base computacional. Não se demonstrou vantagem nas métricas binárias por par e nos dois canais avaliados, nem a superioridade geral de uma família sobre outras codificações.
+
+**DERIVED — dependência da orientação do canal (revisão científica).** O desfasamento em Z preserva apenas a componente longitudinal no limite `p = 1`; a ordenação observada depende da orientação relativa entre estados e eixo de ruído, não somente da família. Como ilustração analítica, girando rigidamente a grade equatorial do plano xy para o plano xz, com projeções `z_k = cos(2πk/n)` (ou com sinal global oposto), apenas os pares `(k,n−k)` com `1 ≤ k < n/2` colapsam completamente: `n/2 − 1`, isto é, 1, 3 e 5 para `n = 4, 8, 12`, contra 6, 28 e 66 na orientação xy. Essa ilustração foi levantada na revisão, não integra as tabelas ou o digest do CI original.
+
+Analogamente E-lit é preservada pelo desfasamento em Z porque vive sobre esse eixo. Sob o canal de inversão de bit `(1 − p/2)ρ + (p/2)XρX` em `p = 1` (mistura equiprovável de identidade e X), os dois raios mapeiam para `I/2` e perdem a distinguibilidade. Uma porta X determinística apenas troca os dois estados e preserva a distinção. Trata-se de um exemplo **DERIVED**, não de campanha adicional. Entre os dois canais testados, apenas a despolarização independe da orientação; uma comparação sob desfasamento é válida quando o eixo físico é fixado e declarado, sem generalização para outras orientações.
 
 ## 4. Validação (OBSERVED, CI)
 
-Testes em `tests/test_hale_q_robustness.py` (CI verde no commit `2595979`, run `48805497787`):
+Testes em `tests/test_hale_q_robustness.py` (CI verde no commit de código `2595979`, [run 48805497787](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/48805497787), e no SHA anterior à revisão documental `84450a380413bbf4236b19f2f2e4917c7646aa6b`, [run 48805881888](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/48805881888)):
 - normalização dos vetores de estado;
 - hermiticidade, traço unitário e positividade de todas as matrizes ruidosas (4 famílias × 3 `n` × 2 canais × 5 `p`);
 - limites dos canais em `p = 0` e `p = 1`;
@@ -114,7 +121,7 @@ Testes em `tests/test_hale_q_robustness.py` (CI verde no commit `2595979`, run `
 - regressão E-repo: amplitudes idênticas a `harmonic_qubit`, com a duplicata `(n/4, 3n/4)` de Q1b;
 - injetividade de E-ratio e da equatorial, e o mínimo analítico de E-ratio sem ruído.
 
-O conjunto `tests/` existente continua passando no mesmo job (1199 passed, 7 skipped). Digest SHA-256 dos resultados: `71339fbbfe729b4796aaf257cbbf82d1cd4b86f9d8191d8d72a025de9fbdb0cd`. Os valores são arredondados a 12 casas antes do hash.
+O conjunto `tests/` existente continua passando no mesmo job (1199 passed, 7 skipped). Digest SHA-256 dos resultados: `71339fbbfe729b4796aaf257cbbf82d1cd4b86f9d8191d8d72a025de9fbdb0cd`. Os valores são arredondados a 12 casas antes do hash. Ambos os runs citados registraram o mesmo digest e a mesma contagem de testes gerais. O segundo revisor (Claude Chat, em sessão distinta da executora) informou recomputação numericamente concordante por implementação própria, sem importar o código da PR; essa conferência assistida por IA não substitui revisão humana ou externa. A presente revisão documental não altera código, testes, tabelas nem digest.
 
 Aritmética: exata (`Fraction`) para a grade de `p`, para `h`, `g` e para toda a família E-lit. As famílias trigonométricas usam float64, com conferência cruzada por autovalores e tolerância de `1e-12`.
 
@@ -124,4 +131,5 @@ Aritmética: exata (`Fraction`) para a grade de `p`, para `h`, `g` e para toda a
 - **NOT_TESTED:** discriminação global de `n` rótulos sob ruído. Apenas métricas binárias por par foram calculadas.
 - **DOCUMENTARY_LIMITATION:** a leitura de `r` e a escolha `D = {1..n}` não são fixadas pelo corpus.
 - **HYPOTHESIS (não avaliada):** a afirmação do whitepaper de que "distinções microtonais finas se perdem mais rapidamente". Sob despolarização a perda relativa é a mesma para todos os pares; diferenças absolutas refletem só a separação inicial.
+- **NOT_TESTED no CI original:** varredura de orientações, canal X, amortecimento de amplitude e média sobre rotações. Os exemplos derivados da §3.4 servem exclusivamente para delimitar a interpretação.
 - Somente canais ideais de um qubit, sem modelo de hardware. Nenhuma alegação de robustez física geral, correção de erros, vantagem quântica, originalidade ou promoção de TRL.
