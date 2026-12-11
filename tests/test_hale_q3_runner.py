@@ -46,13 +46,13 @@ def sandbox(monkeypatch, tmp_path):
     return tmp_path / "hale-q3"
 
 
-def fake_api(monkeypatch, observed, *, tokens=100, stream=None, error=False):
+def fake_api(monkeypatch, observed, *, tokens=100, stream=None):
     def respond(request, **kwargs):
         observed.append(request)
         if request.full_url.endswith("count_tokens"):
             return io.BytesIO(json.dumps({"input_tokens": tokens}).encode())
-        if error:
-            raise HTTPError(request.full_url, 503, "unavailable", {}, None)
+        if isinstance(stream, HTTPError):
+            raise stream
         return sse(stream)
     monkeypatch.setattr(runner, "urlopen", respond)
 
@@ -96,7 +96,8 @@ def test_partial_or_invalid_stream(monkeypatch, sandbox, stream):
 
 def test_http_error_no_retry(monkeypatch, sandbox):
     seen = []
-    fake_api(monkeypatch, seen, error=True)
+    fake_api(monkeypatch, seen, stream=HTTPError(
+        "https://api.anthropic.com/v1/messages", 503, "unavailable", {}, None))
     with pytest.raises(HTTPError):
         runner.run()
     assert len(seen) == 2
