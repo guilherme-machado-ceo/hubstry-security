@@ -12,6 +12,8 @@ import argparse
 import json
 import sys
 import time
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from typing import Any
 
@@ -226,15 +228,31 @@ def main(argv: list[str] | None = None) -> int:
     )
     arguments = parser.parse_args(argv)
 
+    captured_backend_output = StringIO()
     try:
-        result: Any = historical_observations() if arguments.historical else run_current_handshake()
+        if arguments.historical:
+            result: Any = historical_observations()
+        elif arguments.json:
+            with redirect_stdout(captured_backend_output):
+                result = run_current_handshake()
+        else:
+            result = run_current_handshake()
     except RealBackendUnavailable as error:
+        diagnostic = captured_backend_output.getvalue()
+        if diagnostic:
+            print(diagnostic, file=sys.stderr, end="")
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
     except (OSError, ValueError, RuntimeError) as error:
+        diagnostic = captured_backend_output.getvalue()
+        if diagnostic:
+            print(diagnostic, file=sys.stderr, end="")
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
+    diagnostic = captured_backend_output.getvalue()
+    if diagnostic:
+        print(diagnostic, file=sys.stderr, end="")
     if arguments.json:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:
