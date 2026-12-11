@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import os
 import socket
+import subprocess
 import sys
 from pathlib import Path
 
@@ -45,3 +47,24 @@ def test_two_independent_loopback_nodes_authenticate_with_real_mldsa65():
         released.bind((LOOPBACK_ADDRESS, run.port))
     finally:
         released.close()
+
+
+def test_two_node_cli_emits_valid_public_json_with_real_mldsa65():
+    completed = subprocess.run(
+        [sys.executable, "-m", "demo.hsl_auth_v2_two_node", "--json"],
+        cwd=REPOSITORY_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    result = json.loads(completed.stdout)
+    serialized = json.dumps(result).lower()
+    assert result["authenticated"] is True
+    assert result["result"] == "PASS"
+    assert result["algorithm"] == "ML-DSA-65"
+    assert result["transport"] == "tcp-loopback"
+    assert "private_key" not in serialized
+    assert "secret_key" not in serialized
+    assert "seed" not in serialized

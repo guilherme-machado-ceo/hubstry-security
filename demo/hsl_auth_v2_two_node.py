@@ -13,9 +13,10 @@ import socket
 import struct
 import sys
 import time
-from contextlib import closing
+from contextlib import closing, redirect_stdout
 from dataclasses import dataclass
 from enum import Enum
+from io import StringIO
 from pathlib import Path
 from typing import Any
 
@@ -270,7 +271,8 @@ def _responder_node(connection: Any, timeout_seconds: float, fault: FaultPlan) -
     """Run the responder in an independently spawned process."""
     try:
         validate_loopback_address(LOOPBACK_ADDRESS)
-        provider = _new_provider()
+        with redirect_stdout(sys.stderr):
+            provider = _new_provider()
         _, Engine, Challenge, _, Verify, _ = _load_real_components()
         keypair = provider.generate_sig_keypair()
         with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as listener:
@@ -324,7 +326,8 @@ def _initiator_node(connection: Any, configuration: _InitiatorConfiguration) -> 
     fault = configuration.fault
     try:
         validate_loopback_address(LOOPBACK_ADDRESS)
-        provider = _new_provider()
+        with redirect_stdout(sys.stderr):
+            provider = _new_provider()
         _, Engine, _, Response, _, _ = _load_real_components()
         keypair = provider.generate_sig_keypair()
         _send_control(connection, {"status": "identity", "public_key": keypair.public_key})
@@ -531,19 +534,33 @@ def _write_result(result: dict[str, Any], json_output: bool) -> None:
         print("\n".join(f"{key}: {value}" for key, value in result.items()))
 
 
+def _write_backend_diagnostic(captured_output: StringIO) -> None:
+    diagnostic = captured_output.getvalue()
+    if diagnostic:
+        print(diagnostic, file=sys.stderr, end="")
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the two-node demonstration and map failures to nonzero exits."""
     arguments = _parse_arguments(argv)
+    captured_output = StringIO()
     try:
-        result = run_two_node().public_result()
+        if arguments.json:
+            with redirect_stdout(captured_output):
+                result = run_two_node().public_result()
+        else:
+            result = run_two_node().public_result()
     except RealBackendUnavailable as error:
+        _write_backend_diagnostic(captured_output)
         print(f"ERROR: {error}", file=sys.stderr)
         _write_result(_failure_result(error), arguments.json)
         return 2
     except (DemoError, OSError, TimeoutError, ValueError) as error:
+        _write_backend_diagnostic(captured_output)
         print(f"ERROR: {error}", file=sys.stderr)
         _write_result(_failure_result(error), arguments.json)
         return 1
+    _write_backend_diagnostic(captured_output)
     _write_result(result, arguments.json)
     return 0
 
