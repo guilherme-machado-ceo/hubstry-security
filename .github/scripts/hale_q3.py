@@ -94,18 +94,29 @@ class StreamResult:
         self.completed = False
         self.actual_model = None
 
+    def record_start(self, event):
+        self.usage.update(event["message"]["usage"])
+        self.actual_model = event["message"].get("model")
+
+    def record_text(self, event):
+        delta = event["delta"]
+        if delta.get("type") == "text_delta":
+            self.text.append(delta["text"])
+
+    def record_delta(self, event):
+        self.usage.update(event.get("usage", {}))
+        self.stop = event["delta"].get("stop_reason") or self.stop
+
     def consume(self, event):
         kind = event.get("type")
         if kind == "error":
             raise RuntimeError("API stream reported an error.")
         if kind == "message_start":
-            self.usage.update(event["message"]["usage"])
-            self.actual_model = event["message"].get("model")
-        elif kind == "content_block_delta" and event["delta"].get("type") == "text_delta":
-            self.text.append(event["delta"]["text"])
+            self.record_start(event)
+        elif kind == "content_block_delta":
+            self.record_text(event)
         elif kind == "message_delta":
-            self.usage.update(event.get("usage", {}))
-            self.stop = event["delta"].get("stop_reason") or self.stop
+            self.record_delta(event)
         elif kind == "message_stop":
             self.completed = True
 
