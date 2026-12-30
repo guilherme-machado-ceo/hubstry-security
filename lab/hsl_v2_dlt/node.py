@@ -1,5 +1,6 @@
 """Process workers using the unmodified HSL Auth v2 engine."""
 
+from hashlib import sha256
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 import socket
@@ -36,57 +37,71 @@ class Node:
         self.hsl = hsl
         self.timeout = settings["timeout"]
 
-    def accept(self, operation, session, role, start):
+    def accept(self, operation, session, role, start, processed):
         self.events.write("accept", operation, role=role, peer_id=session.peer_id,
-                          session_id_hex=session.session_id.hex(), step_ns=monotonic_ns() - start)
+                          session_id_hex=session.session_id.hex(), step_ns=monotonic_ns() - start,
+                          msg_sha256=sha256(processed).hexdigest())
 
-    def reject(self, operation, error, role):
+    def reject(self, operation, error, role, step):
         self.events.write("reject", operation, role=role, reason=str(error),
-                          exc_class=type(error).__name__)
+                          exc_class=type(error).__name__, step=step)
+
+    def transport_fault(self, operation, error, role, step):
+        self.events.write("frame_error", operation, **fault_record(error, role, step))
 
     def responder(self, stream):
         operation = None
+        step = "receive_challenge"
         try:
             first = receive(stream, self.timeout)
             operation = operation_id(first)
             self.events.frame("rx", operation, first)
+            step = "respond"
             challenge = self.hsl.Challenge.from_bytes(first)
             second = self.engine.respond(challenge).to_bytes()
             self.events.write("admit", operation, role="responder", peer_id=challenge.initiator_id)
             send(stream, second)
             self.events.frame("tx", operation, second)
+            step = "receive_verify"
             third = receive(stream, self.timeout)
             self.events.frame("rx", operation, third)
+            step = "complete"
             start = monotonic_ns()
             session = self.engine.complete(self.hsl.Verify.from_bytes(third))
-            self.accept(operation, session, "responder", start)
+            self.accept(operation, session, "responder", start, third)
         except self.hsl.HSLAuthError as error:
-            self.reject(operation, error, "responder")
+            self.reject(operation, error, "responder", step)
         except (FrameError, OSError) as error:
-            self.events.write("frame_error", operation, exc_class=type(error).__name__)
+            self.transport_fault(operation, error, "responder", step)
 
-    def initiate(self, port):
+    def initiate(self, port, attempt_id=None):
         operation = None
+        step = CallStep("initiate")
         try:
             start = monotonic_ns()
             first = self.engine.initiate("B").to_bytes()
             operation = operation_id(first)
+            self.events.write("attempt", operation, **attempt_fields(attempt_id, first))
             self.events.write("admit", operation, role="initiator", peer_id="B")
-            self._exchange(port, first, operation, start)
+            self._exchange(port, first, operation, start, step)
         except self.hsl.HSLAuthError as error:
-            self.reject(operation, error, "initiator")
+            self.reject(operation, error, "initiator", step.value)
         except (FrameError, OSError) as error:
-            self.events.write("frame_error", operation, exc_class=type(error).__name__)
+            self.transport_fault(operation, error, "initiator", step.value)
 
-    def _exchange(self, port, first, operation, start):
+    def _exchange(self, port, first, operation, start, step):
+        step.value = "connect"
         with socket.create_connection((LOOPBACK, port), self.timeout) as stream:
             send(stream, first)
             self.events.frame("tx", operation, first)
+            step.value = "receive_response"
             second = receive(stream, self.timeout)
             self.events.frame("rx", operation, second)
+            step.value = "finish"
             proof, session = self.engine.finish(self.hsl.Response.from_bytes(second))
-            self.accept(operation, session, "initiator", start)
+            self.accept(operation, session, "initiator", start, second)
             third = proof.to_bytes()
+            step.value = "send_verify"
             send(stream, third)
             self.events.frame("tx", operation, third)
             if stream.recv(1):
@@ -104,22 +119,25 @@ class Node:
 
     def batch(self, settings):
         count = settings["count"]
+        identifiers = list(settings.get("attempt_ids") or [])
         if settings["parallel"]:
-            self._parallel(settings["port"], count)
+            self._parallel(settings["port"], identifiers, count)
         else:
-            for _ in range(count):
-                self.initiate(settings["port"])
+            for index in range(count):
+                attempt_id = identifiers[index] if index < len(identifiers) else None
+                self.initiate(settings["port"], attempt_id)
 
-    def _parallel(self, port, count):
+    def _parallel(self, port, identifiers, count):
         barrier = Barrier(count, timeout=self.timeout)
 
-        def worker():
+        def worker(index):
             barrier.wait()
-            self.initiate(port)
+            attempt_id = identifiers[index] if index < len(identifiers) else None
+            self.initiate(port, attempt_id)
 
         self.events.write("barrier", workers=count)
         with ThreadPoolExecutor(max_workers=count) as pool:
-            list(pool.map(lambda _: worker(), range(count)))
+            list(pool.map(worker, range(count)))
 
 
 def run_client(control, settings):
@@ -139,6 +157,31 @@ def run_responder(control, settings):
     node.occupancy()
     serve(control, settings, node.responder)
     node.occupancy()
+
+
+class CallStep:
+    """Per-call step. Parallel handshakes must not share this object."""
+
+    def __init__(self, value):
+        self.value = value
+
+
+def attempt_fields(attempt_id, payload):
+    """Executor-assigned attempt joined later to the proxy connection by M1 digest."""
+    return {
+        "attempt_id": attempt_id or "not_applicable",
+        "msg_sha256": sha256(payload).hexdigest(),
+        "msg_type": payload[1] if len(payload) > 1 else "not_applicable",
+        "role": "initiator",
+    }
+
+
+def fault_record(error, role, step, node_id=None):
+    """Fields a real emitter must attach to a transport fault. No inferred digest."""
+    fields = {"exc_class": type(error).__name__, "role": role, "step": step}
+    if node_id is not None:
+        fields["node_id"] = node_id
+    return fields
 
 
 def protocol_config(hsl, declared):
