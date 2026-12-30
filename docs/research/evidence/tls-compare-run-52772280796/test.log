@@ -1,0 +1,19 @@
+liboqs-python faulthandler is disabled
+chain 64 [16004, 15827] 5 identical
+chain 1024 [16964, 15827] 5 identical
+chain 16355 [32295, 15827] 5 identical
+chain 16384 [32324, 15827] 5 identical
+leaf 64 [10490, 10313] 5 identical
+leaf 1024 [11450, 10313] 5 identical
+leaf 16355 [26781, 10313] 5 identical
+leaf 16384 [26810, 10313] 5 identical
+rpk 64 [6921, 6742] 5 identical
+rpk 1024 [7881, 6742] 5 identical
+rpk 16355 [23212, 6742] 5 identical
+rpk 16384 [23241, 6742] 5 identical
+hsl 64 [4722, 4548] 4 identical
+hsl 1024 [5682, 4548] 4 identical
+hsl 16355 [21013, 4548] 4 identical
+hsl 16384 [21075, 4548] 4 identical
+.
+1 passed in 0.78s
