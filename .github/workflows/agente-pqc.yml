@@ -29,7 +29,7 @@ env:
   PYTHON_VERSION: "3.12"
   LIBOQS_VERSION: "0.16.0"
   LIBOQS_COMMIT: "5a1a854b0dc9f2141bdc771c555ee60c37950183"
-  LIBOQS_PYTHON_VERSION: "0.16.0"
+  LIBOQS_PYTHON_VERSION: "0.16.0.2"
 
 jobs:
   agente:
@@ -70,7 +70,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" pytest -r requirements-quantum.txt
+          python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" "cryptography==51.0.1" pytest -r requirements-quantum.txt
           echo "LD_LIBRARY_PATH=${OQS_INSTALL_PATH}/lib" >> "$GITHUB_ENV"
 
       - name: Baseline (testes antes do agente)

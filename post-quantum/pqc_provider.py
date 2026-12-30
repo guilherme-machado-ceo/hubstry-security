@@ -254,6 +254,14 @@ class Keypair:
     secret_key: bytes
 
 
+def _require_size(name: str, value: object, expected: int) -> None:
+    """Exact type and size check run before any call into the binding."""
+    if not isinstance(value, bytes):
+        raise TypeError(f"{name} must be bytes")
+    if len(value) != expected:
+        raise ValueError(f"{name} length mismatch")
+
+
 class PQCProvider:
     """Crypto-agile PQC provider (spec v1.2, section 5).
 
@@ -306,8 +314,7 @@ class PQCProvider:
 
     # --- KEM -----------------------------------------------------------
     def encapsulate(self, public_key: bytes) -> tuple[bytes, bytes]:
-        if len(public_key) != self.kem_entry.sizes["public_key"]:
-            raise ValueError("KEM public_key length mismatch")
+        _require_size("KEM public_key", public_key, self.kem_entry.sizes["public_key"])
         return self._kem.encapsulate(public_key)
 
     def decapsulate(self, ciphertext: bytes, secret_key: bytes) -> bytes:
@@ -317,8 +324,8 @@ class PQCProvider:
         session key without protocol authentication / transcript binding
         (spec v1.2, T4). Callers MUST authenticate the transcript.
         """
-        if len(ciphertext) != self.kem_entry.sizes["ciphertext"]:
-            raise ValueError("KEM ciphertext length mismatch")
+        _require_size("KEM ciphertext", ciphertext, self.kem_entry.sizes["ciphertext"])
+        _require_size("KEM secret_key", secret_key, self.kem_entry.sizes["secret_key"])
         return self._kem.decapsulate(ciphertext, secret_key)
 
     # --- KDF / key schedule (G2, frozen composition) --------------------
@@ -349,10 +356,24 @@ class PQCProvider:
             nonce=nonce, protocol_version=self.protocol_version)
 
     def sign_transcript(self, transcript: bytes, secret_key: bytes) -> bytes:
+        _require_size("SIG secret_key", secret_key, self.sig_entry.sizes["secret_key"])
         return self._sig.sign(transcript, secret_key)
 
     def verify_transcript(self, transcript: bytes, signature: bytes,
                           public_key: bytes) -> bool:
+        """Exact sizes are checked here, before the binding is called.
+
+        liboqs-python before 0.16.0.2 zero-padded short inputs
+        (GHSA-w696-4vrr-x6x3); the provider must not rely on the binding
+        for this. A wrong-size public key is a caller error; a wrong-size
+        signature is simply not a valid signature.
+        """
+        _require_size("SIG public_key", public_key, self.sig_entry.sizes["public_key"])
+        # Exact length holds for the active fixed-size schemes (ML-DSA-65,
+        # SLH-DSA-SHA2-128s); a variable-length scheme would need a bound here.
+        if not isinstance(signature, bytes) or \
+                len(signature) != self.sig_entry.sizes["signature"]:
+            return False
         return self._sig.verify(transcript, signature, public_key)
 
     # --- provenance (T0) -------------------------------------------------

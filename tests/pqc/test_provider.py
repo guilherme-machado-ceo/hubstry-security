@@ -340,3 +340,93 @@ def test_size_mismatch_raises_explicit_exception(provider):
             provider._assert_sizes()
     finally:
         provider.kem_entry = original
+
+
+
+# --- exact input sizes before the binding (GHSA-w696-4vrr-x6x3) -----------
+# Each test makes the binding fail loudly if reached, so it passes only
+# because the provider rejected the input first.
+def _block_binding(monkeypatch, provider):
+    def reached(*_a, **_k):
+        raise AssertionError("binding called")
+    for adapter, names in ((provider._kem, ("encapsulate", "decapsulate")),
+                           (provider._sig, ("sign", "verify"))):
+        for name in names:
+            monkeypatch.setattr(adapter, name, reached)
+
+
+def _bad_lengths(good: bytes):
+    # 32 bytes is the ML-DSA seed size named in the advisory; it is skipped
+    # where it equals the real size (an SLH-DSA-SHA2-128s public key).
+    cands = [b"", good[:1], good[:32], good[:-1], good + b"\x00"]
+    return [c for c in cands if len(c) != len(good)]
+
+
+def test_oqs_version_is_native_library(provider):
+    import importlib.metadata as md
+    import oqs
+    meta = provider.backend_metadata()
+    assert meta["oqs_version"] == oqs.oqs_version()
+    assert meta["liboqs_python_version"] == md.version("liboqs-python")
+
+
+@pytest.mark.parametrize("fixture", ["provider", "provider_slh"])
+def test_verify_rejects_wrong_size_public_key(fixture, request, monkeypatch):
+    p = request.getfixturevalue(fixture)
+    kp = p.generate_sig_keypair()
+    sig = p.sign_transcript(b"m", kp.secret_key)
+    _block_binding(monkeypatch, p)
+    for bad in _bad_lengths(kp.public_key):
+        with pytest.raises(ValueError, match="SIG public_key length mismatch"):
+            p.verify_transcript(b"m", sig, bad)
+
+
+@pytest.mark.parametrize("fixture", ["provider", "provider_slh"])
+def test_verify_rejects_wrong_size_signature(fixture, request, monkeypatch):
+    p = request.getfixturevalue(fixture)
+    kp = p.generate_sig_keypair()
+    sig = p.sign_transcript(b"m", kp.secret_key)
+    assert p.verify_transcript(b"m", sig, kp.public_key) is True
+    _block_binding(monkeypatch, p)
+    for bad in _bad_lengths(sig):
+        assert p.verify_transcript(b"m", bad, kp.public_key) is False
+    assert p.verify_transcript(b"m", "x" * len(sig), kp.public_key) is False
+
+
+def test_sign_rejects_wrong_size_secret_key(provider, monkeypatch):
+    kp = provider.generate_sig_keypair()
+    _block_binding(monkeypatch, provider)
+    for bad in _bad_lengths(kp.secret_key):
+        with pytest.raises(ValueError, match="SIG secret_key length mismatch"):
+            provider.sign_transcript(b"m", bad)
+
+
+def test_encapsulate_rejects_wrong_size_public_key(provider, monkeypatch):
+    kp = provider.generate_kem_keypair()
+    _block_binding(monkeypatch, provider)
+    for bad in _bad_lengths(kp.public_key):
+        with pytest.raises(ValueError, match="KEM public_key length mismatch"):
+            provider.encapsulate(bad)
+
+
+def test_decapsulate_rejects_wrong_size_inputs(provider, monkeypatch):
+    kp = provider.generate_kem_keypair()
+    ct, _ = provider.encapsulate(kp.public_key)
+    _block_binding(monkeypatch, provider)
+    for bad in _bad_lengths(ct):
+        with pytest.raises(ValueError, match="KEM ciphertext length mismatch"):
+            provider.decapsulate(bad, kp.secret_key)
+    for bad in _bad_lengths(kp.secret_key):
+        with pytest.raises(ValueError, match="KEM secret_key length mismatch"):
+            provider.decapsulate(ct, bad)
+
+
+def test_non_bytes_inputs_rejected_by_provider(provider, monkeypatch):
+    kp = provider.generate_kem_keypair()
+    _block_binding(monkeypatch, provider)
+    with pytest.raises(TypeError, match="must be bytes"):
+        provider.encapsulate("x" * len(kp.public_key))
+    with pytest.raises(TypeError, match="must be bytes"):
+        provider.encapsulate(bytearray(kp.public_key))
+    with pytest.raises(TypeError, match="must be bytes"):
+        provider.decapsulate(list(range(provider.kem_entry.sizes["ciphertext"])), kp.secret_key)
