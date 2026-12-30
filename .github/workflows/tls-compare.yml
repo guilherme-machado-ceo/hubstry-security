@@ -1,0 +1,59 @@
+name: TLS and HSL wire experiment
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          # Only the SHA-256-checked tarball is cached; binaries are rebuilt
+          # every run so nothing restored from cache runs under sudo.
+          path: .tls-build/openssl-3.5.10.tar.gz
+          key: tls-compare-ubuntu2404-x64-3.5.10-${{ hashFiles('bench/tls_compare/build.sh') }}
+      - name: Build isolated OpenSSL and liboqs
+        run: |
+          mkdir -p results
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r tests_channel/requirements.txt -r tests_channel/requirements-v3.txt
+          .venv/bin/python -m pip check
+          bash bench/tls_compare/build.sh | tee results/build.log
+      - name: Primary (unprivileged TCP)
+        run: |
+          export OQS_INSTALL_PATH="$PWD/.tls-build/oqs"
+          export LD_LIBRARY_PATH="$OQS_INSTALL_PATH/lib"
+          .venv/bin/python -m pytest -q -s bench/tls_compare/test_determinism.py | tee results/test.log
+          .venv/bin/python -m bench.tls_compare.measure results/primary.json
+      - name: Secondary (isolated veth only)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y iproute2 ethtool
+          if ! sudo modprobe sch_netem; then
+            sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+            sudo modprobe sch_netem
+          fi
+          sudo bash bench/tls_compare/netns.sh 10 2>&1 | tee results/network.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: tls-compare-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
