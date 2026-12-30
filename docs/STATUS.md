@@ -10,10 +10,11 @@ This file is the canonical technical status ledger for the public project overvi
 | HSL Auth v1 (PSK-HMAC) | Experimental, implementado e testado |
 | ML-KEM-768, ML-DSA-65, SLH-DSA-SHA2-128s | Provedor experimental na `main`; 19 testes reproduzidos |
 | ML-DSA no handshake HSL | HSL Auth v2 (ML-DSA-65): experimental, implementado e testado (F-01b); análise simbólica com ProVerif, com alcance e consultas inconclusivas na [seção 13 da especificação](specs/hsl-auth-v2-spec.md); sem revisão criptográfica externa |
-| Estabelecimento de chave no handshake HSL | HSL Auth v3: experimental, sem verificação formal e sem revisão externa |
-| CI (integração contínua) | GitHub Actions com três gates independentes: sintaxe, testes gerais e PQC com backend obrigatório |
+| Estabelecimento de chave no handshake HSL | HSL Auth v3 (ML-KEM-768 + X25519, ML-DSA-65): experimental, implementado e testado (176 testes na suíte PQC); sem verificação formal e sem revisão externa |
+| Canal cifrado | HSL Channel v1 (AES-256-GCM sobre TCP, a partir de uma sessão v3): experimental, implementado e testado (818 testes, dos quais 750 vetores do NIST e um de integração real com a v3); sem rotação de chave (limite de 2^20 registros por direção), sem verificação formal e sem revisão externa |
+| CI (integração contínua) | GitHub Actions com três gates obrigatórios: sintaxe, testes gerais e PQC com backend obrigatório (liboqs 0.16.0, liboqs-python 0.16.0.2); o workflow `hsl-channel-v1.yml` roda a suíte do canal e a integração com a v3 |
 | `post-quantum/rho3_bound.py` | Erro de sintaxe corrigido (F-11); módulo continua bloqueado e seus resultados não devem ser citados |
-| Digital Laboratory Twin | Laboratório implementado em `lab/hsl_v2_dlt` para o HSL Auth v2; qualificação parcial (M5b); Gate A pendente, não qualificado ([relatório](research/hsl-v2-dlt-gate-a-2026-12.md)) |
+| Digital Laboratory Twin | Laboratório implementado em `lab/hsl_v2_dlt` para o HSL Auth v2; R01 e R03 do Gate A implementados (veredito INCONCLUSIVE ou NOT TESTED quando falta evidência); executores NEG-01, NEG-02 e GA-05 ainda em esqueleto; campanhas qualification-07 e 08 não executadas; Gate A pendente, não declarado ([relatório](research/hsl-v2-dlt-gate-a-2026-12.md)) |
 | Validação adversarial integrada | Pendente |
 | TRL 4 | Não estabelecido |
 | QPU / CUDA-Q / cuPQC | Trilha de pesquisa separada do gate de segurança |
@@ -30,7 +31,7 @@ This file is the canonical technical status ledger for the public project overvi
 
 ## Escopo atual do provedor PQC e do HSL Auth v1
 
-- O provedor PQC é usado pelo HSL Auth v2 (F-01b), descrito abaixo, e pelo HSL Auth v3, ambos experimentais, e pelos demonstradores e pelo laboratório que executam a v2; nenhum outro fluxo da plataforma o utiliza. Não é uma implementação criptograficamente validada. Ver [`post-quantum/README.md`](../post-quantum/README.md).
+- O provedor PQC confere tipo e tamanho exatos das chaves, assinaturas e textos cifrados antes de chamar o binding (GHSA-w696-4vrr-x6x3). É usado pelo HSL Auth v2 (F-01b), descrito abaixo, e pelo HSL Auth v3, ambos experimentais, e pelos demonstradores e pelo laboratório que executam a v2; nenhum outro fluxo da plataforma o utiliza. Não é uma implementação criptograficamente validada. Ver [`post-quantum/README.md`](../post-quantum/README.md).
 - O HSL Auth v1 corrige, nesta implementação experimental, os achados F-02 a F-09 da auditoria, com 32 testes; os achados H-1, H-5 e H-6 da especificação formal foram corrigidos depois, com 30 testes adicionais (62 no total); não há revisão criptográfica externa. A v1 não usa assinatura pós-quântica e permanece inalterada, como registro. Relatório: [`research/hsl-v1-execution-report-2026-10.md`](research/hsl-v1-execution-report-2026-10.md). O HSL Auth v2 (F-01b) é um protocolo experimental distinto, em que as duas partes se autenticam com assinaturas ML-DSA-65 por meio do provedor PQC, no lugar da PSK, com chaves públicas distribuídas fora de banda. Tem 165 testes com backend obrigatório: 92 na suíte principal, 18 na M1 e 55 na M4. Os tamanhos e tempos foram medidos numa única máquina: 6792 bytes no fio, contra 236 da v1. Há análise simbólica com ProVerif, com alcance e consultas inconclusivas na seção 13 da especificação; não há revisão criptográfica externa. Especificação: [`specs/hsl-auth-v2-spec.md`](specs/hsl-auth-v2-spec.md); relatório: [`research/hsl-v2-f01b-report-2026-12.md`](research/hsl-v2-f01b-report-2026-12.md).
 
 ## Registros históricos preservados
