@@ -102,7 +102,11 @@ def backend_metadata(algorithms: list[str]) -> dict:
         }
     return {
         "liboqs_python_version": _ver("liboqs-python"),
-        "oqs_version": getattr(oqs, "OQS_VERSION", "unknown"),
+        # Version of the loaded liboqs C library, not of the Python binding
+        # (the binding version is liboqs_python_version above). Before
+        # liboqs-python 0.16.0.2 both values coincided at "0.16.0".
+        "oqs_version": oqs.oqs_version() if hasattr(oqs, "oqs_version")
+        else "unknown",
         "python_version": platform.python_version(),
         "platform": platform.platform(),
         "algorithms": per_algo,
