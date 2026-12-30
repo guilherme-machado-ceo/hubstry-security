@@ -15,6 +15,12 @@ def _matching_session(events, initiator):
 
 
 def analyze_scenario(events, spec):
+    if spec.get("correlate"):
+        from .correlation import correlate_attempts
+
+        linked = correlate_attempts(events)
+        if linked["verdict"] != "PASS":
+            return linked
     count = spec["count"]
     result = classify(events, {"accept": {"initiator": count, "responder": count}},
                       valid=valid_process_logs(events))

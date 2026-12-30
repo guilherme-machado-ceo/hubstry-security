@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "status": "preregistered",
+  "observed": false,
+  "evidence": "NOT TESTED",
+  "protocol": {
+    "f0": 440.0,
+    "base": 12,
+    "timestamp_window": 60,
+    "capacity": {
+      "pending_initiator": 128,
+      "pending_initiator_per_peer": 16,
+      "pending_responder": 128,
+      "pending_responder_per_peer": 16,
+      "seen": 512,
+      "seen_per_peer": 64
+    }
+  },
+  "scenarios": [
+    {"id": "POS-01", "initiator": "A", "count": 3, "parallel": false, "timeout": 5, "split_header": false, "expect": "PASS", "clock_probe": 11, "observed": false},
+    {"id": "NEG-01", "initiator": "A", "expect": "PASS", "reject_reason": "response authentication failed", "observed": false},
+    {"id": "NEG-02", "initiator": "A", "expect": "PASS", "reject_reason": "verify authentication failed", "observed": false},
+    {"id": "CAP-02a", "initiator": "A", "count": 4, "parallel": true, "timeout": 5, "split_header": false, "expect": "PASS", "observed": false},
+    {"id": "TIMEOUT-DECLARED", "initiator": "A", "count": 0, "parallel": false, "timeout": 5, "split_header": false, "expect": "PASS", "observed": false, "intentional_timeout": {"node_id": "B", "role": "responder", "step": "receive_verify"}}
+  ],
+  "separate": ["GA-05"],
+  "not_tested_real": ["NEG-01", "NEG-02", "GA-05", "TIMEOUT-DECLARED", "qualification-07", "qualification-08"]
+}

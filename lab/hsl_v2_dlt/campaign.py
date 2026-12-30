@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import json
 import multiprocessing
 import os
+from threading import Lock
 from pathlib import Path
 import platform
 import shutil
@@ -21,6 +22,8 @@ from .proxy import run_proxy
 
 IDENTITIES = ("A", "B", "C")
 PROCESS_WAIT = 20
+_attempt_serial = 0
+_attempt_lock = Lock()
 
 
 def _receive(channel):
@@ -70,11 +73,22 @@ def _start_scenario(stack, spec, directory):
     return port, (responder, server), (proxy, relay), clients
 
 
+def assign_attempt_ids(scenario_id, count):
+    """Assign one fresh identifier per attempt. The engine replay key is not involved."""
+    global _attempt_serial
+    with _attempt_lock:
+        start = _attempt_serial
+        _attempt_serial += count
+    return [f"{scenario_id}-{start + index}" for index in range(count)]
+
+
 def _dispatch(clients, spec, port):
+    identifiers = assign_attempt_ids(spec["id"], spec["count"])
     for actor, (channel, _) in zip(("A", "C"), clients):
         enabled = actor == spec["initiator"]
         channel.send({"count": spec["count"] if enabled else 0, "port": port,
-                      "parallel": spec["parallel"] and enabled})
+                      "parallel": spec["parallel"] and enabled,
+                      "attempt_ids": identifiers if enabled else []})
     for channel, _ in clients:
         if _receive(channel) != "complete":
             raise RuntimeError("client did not complete")
