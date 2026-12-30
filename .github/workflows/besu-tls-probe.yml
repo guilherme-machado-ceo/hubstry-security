@@ -1,0 +1,38 @@
+name: Besu JSON-RPC TLS probe
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          # Only the SHA-256-checked tarball is cached; OpenSSL is rebuilt every run.
+          path: .tls-build/openssl-3.5.10.tar.gz
+          key: tls-compare-ubuntu2404-x64-3.5.10-${{ hashFiles('bench/tls_compare/build.sh') }}
+      - name: Build OpenSSL 3.5 client
+        run: |
+          mkdir -p results
+          bash bench/tls_compare/build.sh ssl | tee results/build.log
+      - name: Probe Besu and an OpenSSL proxy
+        run: bash bench/besu_tls/probe.sh results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: besu-tls-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
