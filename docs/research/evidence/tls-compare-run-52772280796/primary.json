@@ -1,0 +1,2888 @@
+{
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "liboqs": "0.16.0",
+  "binding": "0.16.0.2",
+  "cryptography": "51.0.1",
+  "credentials": {
+    "root": "bcf7d1748390bc043ba76866cab94944c2d8df170ffb7dda9343e8a5a4702f1f",
+    "issuer": "28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+    "client": "0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+    "client.spki": "47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8",
+    "server": "1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+    "server.spki": "2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9"
+  },
+  "rows": [
+    {
+      "mode": "chain",
+      "size": 64,
+      "blocks": {
+        "handshake": [
+          15894,
+          15803
+        ],
+        "data": [
+          86,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        16004,
+        15827
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          14523
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          14609
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            86
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 86",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          11,
+          11,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "total": 25,
+        "payload_total": 31831,
+        "block_totals": {
+          "handshake": 31697,
+          "data": 86,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          11,
+          10
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "chain",
+      "size": 1024,
+      "blocks": {
+        "handshake": [
+          15894,
+          15803
+        ],
+        "data": [
+          1046,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        16964,
+        15827
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          14523
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          15569
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            1046
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 1046",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          11,
+          11,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "total": 25,
+        "payload_total": 32791,
+        "block_totals": {
+          "handshake": 31697,
+          "data": 1046,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          11,
+          10
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "chain",
+      "size": 16355,
+      "blocks": {
+        "handshake": [
+          15894,
+          15803
+        ],
+        "data": [
+          16377,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        32295,
+        15827
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          14523
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          30900
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            16377
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 16377",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          11,
+          22,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "total": 36,
+        "payload_total": 48122,
+        "block_totals": {
+          "handshake": 31697,
+          "data": 16377,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          11,
+          10
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "chain",
+      "size": 16384,
+      "blocks": {
+        "handshake": [
+          15894,
+          15803
+        ],
+        "data": [
+          16406,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        32324,
+        15827
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          14523
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          15803
+        ],
+        [
+          0,
+          30929
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            16406
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            11104
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 16406",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 11104",
+          "message 11 11082",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          11,
+          22,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "total": 36,
+        "payload_total": 48151,
+        "block_totals": {
+          "handshake": 31697,
+          "data": 16406,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          11,
+          10
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "leaf",
+      "size": 64,
+      "blocks": {
+        "handshake": [
+          10380,
+          10289
+        ],
+        "data": [
+          86,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        10490,
+        10313
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          9009
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          9095
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            86
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 86",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          8,
+          7,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "total": 18,
+        "payload_total": 20803,
+        "block_totals": {
+          "handshake": 20669,
+          "data": 86,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          8,
+          7
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "leaf",
+      "size": 1024,
+      "blocks": {
+        "handshake": [
+          10380,
+          10289
+        ],
+        "data": [
+          1046,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        11450,
+        10313
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          9009
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          10055
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            1046
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 1046",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          8,
+          7,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "total": 18,
+        "payload_total": 21763,
+        "block_totals": {
+          "handshake": 20669,
+          "data": 1046,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          8,
+          7
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "leaf",
+      "size": 16355,
+      "blocks": {
+        "handshake": [
+          10380,
+          10289
+        ],
+        "data": [
+          16377,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        26781,
+        10313
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          9009
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          25386
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            16377
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 16377",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          8,
+          18,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "total": 29,
+        "payload_total": 37094,
+        "block_totals": {
+          "handshake": 20669,
+          "data": 16377,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          8,
+          7
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "leaf",
+      "size": 16384,
+      "blocks": {
+        "handshake": [
+          10380,
+          10289
+        ],
+        "data": [
+          16406,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        26810,
+        10313
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          9009
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1371
+        ],
+        [
+          1,
+          10289
+        ],
+        [
+          0,
+          25415
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1371
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            16406
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            28
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            5590
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1371",
+          "message 1 1366",
+          "record handshake 20 6",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 16406",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 28",
+          "message 8 6",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 5590",
+          "message 11 5568",
+          "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          8,
+          18,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "total": 29,
+        "payload_total": 37123,
+        "block_totals": {
+          "handshake": 20669,
+          "data": 16406,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          8,
+          7
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "rpk",
+      "size": 64,
+      "blocks": {
+        "handshake": [
+          6811,
+          6718
+        ],
+        "data": [
+          86,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        6921,
+        6742
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          5428
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          5514
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1383
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            86
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            38
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1383",
+          "message 1 1378",
+          "record handshake 20 6",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 86",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 38",
+          "message 8 16",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          5,
+          4,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "total": 12,
+        "payload_total": 13663,
+        "block_totals": {
+          "handshake": 13529,
+          "data": 86,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          5,
+          4
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "rpk",
+      "size": 1024,
+      "blocks": {
+        "handshake": [
+          6811,
+          6718
+        ],
+        "data": [
+          1046,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        7881,
+        6742
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          5428
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          6474
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1383
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            1046
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            38
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1383",
+          "message 1 1378",
+          "record handshake 20 6",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 1046",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 38",
+          "message 8 16",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          5,
+          5,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "total": 13,
+        "payload_total": 14623,
+        "block_totals": {
+          "handshake": 13529,
+          "data": 1046,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          5,
+          4
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "rpk",
+      "size": 16355,
+      "blocks": {
+        "handshake": [
+          6811,
+          6718
+        ],
+        "data": [
+          16377,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        23212,
+        6742
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          5428
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          21805
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1383
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            16377
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            38
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1383",
+          "message 1 1378",
+          "record handshake 20 6",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 16377",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 38",
+          "message 8 16",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          5,
+          15,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "total": 23,
+        "payload_total": 29954,
+        "block_totals": {
+          "handshake": 13529,
+          "data": 16377,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          5,
+          4
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "rpk",
+      "size": 16384,
+      "blocks": {
+        "handshake": [
+          6811,
+          6718
+        ],
+        "data": [
+          16406,
+          0
+        ],
+        "close": [
+          24,
+          24
+        ]
+      },
+      "totals": [
+        23241,
+        6742
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          5428
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1383
+        ],
+        [
+          1,
+          6718
+        ],
+        [
+          0,
+          21834
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1383
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "data",
+            16406
+          ],
+          [
+            "close",
+            24
+          ]
+        ],
+        [
+          [
+            "handshake",
+            1215
+          ],
+          [
+            "handshake",
+            6
+          ],
+          [
+            "handshake",
+            38
+          ],
+          [
+            "handshake",
+            37
+          ],
+          [
+            "handshake",
+            2009
+          ],
+          [
+            "handshake",
+            3339
+          ],
+          [
+            "handshake",
+            74
+          ],
+          [
+            "close",
+            24
+          ]
+        ]
+      ],
+      "hrr": 0,
+      "first_share": [
+        "11ec",
+        1216
+      ],
+      "openssl": [
+        [
+          "record handshake 22 1383",
+          "message 1 1378",
+          "record handshake 20 6",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record data 23 16406",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ],
+        [
+          "record handshake 22 1215",
+          "message 2 1210",
+          "record handshake 20 6",
+          "record handshake 23 38",
+          "message 8 16",
+          "record handshake 23 37",
+          "message 13 15",
+          "record handshake 23 2009",
+          "message 11 1987",
+          "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9",
+          "record handshake 23 3339",
+          "message 15 3317",
+          "signature 0905 3309",
+          "record handshake 23 74",
+          "message 20 52",
+          "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768",
+          "record close 23 24",
+          "close_notify",
+          "complete"
+        ]
+      ],
+      "derived": {
+        "segments": [
+          1,
+          5,
+          15,
+          1,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "total": 23,
+        "payload_total": 29983,
+        "block_totals": {
+          "handshake": 13529,
+          "data": 16406,
+          "close": 48
+        },
+        "handshake_segments": [
+          1,
+          5,
+          4
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 22
+      }
+    },
+    {
+      "mode": "hsl",
+      "size": 64,
+      "blocks": {
+        "handshake": [
+          4625,
+          4515
+        ],
+        "data": [
+          97,
+          0
+        ],
+        "close": [
+          0,
+          33
+        ]
+      },
+      "totals": [
+        4722,
+        4548
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          3347
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          3444
+        ],
+        [
+          1,
+          33
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1278
+          ],
+          [
+            "handshake",
+            3347
+          ],
+          [
+            "data",
+            97
+          ]
+        ],
+        [
+          [
+            "handshake",
+            4515
+          ],
+          [
+            "close",
+            33
+          ]
+        ]
+      ],
+      "hrr": null,
+      "first_share": null,
+      "openssl": null,
+      "derived": {
+        "segments": [
+          1,
+          4,
+          3,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "total": 9,
+        "payload_total": 9270,
+        "block_totals": {
+          "handshake": 9140,
+          "data": 97,
+          "close": 33
+        },
+        "handshake_segments": [
+          1,
+          4,
+          3
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 33
+      }
+    },
+    {
+      "mode": "hsl",
+      "size": 1024,
+      "blocks": {
+        "handshake": [
+          4625,
+          4515
+        ],
+        "data": [
+          1057,
+          0
+        ],
+        "close": [
+          0,
+          33
+        ]
+      },
+      "totals": [
+        5682,
+        4548
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          3347
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          4404
+        ],
+        [
+          1,
+          33
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1278
+          ],
+          [
+            "handshake",
+            3347
+          ],
+          [
+            "data",
+            1057
+          ]
+        ],
+        [
+          [
+            "handshake",
+            4515
+          ],
+          [
+            "close",
+            33
+          ]
+        ]
+      ],
+      "hrr": null,
+      "first_share": null,
+      "openssl": null,
+      "derived": {
+        "segments": [
+          1,
+          4,
+          4,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "total": 10,
+        "payload_total": 10230,
+        "block_totals": {
+          "handshake": 9140,
+          "data": 1057,
+          "close": 33
+        },
+        "handshake_segments": [
+          1,
+          4,
+          3
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 33
+      }
+    },
+    {
+      "mode": "hsl",
+      "size": 16355,
+      "blocks": {
+        "handshake": [
+          4625,
+          4515
+        ],
+        "data": [
+          16388,
+          0
+        ],
+        "close": [
+          0,
+          33
+        ]
+      },
+      "totals": [
+        21013,
+        4548
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          3347
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          19735
+        ],
+        [
+          1,
+          33
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1278
+          ],
+          [
+            "handshake",
+            3347
+          ],
+          [
+            "data",
+            16388
+          ]
+        ],
+        [
+          [
+            "handshake",
+            4515
+          ],
+          [
+            "close",
+            33
+          ]
+        ]
+      ],
+      "hrr": null,
+      "first_share": null,
+      "openssl": null,
+      "derived": {
+        "segments": [
+          1,
+          4,
+          14,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "total": 20,
+        "payload_total": 25561,
+        "block_totals": {
+          "handshake": 9140,
+          "data": 16388,
+          "close": 33
+        },
+        "handshake_segments": [
+          1,
+          4,
+          3
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 33
+      }
+    },
+    {
+      "mode": "hsl",
+      "size": 16384,
+      "blocks": {
+        "handshake": [
+          4625,
+          4515
+        ],
+        "data": [
+          16450,
+          0
+        ],
+        "close": [
+          0,
+          33
+        ]
+      },
+      "totals": [
+        21075,
+        4548
+      ],
+      "handshake_flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          3347
+        ]
+      ],
+      "flights": [
+        [
+          0,
+          1278
+        ],
+        [
+          1,
+          4515
+        ],
+        [
+          0,
+          19797
+        ],
+        [
+          1,
+          33
+        ]
+      ],
+      "records": [
+        [
+          [
+            "handshake",
+            1278
+          ],
+          [
+            "handshake",
+            3347
+          ],
+          [
+            "data",
+            16388
+          ],
+          [
+            "data",
+            62
+          ]
+        ],
+        [
+          [
+            "handshake",
+            4515
+          ],
+          [
+            "close",
+            33
+          ]
+        ]
+      ],
+      "hrr": null,
+      "first_share": null,
+      "openssl": null,
+      "derived": {
+        "segments": [
+          1,
+          4,
+          14,
+          1
+        ],
+        "fits_iw10": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "total": 20,
+        "payload_total": 25623,
+        "block_totals": {
+          "handshake": 9140,
+          "data": 16450,
+          "close": 33
+        },
+        "handshake_segments": [
+          1,
+          4,
+          3
+        ],
+        "initiator_rtt": 1.0,
+        "responder_rtt": 1.5,
+        "excess": 66
+      }
+    }
+  ]
+}

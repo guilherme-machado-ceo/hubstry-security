@@ -1,0 +1,92 @@
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+3: wireI@if2: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc netem state LOWERLAYERDOWN mode DEFAULT group default qlen 1000\    link/ether 4a:a1:ea:8f:0a:83 brd ff:ff:ff:ff:ff:ff link-netns tls-r-15221
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+2: wireR@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc netem state UP mode DEFAULT group default qlen 1000\    link/ether 06:8a:65:c1:3f:67 brd ff:ff:ff:ff:ff:ff link-netns tls-i-15221
+qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms
+qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms
+liboqs-python faulthandler is disabled
+Warning: Not using -key or -newkey for signing since -CA option is given
+Warning: Not using -key or -newkey for signing since -CA option is given
+Warning: Not using -key or -newkey for signing since -CA option is given
+SECONDARY 0 {'mode': 'chain', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 227.3500195, 'mad_ms': 0.11591950000000395}
+SECONDARY 0 {'mode': 'leaf', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.38388, 'mad_ms': 0.4584184999999934}
+SECONDARY 0 {'mode': 'rpk', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.626545, 'mad_ms': 0.29234049999999456}
+SECONDARY 0 {'mode': 'hsl', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 102.672447, 'mad_ms': 0.14492249999999984}
+SECONDARY 0 {'mode': 'chain', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 227.26449250000002, 'mad_ms': 0.04423199999997962}
+SECONDARY 0 {'mode': 'leaf', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 128.879709, 'mad_ms': 0.4571889999999996}
+SECONDARY 0 {'mode': 'rpk', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 129.5042605, 'mad_ms': 0.45404299999998443}
+SECONDARY 0 {'mode': 'hsl', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 102.6106715, 'mad_ms': 0.1659594999999925}
+SECONDARY 0 {'mode': 'chain', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 227.2857735, 'mad_ms': 0.05243150000001151}
+SECONDARY 0 {'mode': 'leaf', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 179.529835, 'mad_ms': 0.9884185000000087}
+SECONDARY 0 {'mode': 'rpk', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 180.3270705, 'mad_ms': 0.697046499999999}
+SECONDARY 0 {'mode': 'hsl', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 152.3980965, 'mad_ms': 0.0984084999999908}
+SECONDARY 0 {'mode': 'chain', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 227.2969405, 'mad_ms': 0.05116350000000125}
+SECONDARY 0 {'mode': 'leaf', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.522112, 'mad_ms': 0.7014999999999816}
+SECONDARY 0 {'mode': 'rpk', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.052196, 'mad_ms': 0.5280169999999913}
+SECONDARY 0 {'mode': 'hsl', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 152.3314525, 'mad_ms': 0.0751885000000101}
+qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms
+ Sent 3137800 bytes 4057 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms
+ Sent 1667680 bytes 2562 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 1%
+qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 1%
+liboqs-python faulthandler is disabled
+Warning: Not using -key or -newkey for signing since -CA option is given
+Warning: Not using -key or -newkey for signing since -CA option is given
+Warning: Not using -key or -newkey for signing since -CA option is given
+SECONDARY 1 {'mode': 'chain', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 227.362189, 'mad_ms': 0.09900850000001071}
+SECONDARY 1 {'mode': 'leaf', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.72851500000002, 'mad_ms': 0.9765830000000051}
+SECONDARY 1 {'mode': 'rpk', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 130.551848, 'mad_ms': 0.5298925000000025}
+SECONDARY 1 {'mode': 'hsl', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 102.69357249999999, 'mad_ms': 0.19653350000001524}
+SECONDARY 1 {'mode': 'chain', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 227.3082795, 'mad_ms': 0.2777889999999985}
+SECONDARY 1 {'mode': 'leaf', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 129.53315, 'mad_ms': 0.5212865000000022}
+SECONDARY 1 {'mode': 'rpk', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 131.0779305, 'mad_ms': 0.7424680000000166}
+SECONDARY 1 {'mode': 'hsl', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 102.6632865, 'mad_ms': 0.155863999999994}
+SECONDARY 1 {'mode': 'chain', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 227.420661, 'mad_ms': 0.17367649999999912}
+SECONDARY 1 {'mode': 'leaf', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 180.2752215, 'mad_ms': 1.7007944999999864}
+SECONDARY 1 {'mode': 'rpk', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 179.078463, 'mad_ms': 0.332059000000001}
+SECONDARY 1 {'mode': 'hsl', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 152.363087, 'mad_ms': 0.17965699999999174}
+SECONDARY 1 {'mode': 'chain', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 227.34567349999998, 'mad_ms': 0.05177949999998077}
+SECONDARY 1 {'mode': 'leaf', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 180.924632, 'mad_ms': 1.7823680000000053}
+SECONDARY 1 {'mode': 'rpk', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.643511, 'mad_ms': 0.9923899999999861}
+SECONDARY 1 {'mode': 'hsl', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 152.4710945, 'mad_ms': 0.22896149999999693}
+qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 1%
+ Sent 6275224 bytes 8101 pkt (dropped 36, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 1%
+ Sent 3338808 bytes 5168 pkt (dropped 25, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 5%
+qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 5%
+liboqs-python faulthandler is disabled
+Warning: Not using -key or -newkey for signing since -CA option is given
+Warning: Not using -key or -newkey for signing since -CA option is given
+Warning: Not using -key or -newkey for signing since -CA option is given
+SECONDARY 5 {'mode': 'chain', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 227.337651, 'mad_ms': 0.061334999999999695}
+SECONDARY 5 {'mode': 'leaf', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.542686, 'mad_ms': 0.6632595000000094}
+SECONDARY 5 {'mode': 'rpk', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 130.62179600000002, 'mad_ms': 1.5967205000000178}
+SECONDARY 5 {'mode': 'hsl', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 102.712639, 'mad_ms': 0.3698684999999955}
+SECONDARY 5 {'mode': 'chain', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 227.2926005, 'mad_ms': 0.19264249999999095}
+SECONDARY 5 {'mode': 'leaf', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 153.9977925, 'mad_ms': 25.7028035}
+SECONDARY 5 {'mode': 'rpk', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 131.9529215, 'mad_ms': 2.8078634999999963}
+SECONDARY 5 {'mode': 'hsl', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 102.660394, 'mad_ms': 0.18662199999999984}
+SECONDARY 5 {'mode': 'chain', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 278.1199575, 'mad_ms': 8.073566499999998}
+SECONDARY 5 {'mode': 'leaf', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 179.8837535, 'mad_ms': 1.4830230000000029}
+SECONDARY 5 {'mode': 'rpk', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 254.688852, 'mad_ms': 74.115518}
+SECONDARY 5 {'mode': 'hsl', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 152.5713495, 'mad_ms': 0.3255499999999927}
+SECONDARY 5 {'mode': 'chain', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 277.1136695, 'mad_ms': 17.80777049999999}
+SECONDARY 5 {'mode': 'leaf', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.60265850000002, 'mad_ms': 0.7265845000000013}
+SECONDARY 5 {'mode': 'rpk', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 229.8771685, 'mad_ms': 48.75391850000001}
+SECONDARY 5 {'mode': 'hsl', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 152.6164165, 'mad_ms': 0.48375750000001005}
+qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 5%
+ Sent 9414538 bytes 12126 pkt (dropped 185, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 5%
+ Sent 5016565 bytes 7832 pkt (dropped 141, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

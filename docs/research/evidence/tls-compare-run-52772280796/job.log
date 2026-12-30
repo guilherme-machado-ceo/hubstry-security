@@ -1,0 +1,1055 @@
+﻿2026-12-30T14:40:41.7190597Z Current runner version: '2.338.2'
+2026-12-30T14:40:41.7214474Z ##[group]Runner Image Provisioner
+2026-12-30T14:40:41.7215398Z Hosted Compute Agent
+2026-12-30T14:40:41.7215999Z Version: 20261111.635
+2026-12-30T14:40:41.7216954Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-30T14:40:41.7217703Z Build Date: 2026-11-11T01:49:01Z
+2026-12-30T14:40:41.7218438Z Worker ID: {06a2b84d-d247-444d-aeda-2ef7ff9c7d87}
+2026-12-30T14:40:41.7219183Z Region: southcentralus
+2026-12-30T14:40:41.7219802Z Cloud: Azure
+2026-12-30T14:40:41.7220384Z ##[endgroup]
+2026-12-30T14:40:41.7221842Z ##[group]Operating System
+2026-12-30T14:40:41.7222575Z Ubuntu
+2026-12-30T14:40:41.7223116Z 24.04.5
+2026-12-30T14:40:41.7223658Z LTS
+2026-12-30T14:40:41.7224256Z ##[endgroup]
+2026-12-30T14:40:41.7224812Z ##[group]Runner Image
+2026-12-30T14:40:41.7225397Z Image: ubuntu-24.04
+2026-12-30T14:40:41.7226019Z Version: 20261129.29.1
+2026-12-30T14:40:41.7227624Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-30T14:40:41.7229343Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-30T14:40:41.7230304Z ##[endgroup]
+2026-12-30T14:40:41.7231518Z ##[group]GITHUB_TOKEN Permissions
+2026-12-30T14:40:41.7233825Z Contents: read
+2026-12-30T14:40:41.7234597Z Metadata: read
+2026-12-30T14:40:41.7235160Z ##[endgroup]
+2026-12-30T14:40:41.7237848Z Secret source: Actions
+2026-12-30T14:40:41.7238813Z Cache mode: write
+2026-12-30T14:40:41.7239583Z Prepare workflow directory
+2026-12-30T14:40:41.7696898Z Prepare all required actions
+2026-12-30T14:40:41.7750310Z Getting action download info
+2026-12-30T14:40:42.1670142Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-30T14:40:42.3179730Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-30T14:40:42.3977832Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-30T14:40:42.4950007Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-30T14:40:42.7181372Z Complete job name: compare
+2026-12-30T14:40:42.8093934Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-30T14:40:42.8095052Z with:
+2026-12-30T14:40:42.8095505Z   persist-credentials: false
+2026-12-30T14:40:42.8096120Z   repository: guilherme-machado-ceo/hubstry-security
+2026-12-30T14:40:42.8100337Z   token: ***
+2026-12-30T14:40:42.8100770Z   ssh-strict: true
+2026-12-30T14:40:42.8101201Z   ssh-user: git
+2026-12-30T14:40:42.8101621Z   clean: true
+2026-12-30T14:40:42.8102064Z   sparse-checkout-cone-mode: true
+2026-12-30T14:40:42.8102591Z   fetch-depth: 1
+2026-12-30T14:40:42.8103011Z   fetch-tags: false
+2026-12-30T14:40:42.8103448Z   show-progress: true
+2026-12-30T14:40:42.8103926Z   lfs: false
+2026-12-30T14:40:42.8104337Z   submodules: false
+2026-12-30T14:40:42.8104795Z   set-safe-directory: true
+2026-12-30T14:40:42.8105292Z   allow-unsafe-pr-checkout: false
+2026-12-30T14:40:42.8106085Z ##[endgroup]
+2026-12-30T14:40:43.0820104Z Syncing repository: guilherme-machado-ceo/hubstry-security
+2026-12-30T14:40:43.0823051Z ##[group]Getting Git version info
+2026-12-30T14:40:43.0824086Z Working directory is '/home/runner/work/hubstry-security/hubstry-security'
+2026-12-30T14:40:43.0832856Z [command]/usr/bin/git version
+2026-12-30T14:40:43.0956883Z git version 2.56.1
+2026-12-30T14:40:43.0980635Z ##[endgroup]
+2026-12-30T14:40:43.0992436Z Temporarily overriding HOME='/home/runner/work/_temp/5fda355b-2e3c-4dd1-b86e-fdea11240fce' before making global git config changes
+2026-12-30T14:40:43.0995840Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T14:40:43.1001054Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hubstry-security/hubstry-security
+2026-12-30T14:40:43.1052493Z Deleting the contents of '/home/runner/work/hubstry-security/hubstry-security'
+2026-12-30T14:40:43.1056134Z ##[group]Determining repository object format
+2026-12-30T14:40:43.1058688Z ##[endgroup]
+2026-12-30T14:40:43.1060506Z ##[group]Initializing the repository
+2026-12-30T14:40:43.1062908Z [command]/usr/bin/git init /home/runner/work/hubstry-security/hubstry-security
+2026-12-30T14:40:43.1214675Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-30T14:40:43.1217278Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-30T14:40:43.1219265Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-30T14:40:43.1221467Z hint: call:
+2026-12-30T14:40:43.1222387Z hint:
+2026-12-30T14:40:43.1223629Z hint: 	git config --global init.defaultBranch <name>
+2026-12-30T14:40:43.1225330Z hint:
+2026-12-30T14:40:43.1227135Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-30T14:40:43.1230095Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-30T14:40:43.1232317Z hint:
+2026-12-30T14:40:43.1233336Z hint: 	git branch -m <name>
+2026-12-30T14:40:43.1234594Z hint:
+2026-12-30T14:40:43.1236355Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-30T14:40:43.1239909Z Initialized empty Git repository in /home/runner/work/hubstry-security/hubstry-security/.git/
+2026-12-30T14:40:43.1245583Z [command]/usr/bin/git remote add origin https://github.com/guilherme-machado-ceo/hubstry-security
+2026-12-30T14:40:43.1307058Z ##[endgroup]
+2026-12-30T14:40:43.1308885Z ##[group]Disabling automatic garbage collection
+2026-12-30T14:40:43.1310855Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-30T14:40:43.1369976Z ##[endgroup]
+2026-12-30T14:40:43.1372186Z ##[group]Setting up auth
+2026-12-30T14:40:43.1372992Z Removing SSH command configuration
+2026-12-30T14:40:43.1374715Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T14:40:43.1415646Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T14:40:43.1842385Z Removing HTTP extra header
+2026-12-30T14:40:43.1849151Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T14:40:43.1899221Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T14:40:43.2163902Z Removing includeIf entries pointing to credentials config files
+2026-12-30T14:40:43.2170080Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T14:40:43.2216371Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T14:40:43.2467629Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-30T14:40:43.2525495Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git.path /home/runner/work/_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:43.2569960Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:43.2621416Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:43.2668343Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:43.2709071Z ##[endgroup]
+2026-12-30T14:40:43.2710115Z ##[group]Fetching the repository
+2026-12-30T14:40:43.2718713Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5b5f26f4fa2618c96880507abf8dea71d6bb1c76:refs/remotes/origin/main
+2026-12-30T14:40:43.8482406Z From https://github.com/guilherme-machado-ceo/hubstry-security
+2026-12-30T14:40:43.8484249Z  * [new ref]         5b5f26f4fa2618c96880507abf8dea71d6bb1c76 -> origin/main
+2026-12-30T14:40:43.8492527Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-30T14:40:43.8537740Z   origin/main
+2026-12-30T14:40:43.8547745Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-30T14:40:43.8584123Z 5b5f26f4fa2618c96880507abf8dea71d6bb1c76
+2026-12-30T14:40:43.8591264Z ##[endgroup]
+2026-12-30T14:40:43.8592827Z ##[group]Determining the checkout info
+2026-12-30T14:40:43.8594769Z ##[endgroup]
+2026-12-30T14:40:43.8596289Z [command]/usr/bin/git sparse-checkout disable
+2026-12-30T14:40:43.8664410Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-30T14:40:43.8708362Z ##[group]Checking out the ref
+2026-12-30T14:40:43.8713340Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-30T14:40:43.9095865Z Switched to a new branch 'main'
+2026-12-30T14:40:43.9118628Z branch 'main' set up to track 'origin/main'.
+2026-12-30T14:40:43.9125553Z ##[endgroup]
+2026-12-30T14:40:43.9181200Z [command]/usr/bin/git log -1 --format=%H
+2026-12-30T14:40:43.9219664Z 5b5f26f4fa2618c96880507abf8dea71d6bb1c76
+2026-12-30T14:40:43.9231193Z ##[group]Removing auth
+2026-12-30T14:40:43.9233243Z Removing SSH command configuration
+2026-12-30T14:40:43.9236377Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T14:40:43.9283282Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T14:40:43.9533303Z Removing HTTP extra header
+2026-12-30T14:40:43.9537258Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T14:40:43.9584739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T14:40:43.9829877Z Removing includeIf entries pointing to credentials config files
+2026-12-30T14:40:43.9914325Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T14:40:43.9918639Z includeif.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git.path
+2026-12-30T14:40:43.9922946Z includeif.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git/worktrees/*.path
+2026-12-30T14:40:43.9926807Z includeif.gitdir:/github/workspace/.git.path
+2026-12-30T14:40:43.9929517Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T14:40:43.9936307Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git.path
+2026-12-30T14:40:43.9940712Z /home/runner/work/_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:43.9946906Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4040ca3e\-920b\-4d37\-8166\-dd2f6139c73f\.config
+2026-12-30T14:40:43.9988750Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git/worktrees/*.path
+2026-12-30T14:40:44.0023086Z /home/runner/work/_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:44.0034466Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hubstry-security/hubstry-security/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4040ca3e\-920b\-4d37\-8166\-dd2f6139c73f\.config
+2026-12-30T14:40:44.0080774Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-30T14:40:44.0116356Z /github/runner_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:44.0125387Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4040ca3e\-920b\-4d37\-8166\-dd2f6139c73f\.config
+2026-12-30T14:40:44.0168978Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-30T14:40:44.0203216Z /github/runner_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config
+2026-12-30T14:40:44.0212138Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4040ca3e\-920b\-4d37\-8166\-dd2f6139c73f\.config
+2026-12-30T14:40:44.0258428Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T14:40:44.0498201Z Removing credentials config '/home/runner/work/_temp/git-credentials-4040ca3e-920b-4d37-8166-dd2f6139c73f.config'
+2026-12-30T14:40:44.0507467Z ##[endgroup]
+2026-12-30T14:40:44.0884001Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-30T14:40:44.0885637Z with:
+2026-12-30T14:40:44.0886481Z   python-version: 3.12
+2026-12-30T14:40:44.0887607Z   architecture: x64
+2026-12-30T14:40:44.0888521Z   check-latest: false
+2026-12-30T14:40:44.0898016Z   token: ***
+2026-12-30T14:40:44.0899332Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-30T14:40:44.0900912Z   update-environment: true
+2026-12-30T14:40:44.0901948Z   allow-prereleases: false
+2026-12-30T14:40:44.0902960Z   freethreaded: false
+2026-12-30T14:40:44.0903890Z ##[endgroup]
+2026-12-30T14:40:44.2094901Z ##[group]Installed versions
+2026-12-30T14:40:44.2173100Z Successfully set up CPython (3.12.16)
+2026-12-30T14:40:44.2175519Z ##[endgroup]
+2026-12-30T14:40:44.3129346Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-30T14:40:44.3130835Z with:
+2026-12-30T14:40:44.3131720Z   path: .tls-build/openssl-3.5.10.tar.gz
+2026-12-30T14:40:44.3133788Z   key: tls-compare-ubuntu2404-x64-3.5.10-83c31ecf436ca3f43a52b767cf8b837db10d7ee05c587761c22a6f8c77b709bf
+2026-12-30T14:40:44.3135871Z   enableCrossOsArchive: false
+2026-12-30T14:40:44.3137194Z   fail-on-cache-miss: false
+2026-12-30T14:40:44.3138205Z   lookup-only: false
+2026-12-30T14:40:44.3139118Z   save-always: false
+2026-12-30T14:40:44.3140005Z env:
+2026-12-30T14:40:44.3141022Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.3142731Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-30T14:40:44.3144420Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.3146001Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.3147826Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.3149396Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-30T14:40:44.3150720Z ##[endgroup]
+2026-12-30T14:40:44.4308321Z (node:2466) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T14:40:44.4311416Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T14:40:44.5961166Z Cache not found for input keys: tls-compare-ubuntu2404-x64-3.5.10-83c31ecf436ca3f43a52b767cf8b837db10d7ee05c587761c22a6f8c77b709bf
+2026-12-30T14:40:44.6113075Z ##[group]Run mkdir -p results
+2026-12-30T14:40:44.6114249Z [36;1mmkdir -p results[0m
+2026-12-30T14:40:44.6115280Z [36;1mpython -m venv .venv[0m
+2026-12-30T14:40:44.6117993Z [36;1m.venv/bin/python -m pip install --require-hashes --only-binary=:all: -r tests_channel/requirements.txt -r tests_channel/requirements-v3.txt[0m
+2026-12-30T14:40:44.6120743Z [36;1m.venv/bin/python -m pip check[0m
+2026-12-30T14:40:44.6122151Z [36;1mbash bench/tls_compare/build.sh | tee results/build.log[0m
+2026-12-30T14:40:44.6179274Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T14:40:44.6180621Z env:
+2026-12-30T14:40:44.6181636Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.6183297Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-30T14:40:44.6184962Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.6186478Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.6188329Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:40:44.6189874Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-30T14:40:44.6191197Z ##[endgroup]
+2026-12-30T14:40:48.2224080Z Collecting cffi==2.1.1 (from -r tests_channel/requirements.txt (line 3))
+2026-12-30T14:40:48.2827936Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-30T14:40:48.5051728Z Collecting cryptography==51.0.1 (from -r tests_channel/requirements.txt (line 5))
+2026-12-30T14:40:48.5188478Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-30T14:40:48.5734950Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 110.5 MB/s eta 0:00:00
+2026-12-30T14:40:48.5978684Z Collecting iniconfig==2.3.1 (from -r tests_channel/requirements.txt (line 7))
+2026-12-30T14:40:48.6110700Z   Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-30T14:40:48.6366752Z Collecting packaging==26.4 (from -r tests_channel/requirements.txt (line 9))
+2026-12-30T14:40:48.6499539Z   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-30T14:40:48.6729427Z Collecting pluggy==1.7.0 (from -r tests_channel/requirements.txt (line 11))
+2026-12-30T14:40:48.6862270Z   Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-30T14:40:48.7098138Z Collecting pycparser==3.12 (from -r tests_channel/requirements.txt (line 13))
+2026-12-30T14:40:48.7233840Z   Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-30T14:40:48.7514158Z Collecting pygments==2.21.1 (from -r tests_channel/requirements.txt (line 15))
+2026-12-30T14:40:48.7647359Z   Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+2026-12-30T14:40:48.7723648Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 236.6 MB/s eta 0:00:00
+2026-12-30T14:40:48.8095266Z Collecting pytest==9.2.0 (from -r tests_channel/requirements.txt (line 17))
+2026-12-30T14:40:48.8227686Z   Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-30T14:40:48.8483564Z Collecting liboqs-python==0.16.0.2 (from -r tests_channel/requirements-v3.txt (line 3))
+2026-12-30T14:40:48.8632335Z   Downloading liboqs_python-0.16.0.2-py3-none-any.whl (21 kB)
+2026-12-30T14:40:48.8951775Z Installing collected packages: pygments, pycparser, pluggy, packaging, liboqs-python, iniconfig, pytest, cffi, cryptography
+2026-12-30T14:40:50.2961304Z Successfully installed cffi-2.1.1 cryptography-51.0.1 iniconfig-2.3.1 liboqs-python-0.16.0.2 packaging-26.4 pluggy-1.7.0 pycparser-3.12 pygments-2.21.1 pytest-9.2.0
+2026-12-30T14:40:50.4175447Z 
+2026-12-30T14:40:50.4176078Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-30T14:40:50.4177097Z [notice] To update, run: python -m pip install --upgrade pip
+2026-12-30T14:40:50.6962846Z No broken requirements found.
+2026-12-30T14:40:51.0813408Z openssl-3.5.10.tar.gz: OK
+2026-12-30T14:40:51.1216321Z 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03  openssl-3.5.10.tar.gz
+2026-12-30T14:40:52.6594733Z Configuring OpenSSL version 3.5.10 for target linux-x86_64
+2026-12-30T14:40:52.6595559Z Using os-specific seed configuration
+2026-12-30T14:40:58.8538707Z Created configdata.pm
+2026-12-30T14:40:58.8539095Z Running configdata.pm
+2026-12-30T14:40:59.6693463Z Created Makefile.in
+2026-12-30T14:40:59.6693892Z Created Makefile
+2026-12-30T14:40:59.6694625Z Created include/openssl/configuration.h
+2026-12-30T14:40:59.6799574Z 
+2026-12-30T14:40:59.6799873Z **********************************************************************
+2026-12-30T14:40:59.6800549Z ***                                                                ***
+2026-12-30T14:40:59.6801168Z ***   OpenSSL has been successfully configured                     ***
+2026-12-30T14:40:59.6801774Z ***                                                                ***
+2026-12-30T14:40:59.6802397Z ***   If you encounter a problem while building, please open an    ***
+2026-12-30T14:40:59.6803158Z ***   issue on GitHub <https://github.com/openssl/openssl/issues>  ***
+2026-12-30T14:40:59.6803913Z ***   and include the output from the following command:           ***
+2026-12-30T14:40:59.6804520Z ***                                                                ***
+2026-12-30T14:40:59.6805100Z ***       perl configdata.pm --dump                                ***
+2026-12-30T14:40:59.6805667Z ***                                                                ***
+2026-12-30T14:40:59.6806267Z ***   (If you are new to OpenSSL, you might want to consult the    ***
+2026-12-30T14:40:59.6807124Z ***   'Troubleshooting' section in the INSTALL.md file first)      ***
+2026-12-30T14:40:59.6807759Z ***                                                                ***
+2026-12-30T14:40:59.6808252Z **********************************************************************
+2026-12-30T14:40:59.7246302Z DEBUG: all keys: APPLINKDIR, BINDIR, CMAKECONFIGDIR, COMMENT, ENGINESDIR, INCLUDEDIR, LDLIBS, LIBDIR, MODULESDIR, PKGCONFIGDIR, PREFIX, VERSION, libdir
+2026-12-30T14:40:59.7248059Z Use of uninitialized value in concatenation (.) or string at util/mkinstallvars.pl line 55.
+2026-12-30T14:40:59.7249326Z DEBUG: LIBDIR = , libdir =  => Use of uninitialized value in concatenation (.) or string at util/mkinstallvars.pl line 57.
+2026-12-30T14:40:59.7250252Z LIBDIR = 
+2026-12-30T14:40:59.7250613Z No value given for CMAKECONFIGDIR
+2026-12-30T14:40:59.7251122Z No value given for PKGCONFIGDIR
+2026-12-30T14:40:59.7251561Z No value given for libdir
+2026-12-30T14:40:59.7252381Z DEBUG: PREFIX = . => PREFIX = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10
+2026-12-30T14:40:59.7253561Z Use of uninitialized value in concatenation (.) or string at util/mkinstallvars.pl line 72.
+2026-12-30T14:40:59.7254752Z DEBUG: libdir =  => Use of uninitialized value in concatenation (.) or string at util/mkinstallvars.pl line 75.
+2026-12-30T14:40:59.7255626Z libdir = 
+2026-12-30T14:40:59.7256728Z DEBUG: BINDIR = apps => BINDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10/apps, BINDIR_REL_PREFIX = apps
+2026-12-30T14:40:59.7258122Z DEBUG: LIBDIR = Use of uninitialized value in print at util/mkinstallvars.pl line 91.
+2026-12-30T14:40:59.7259181Z  => Use of uninitialized value in concatenation (.) or string at util/mkinstallvars.pl line 108.
+2026-12-30T14:40:59.7260443Z LIBDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10, LIBDIR_REL_PREFIX = 
+2026-12-30T14:40:59.7263019Z DEBUG: INCLUDEDIR = [ include, ./include ] => INCLUDEDIR = [ /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10/include, /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10/include ], INCLUDEDIR_REL_PREFIX = [ include, ./include ]
+2026-12-30T14:40:59.7265845Z DEBUG: APPLINKDIR = ms => APPLINKDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10/ms, APPLINKDIR_REL_PREFIX = ms
+2026-12-30T14:40:59.7268477Z DEBUG: ENGINESDIR = engines => ENGINESDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10/engines, ENGINESDIR_REL_LIBDIR = engines
+2026-12-30T14:40:59.7270578Z DEBUG: MODULESDIR = providers => MODULESDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10/providers, MODULESDIR_REL_LIBDIR = providers
+2026-12-30T14:40:59.7272614Z DEBUG: PKGCONFIGDIR = . => PKGCONFIGDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10, PKGCONFIGDIR_REL_LIBDIR = .
+2026-12-30T14:40:59.7274704Z DEBUG: CMAKECONFIGDIR = . => CMAKECONFIGDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/openssl-3.5.10, CMAKECONFIGDIR_REL_LIBDIR = .
+2026-12-30T14:40:59.7276130Z Use of uninitialized value in join or string at util/mkinstallvars.pl line 157.
+2026-12-30T14:40:59.7378782Z DEBUG: all keys: APPLINKDIR, BINDIR, CMAKECONFIGDIR, COMMENT, ENGINESDIR, INCLUDEDIR, LDLIBS, LIBDIR, MODULESDIR, PKGCONFIGDIR, PREFIX, VERSION, libdir
+2026-12-30T14:40:59.7380547Z DEBUG: LIBDIR = lib, libdir = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib => LIBDIR = lib
+2026-12-30T14:40:59.7381494Z No value given for COMMENT
+2026-12-30T14:40:59.7382685Z DEBUG: PREFIX = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl => PREFIX = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl
+2026-12-30T14:40:59.7384740Z DEBUG: libdir = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib => libdir = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib
+2026-12-30T14:40:59.7386506Z DEBUG: BINDIR = bin => BINDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/bin, BINDIR_REL_PREFIX = bin
+2026-12-30T14:40:59.7387615Z DEBUG: LIBDIR = lib => LIBDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib, LIBDIR_REL_PREFIX = lib
+2026-12-30T14:40:59.7389033Z DEBUG: INCLUDEDIR = include => INCLUDEDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include, INCLUDEDIR_REL_PREFIX = include
+2026-12-30T14:40:59.7390380Z DEBUG: APPLINKDIR = include/openssl => APPLINKDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl, APPLINKDIR_REL_PREFIX = include/openssl
+2026-12-30T14:40:59.7392772Z DEBUG: ENGINESDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/engines-3 => ENGINESDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/engines-3, ENGINESDIR_REL_LIBDIR = engines-3
+2026-12-30T14:40:59.7395102Z DEBUG: MODULESDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/ossl-modules => MODULESDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/ossl-modules, MODULESDIR_REL_LIBDIR = ossl-modules
+2026-12-30T14:40:59.7397066Z DEBUG: PKGCONFIGDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/pkgconfig => PKGCONFIGDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/pkgconfig, PKGCONFIGDIR_REL_LIBDIR = pkgconfig
+2026-12-30T14:40:59.7400059Z DEBUG: CMAKECONFIGDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/cmake/OpenSSL => CMAKECONFIGDIR = /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/cmake/OpenSSL, CMAKECONFIGDIR_REL_LIBDIR = cmake/OpenSSL
+2026-12-30T14:40:59.7402339Z Use of uninitialized value in concatenation (.) or string at util/mkinstallvars.pl line 137.
+2026-12-30T14:42:13.0620401Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl'
+2026-12-30T14:42:13.0621592Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib'
+2026-12-30T14:42:13.0637090Z *** Installing runtime libraries
+2026-12-30T14:42:13.0658357Z *** Installing development files
+2026-12-30T14:42:13.0679995Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include'
+2026-12-30T14:42:13.0681260Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl'
+2026-12-30T14:42:13.0707670Z install ./include/openssl/aes.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/aes.h
+2026-12-30T14:42:13.0731693Z install ./include/openssl/asn1.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asn1.h
+2026-12-30T14:42:13.0755143Z install ./include/openssl/asn1err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asn1err.h
+2026-12-30T14:42:13.0779620Z install ./include/openssl/asn1t.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asn1t.h
+2026-12-30T14:42:13.0802929Z install ./include/openssl/async.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/async.h
+2026-12-30T14:42:13.0826997Z install ./include/openssl/asyncerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asyncerr.h
+2026-12-30T14:42:13.0850607Z install ./include/openssl/bio.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bio.h
+2026-12-30T14:42:13.0873872Z install ./include/openssl/bioerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bioerr.h
+2026-12-30T14:42:13.0897386Z install ./include/openssl/blowfish.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/blowfish.h
+2026-12-30T14:42:13.0920922Z install ./include/openssl/bn.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bn.h
+2026-12-30T14:42:13.0944360Z install ./include/openssl/bnerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bnerr.h
+2026-12-30T14:42:13.0967584Z install ./include/openssl/buffer.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/buffer.h
+2026-12-30T14:42:13.0991240Z install ./include/openssl/buffererr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/buffererr.h
+2026-12-30T14:42:13.1014779Z install ./include/openssl/byteorder.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/byteorder.h
+2026-12-30T14:42:13.1037983Z install ./include/openssl/camellia.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/camellia.h
+2026-12-30T14:42:13.1061730Z install ./include/openssl/cast.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cast.h
+2026-12-30T14:42:13.1088724Z install ./include/openssl/cmac.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmac.h
+2026-12-30T14:42:13.1115010Z install ./include/openssl/cmp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmp.h
+2026-12-30T14:42:13.1138543Z install ./include/openssl/cmp_util.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmp_util.h
+2026-12-30T14:42:13.1161231Z install ./include/openssl/cmperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmperr.h
+2026-12-30T14:42:13.1184390Z install ./include/openssl/cms.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cms.h
+2026-12-30T14:42:13.1208367Z install ./include/openssl/cmserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmserr.h
+2026-12-30T14:42:13.1231956Z install ./include/openssl/comp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/comp.h
+2026-12-30T14:42:13.1255056Z install ./include/openssl/comperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/comperr.h
+2026-12-30T14:42:13.1278326Z install ./include/openssl/conf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conf.h
+2026-12-30T14:42:13.1302225Z install ./include/openssl/conf_api.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conf_api.h
+2026-12-30T14:42:13.1325166Z install ./include/openssl/conferr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conferr.h
+2026-12-30T14:42:13.1348941Z install ./include/openssl/configuration.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/configuration.h
+2026-12-30T14:42:13.1371986Z install ./include/openssl/conftypes.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conftypes.h
+2026-12-30T14:42:13.1395092Z install ./include/openssl/core.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core.h
+2026-12-30T14:42:13.1418240Z install ./include/openssl/core_dispatch.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core_dispatch.h
+2026-12-30T14:42:13.1441843Z install ./include/openssl/core_names.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core_names.h
+2026-12-30T14:42:13.1464558Z install ./include/openssl/core_object.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core_object.h
+2026-12-30T14:42:13.1487820Z install ./include/openssl/crmf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/crmf.h
+2026-12-30T14:42:13.1511167Z install ./include/openssl/crmferr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/crmferr.h
+2026-12-30T14:42:13.1534473Z install ./include/openssl/crypto.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/crypto.h
+2026-12-30T14:42:13.1558421Z install ./include/openssl/cryptoerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cryptoerr.h
+2026-12-30T14:42:13.1581120Z install ./include/openssl/cryptoerr_legacy.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cryptoerr_legacy.h
+2026-12-30T14:42:13.1604304Z install ./include/openssl/ct.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ct.h
+2026-12-30T14:42:13.1628941Z install ./include/openssl/cterr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cterr.h
+2026-12-30T14:42:13.1651595Z install ./include/openssl/decoder.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/decoder.h
+2026-12-30T14:42:13.1674776Z install ./include/openssl/decodererr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/decodererr.h
+2026-12-30T14:42:13.1698461Z install ./include/openssl/des.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/des.h
+2026-12-30T14:42:13.1721813Z install ./include/openssl/dh.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dh.h
+2026-12-30T14:42:13.1745238Z install ./include/openssl/dherr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dherr.h
+2026-12-30T14:42:13.1768920Z install ./include/openssl/dsa.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dsa.h
+2026-12-30T14:42:13.1792168Z install ./include/openssl/dsaerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dsaerr.h
+2026-12-30T14:42:13.1815591Z install ./include/openssl/dtls1.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dtls1.h
+2026-12-30T14:42:13.1838901Z install ./include/openssl/e_os2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/e_os2.h
+2026-12-30T14:42:13.1862458Z install ./include/openssl/e_ostime.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/e_ostime.h
+2026-12-30T14:42:13.1885704Z install ./include/openssl/ebcdic.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ebcdic.h
+2026-12-30T14:42:13.1908976Z install ./include/openssl/ec.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ec.h
+2026-12-30T14:42:13.1932684Z install ./include/openssl/ecdh.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ecdh.h
+2026-12-30T14:42:13.1955545Z install ./include/openssl/ecdsa.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ecdsa.h
+2026-12-30T14:42:13.1979407Z install ./include/openssl/ecerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ecerr.h
+2026-12-30T14:42:13.2002592Z install ./include/openssl/encoder.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/encoder.h
+2026-12-30T14:42:13.2025788Z install ./include/openssl/encodererr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/encodererr.h
+2026-12-30T14:42:13.2049199Z install ./include/openssl/engine.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/engine.h
+2026-12-30T14:42:13.2072849Z install ./include/openssl/engineerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/engineerr.h
+2026-12-30T14:42:13.2096028Z install ./include/openssl/err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/err.h
+2026-12-30T14:42:13.2119800Z install ./include/openssl/ess.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ess.h
+2026-12-30T14:42:13.2143116Z install ./include/openssl/esserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/esserr.h
+2026-12-30T14:42:13.2167520Z install ./include/openssl/evp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/evp.h
+2026-12-30T14:42:13.2190837Z install ./include/openssl/evperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/evperr.h
+2026-12-30T14:42:13.2214208Z install ./include/openssl/fips_names.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/fips_names.h
+2026-12-30T14:42:13.2237929Z install ./include/openssl/fipskey.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/fipskey.h
+2026-12-30T14:42:13.2261313Z install ./include/openssl/hmac.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/hmac.h
+2026-12-30T14:42:13.2284510Z install ./include/openssl/hpke.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/hpke.h
+2026-12-30T14:42:13.2307917Z install ./include/openssl/http.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/http.h
+2026-12-30T14:42:13.2331536Z install ./include/openssl/httperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/httperr.h
+2026-12-30T14:42:13.2353997Z install ./include/openssl/idea.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/idea.h
+2026-12-30T14:42:13.2377511Z install ./include/openssl/indicator.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/indicator.h
+2026-12-30T14:42:13.2400164Z install ./include/openssl/kdf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/kdf.h
+2026-12-30T14:42:13.2422927Z install ./include/openssl/kdferr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/kdferr.h
+2026-12-30T14:42:13.2445957Z install ./include/openssl/lhash.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/lhash.h
+2026-12-30T14:42:13.2469516Z install ./include/openssl/macros.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/macros.h
+2026-12-30T14:42:13.2493283Z install ./include/openssl/md2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/md2.h
+2026-12-30T14:42:13.2516878Z install ./include/openssl/md4.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/md4.h
+2026-12-30T14:42:13.2539799Z install ./include/openssl/md5.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/md5.h
+2026-12-30T14:42:13.2562909Z install ./include/openssl/mdc2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/mdc2.h
+2026-12-30T14:42:13.2585928Z install ./include/openssl/ml_kem.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ml_kem.h
+2026-12-30T14:42:13.2609238Z install ./include/openssl/modes.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/modes.h
+2026-12-30T14:42:13.2633646Z install ./include/openssl/obj_mac.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/obj_mac.h
+2026-12-30T14:42:13.2658228Z install ./include/openssl/objects.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/objects.h
+2026-12-30T14:42:13.2681055Z install ./include/openssl/objectserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/objectserr.h
+2026-12-30T14:42:13.2703492Z install ./include/openssl/ocsp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ocsp.h
+2026-12-30T14:42:13.2727224Z install ./include/openssl/ocsperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ocsperr.h
+2026-12-30T14:42:13.2750174Z install ./include/openssl/opensslconf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/opensslconf.h
+2026-12-30T14:42:13.2773108Z install ./include/openssl/opensslv.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/opensslv.h
+2026-12-30T14:42:13.2797273Z install ./include/openssl/ossl_typ.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ossl_typ.h
+2026-12-30T14:42:13.2820374Z install ./include/openssl/param_build.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/param_build.h
+2026-12-30T14:42:13.2843440Z install ./include/openssl/params.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/params.h
+2026-12-30T14:42:13.2866927Z install ./include/openssl/pem.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pem.h
+2026-12-30T14:42:13.2890059Z install ./include/openssl/pem2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pem2.h
+2026-12-30T14:42:13.2913073Z install ./include/openssl/pemerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pemerr.h
+2026-12-30T14:42:13.2936237Z install ./include/openssl/pkcs12.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs12.h
+2026-12-30T14:42:13.2960022Z install ./include/openssl/pkcs12err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs12err.h
+2026-12-30T14:42:13.2983236Z install ./include/openssl/pkcs7.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs7.h
+2026-12-30T14:42:13.3026835Z install ./include/openssl/pkcs7err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs7err.h
+2026-12-30T14:42:13.3030570Z install ./include/openssl/prov_ssl.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/prov_ssl.h
+2026-12-30T14:42:13.3053862Z install ./include/openssl/proverr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/proverr.h
+2026-12-30T14:42:13.3077213Z install ./include/openssl/provider.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/provider.h
+2026-12-30T14:42:13.3101134Z install ./include/openssl/quic.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/quic.h
+2026-12-30T14:42:13.3124698Z install ./include/openssl/rand.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rand.h
+2026-12-30T14:42:13.3148435Z install ./include/openssl/randerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/randerr.h
+2026-12-30T14:42:13.3171377Z install ./include/openssl/rc2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rc2.h
+2026-12-30T14:42:13.3194650Z install ./include/openssl/rc4.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rc4.h
+2026-12-30T14:42:13.3218451Z install ./include/openssl/rc5.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rc5.h
+2026-12-30T14:42:13.3241416Z install ./include/openssl/ripemd.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ripemd.h
+2026-12-30T14:42:13.3265005Z install ./include/openssl/rsa.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rsa.h
+2026-12-30T14:42:13.3288991Z install ./include/openssl/rsaerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rsaerr.h
+2026-12-30T14:42:13.3311799Z install ./include/openssl/safestack.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/safestack.h
+2026-12-30T14:42:13.3335414Z install ./include/openssl/seed.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/seed.h
+2026-12-30T14:42:13.3361825Z install ./include/openssl/self_test.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/self_test.h
+2026-12-30T14:42:13.3384011Z install ./include/openssl/sha.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/sha.h
+2026-12-30T14:42:13.3408035Z install ./include/openssl/srp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/srp.h
+2026-12-30T14:42:13.3431841Z install ./include/openssl/srtp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/srtp.h
+2026-12-30T14:42:13.3455300Z install ./include/openssl/ssl.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ssl.h
+2026-12-30T14:42:13.3479531Z install ./include/openssl/ssl2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ssl2.h
+2026-12-30T14:42:13.3502509Z install ./include/openssl/ssl3.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ssl3.h
+2026-12-30T14:42:13.3525331Z install ./include/openssl/sslerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/sslerr.h
+2026-12-30T14:42:13.3549822Z install ./include/openssl/sslerr_legacy.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/sslerr_legacy.h
+2026-12-30T14:42:13.3572309Z install ./include/openssl/stack.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/stack.h
+2026-12-30T14:42:13.3596003Z install ./include/openssl/store.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/store.h
+2026-12-30T14:42:13.3619312Z install ./include/openssl/storeerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/storeerr.h
+2026-12-30T14:42:13.3642586Z install ./include/openssl/symhacks.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/symhacks.h
+2026-12-30T14:42:13.3665258Z install ./include/openssl/thread.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/thread.h
+2026-12-30T14:42:13.3691025Z install ./include/openssl/tls1.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/tls1.h
+2026-12-30T14:42:13.3714116Z install ./include/openssl/trace.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/trace.h
+2026-12-30T14:42:13.3738893Z install ./include/openssl/ts.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ts.h
+2026-12-30T14:42:13.3761990Z install ./include/openssl/tserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/tserr.h
+2026-12-30T14:42:13.3784953Z install ./include/openssl/txt_db.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/txt_db.h
+2026-12-30T14:42:13.3808249Z install ./include/openssl/types.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/types.h
+2026-12-30T14:42:13.3831860Z install ./include/openssl/ui.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ui.h
+2026-12-30T14:42:13.3855167Z install ./include/openssl/uierr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/uierr.h
+2026-12-30T14:42:13.3878791Z install ./include/openssl/whrlpool.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/whrlpool.h
+2026-12-30T14:42:13.3902661Z install ./include/openssl/x509.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509.h
+2026-12-30T14:42:13.3926195Z install ./include/openssl/x509_acert.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509_acert.h
+2026-12-30T14:42:13.3950133Z install ./include/openssl/x509_vfy.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509_vfy.h
+2026-12-30T14:42:13.3973777Z install ./include/openssl/x509err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509err.h
+2026-12-30T14:42:13.3997596Z install ./include/openssl/x509v3.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509v3.h
+2026-12-30T14:42:13.4021792Z install ./include/openssl/x509v3err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509v3err.h
+2026-12-30T14:42:13.4045596Z install ./include/openssl/aes.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/aes.h
+2026-12-30T14:42:13.4069893Z install ./include/openssl/asn1.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asn1.h
+2026-12-30T14:42:13.4093712Z install ./include/openssl/asn1err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asn1err.h
+2026-12-30T14:42:13.4117666Z install ./include/openssl/asn1t.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asn1t.h
+2026-12-30T14:42:13.4141898Z install ./include/openssl/async.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/async.h
+2026-12-30T14:42:13.4165786Z install ./include/openssl/asyncerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/asyncerr.h
+2026-12-30T14:42:13.4190155Z install ./include/openssl/bio.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bio.h
+2026-12-30T14:42:13.4213824Z install ./include/openssl/bioerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bioerr.h
+2026-12-30T14:42:13.4237911Z install ./include/openssl/blowfish.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/blowfish.h
+2026-12-30T14:42:13.4261475Z install ./include/openssl/bn.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bn.h
+2026-12-30T14:42:13.4285371Z install ./include/openssl/bnerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/bnerr.h
+2026-12-30T14:42:13.4309438Z install ./include/openssl/buffer.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/buffer.h
+2026-12-30T14:42:13.4333071Z install ./include/openssl/buffererr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/buffererr.h
+2026-12-30T14:42:13.4358038Z install ./include/openssl/byteorder.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/byteorder.h
+2026-12-30T14:42:13.4381550Z install ./include/openssl/camellia.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/camellia.h
+2026-12-30T14:42:13.4404938Z install ./include/openssl/cast.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cast.h
+2026-12-30T14:42:13.4429526Z install ./include/openssl/cmac.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmac.h
+2026-12-30T14:42:13.4453329Z install ./include/openssl/cmp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmp.h
+2026-12-30T14:42:13.4477762Z install ./include/openssl/cmp_util.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmp_util.h
+2026-12-30T14:42:13.4501316Z install ./include/openssl/cmperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmperr.h
+2026-12-30T14:42:13.4525697Z install ./include/openssl/cms.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cms.h
+2026-12-30T14:42:13.4549673Z install ./include/openssl/cmserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cmserr.h
+2026-12-30T14:42:13.4573533Z install ./include/openssl/comp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/comp.h
+2026-12-30T14:42:13.4597476Z install ./include/openssl/comperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/comperr.h
+2026-12-30T14:42:13.4621369Z install ./include/openssl/conf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conf.h
+2026-12-30T14:42:13.4644615Z install ./include/openssl/conf_api.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conf_api.h
+2026-12-30T14:42:13.4669028Z install ./include/openssl/conferr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conferr.h
+2026-12-30T14:42:13.4692757Z install ./include/openssl/configuration.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/configuration.h
+2026-12-30T14:42:13.4716998Z install ./include/openssl/conftypes.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/conftypes.h
+2026-12-30T14:42:13.4740745Z install ./include/openssl/core.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core.h
+2026-12-30T14:42:13.4764230Z install ./include/openssl/core_dispatch.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core_dispatch.h
+2026-12-30T14:42:13.4788561Z install ./include/openssl/core_names.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core_names.h
+2026-12-30T14:42:13.4812778Z install ./include/openssl/core_object.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/core_object.h
+2026-12-30T14:42:13.4836824Z install ./include/openssl/crmf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/crmf.h
+2026-12-30T14:42:13.4860910Z install ./include/openssl/crmferr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/crmferr.h
+2026-12-30T14:42:13.4884752Z install ./include/openssl/crypto.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/crypto.h
+2026-12-30T14:42:13.4908647Z install ./include/openssl/cryptoerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cryptoerr.h
+2026-12-30T14:42:13.4931990Z install ./include/openssl/cryptoerr_legacy.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cryptoerr_legacy.h
+2026-12-30T14:42:13.4956087Z install ./include/openssl/ct.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ct.h
+2026-12-30T14:42:13.4980413Z install ./include/openssl/cterr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/cterr.h
+2026-12-30T14:42:13.5003832Z install ./include/openssl/decoder.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/decoder.h
+2026-12-30T14:42:13.5027863Z install ./include/openssl/decodererr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/decodererr.h
+2026-12-30T14:42:13.5052176Z install ./include/openssl/des.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/des.h
+2026-12-30T14:42:13.5078129Z install ./include/openssl/dh.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dh.h
+2026-12-30T14:42:13.5102831Z install ./include/openssl/dherr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dherr.h
+2026-12-30T14:42:13.5127099Z install ./include/openssl/dsa.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dsa.h
+2026-12-30T14:42:13.5151694Z install ./include/openssl/dsaerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dsaerr.h
+2026-12-30T14:42:13.5176249Z install ./include/openssl/dtls1.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/dtls1.h
+2026-12-30T14:42:13.5201783Z install ./include/openssl/e_os2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/e_os2.h
+2026-12-30T14:42:13.5226072Z install ./include/openssl/e_ostime.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/e_ostime.h
+2026-12-30T14:42:13.5251151Z install ./include/openssl/ebcdic.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ebcdic.h
+2026-12-30T14:42:13.5275934Z install ./include/openssl/ec.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ec.h
+2026-12-30T14:42:13.5301408Z install ./include/openssl/ecdh.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ecdh.h
+2026-12-30T14:42:13.5325500Z install ./include/openssl/ecdsa.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ecdsa.h
+2026-12-30T14:42:13.5349448Z install ./include/openssl/ecerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ecerr.h
+2026-12-30T14:42:13.5372585Z install ./include/openssl/encoder.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/encoder.h
+2026-12-30T14:42:13.5395770Z install ./include/openssl/encodererr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/encodererr.h
+2026-12-30T14:42:13.5419552Z install ./include/openssl/engine.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/engine.h
+2026-12-30T14:42:13.5443267Z install ./include/openssl/engineerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/engineerr.h
+2026-12-30T14:42:13.5466522Z install ./include/openssl/err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/err.h
+2026-12-30T14:42:13.5489982Z install ./include/openssl/ess.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ess.h
+2026-12-30T14:42:13.5513265Z install ./include/openssl/esserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/esserr.h
+2026-12-30T14:42:13.5536774Z install ./include/openssl/evp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/evp.h
+2026-12-30T14:42:13.5561113Z install ./include/openssl/evperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/evperr.h
+2026-12-30T14:42:13.5585026Z install ./include/openssl/fips_names.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/fips_names.h
+2026-12-30T14:42:13.5608278Z install ./include/openssl/fipskey.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/fipskey.h
+2026-12-30T14:42:13.5631366Z install ./include/openssl/hmac.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/hmac.h
+2026-12-30T14:42:13.5654120Z install ./include/openssl/hpke.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/hpke.h
+2026-12-30T14:42:13.5677940Z install ./include/openssl/http.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/http.h
+2026-12-30T14:42:13.5701218Z install ./include/openssl/httperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/httperr.h
+2026-12-30T14:42:13.5724697Z install ./include/openssl/idea.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/idea.h
+2026-12-30T14:42:13.5748484Z install ./include/openssl/indicator.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/indicator.h
+2026-12-30T14:42:13.5772258Z install ./include/openssl/kdf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/kdf.h
+2026-12-30T14:42:13.5795662Z install ./include/openssl/kdferr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/kdferr.h
+2026-12-30T14:42:13.5820356Z install ./include/openssl/lhash.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/lhash.h
+2026-12-30T14:42:13.5843173Z install ./include/openssl/macros.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/macros.h
+2026-12-30T14:42:13.5867154Z install ./include/openssl/md2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/md2.h
+2026-12-30T14:42:13.5891117Z install ./include/openssl/md4.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/md4.h
+2026-12-30T14:42:13.5914737Z install ./include/openssl/md5.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/md5.h
+2026-12-30T14:42:13.5938833Z install ./include/openssl/mdc2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/mdc2.h
+2026-12-30T14:42:13.5962228Z install ./include/openssl/ml_kem.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ml_kem.h
+2026-12-30T14:42:13.5986150Z install ./include/openssl/modes.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/modes.h
+2026-12-30T14:42:13.6010111Z install ./include/openssl/obj_mac.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/obj_mac.h
+2026-12-30T14:42:13.6035236Z install ./include/openssl/objects.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/objects.h
+2026-12-30T14:42:13.6059075Z install ./include/openssl/objectserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/objectserr.h
+2026-12-30T14:42:13.6083218Z install ./include/openssl/ocsp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ocsp.h
+2026-12-30T14:42:13.6107038Z install ./include/openssl/ocsperr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ocsperr.h
+2026-12-30T14:42:13.6130548Z install ./include/openssl/opensslconf.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/opensslconf.h
+2026-12-30T14:42:13.6153455Z install ./include/openssl/opensslv.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/opensslv.h
+2026-12-30T14:42:13.6177166Z install ./include/openssl/ossl_typ.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ossl_typ.h
+2026-12-30T14:42:13.6200824Z install ./include/openssl/param_build.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/param_build.h
+2026-12-30T14:42:13.6224029Z install ./include/openssl/params.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/params.h
+2026-12-30T14:42:13.6247482Z install ./include/openssl/pem.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pem.h
+2026-12-30T14:42:13.6270983Z install ./include/openssl/pem2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pem2.h
+2026-12-30T14:42:13.6293982Z install ./include/openssl/pemerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pemerr.h
+2026-12-30T14:42:13.6317219Z install ./include/openssl/pkcs12.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs12.h
+2026-12-30T14:42:13.6341144Z install ./include/openssl/pkcs12err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs12err.h
+2026-12-30T14:42:13.6364979Z install ./include/openssl/pkcs7.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs7.h
+2026-12-30T14:42:13.6389059Z install ./include/openssl/pkcs7err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/pkcs7err.h
+2026-12-30T14:42:13.6412660Z install ./include/openssl/prov_ssl.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/prov_ssl.h
+2026-12-30T14:42:13.6436252Z install ./include/openssl/proverr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/proverr.h
+2026-12-30T14:42:13.6459985Z install ./include/openssl/provider.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/provider.h
+2026-12-30T14:42:13.6483011Z install ./include/openssl/quic.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/quic.h
+2026-12-30T14:42:13.6506776Z install ./include/openssl/rand.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rand.h
+2026-12-30T14:42:13.6530337Z install ./include/openssl/randerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/randerr.h
+2026-12-30T14:42:13.6553561Z install ./include/openssl/rc2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rc2.h
+2026-12-30T14:42:13.6577409Z install ./include/openssl/rc4.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rc4.h
+2026-12-30T14:42:13.6601142Z install ./include/openssl/rc5.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rc5.h
+2026-12-30T14:42:13.6624148Z install ./include/openssl/ripemd.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ripemd.h
+2026-12-30T14:42:13.6648263Z install ./include/openssl/rsa.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rsa.h
+2026-12-30T14:42:13.6671556Z install ./include/openssl/rsaerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/rsaerr.h
+2026-12-30T14:42:13.6695171Z install ./include/openssl/safestack.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/safestack.h
+2026-12-30T14:42:13.6718872Z install ./include/openssl/seed.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/seed.h
+2026-12-30T14:42:13.6742229Z install ./include/openssl/self_test.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/self_test.h
+2026-12-30T14:42:13.6765398Z install ./include/openssl/sha.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/sha.h
+2026-12-30T14:42:13.6790418Z install ./include/openssl/srp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/srp.h
+2026-12-30T14:42:13.6815911Z install ./include/openssl/srtp.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/srtp.h
+2026-12-30T14:42:13.6841978Z install ./include/openssl/ssl.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ssl.h
+2026-12-30T14:42:13.6867555Z install ./include/openssl/ssl2.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ssl2.h
+2026-12-30T14:42:13.6891513Z install ./include/openssl/ssl3.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ssl3.h
+2026-12-30T14:42:13.6915498Z install ./include/openssl/sslerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/sslerr.h
+2026-12-30T14:42:13.6939970Z install ./include/openssl/sslerr_legacy.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/sslerr_legacy.h
+2026-12-30T14:42:13.6963628Z install ./include/openssl/stack.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/stack.h
+2026-12-30T14:42:13.6987483Z install ./include/openssl/store.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/store.h
+2026-12-30T14:42:13.7011757Z install ./include/openssl/storeerr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/storeerr.h
+2026-12-30T14:42:13.7034770Z install ./include/openssl/symhacks.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/symhacks.h
+2026-12-30T14:42:13.7059029Z install ./include/openssl/thread.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/thread.h
+2026-12-30T14:42:13.7082637Z install ./include/openssl/tls1.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/tls1.h
+2026-12-30T14:42:13.7107012Z install ./include/openssl/trace.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/trace.h
+2026-12-30T14:42:13.7130802Z install ./include/openssl/ts.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ts.h
+2026-12-30T14:42:13.7154867Z install ./include/openssl/tserr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/tserr.h
+2026-12-30T14:42:13.7178066Z install ./include/openssl/txt_db.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/txt_db.h
+2026-12-30T14:42:13.7201923Z install ./include/openssl/types.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/types.h
+2026-12-30T14:42:13.7225088Z install ./include/openssl/ui.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/ui.h
+2026-12-30T14:42:13.7249085Z install ./include/openssl/uierr.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/uierr.h
+2026-12-30T14:42:13.7272076Z install ./include/openssl/whrlpool.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/whrlpool.h
+2026-12-30T14:42:13.7295158Z install ./include/openssl/x509.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509.h
+2026-12-30T14:42:13.7319242Z install ./include/openssl/x509_acert.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509_acert.h
+2026-12-30T14:42:13.7342831Z install ./include/openssl/x509_vfy.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509_vfy.h
+2026-12-30T14:42:13.7366509Z install ./include/openssl/x509err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509err.h
+2026-12-30T14:42:13.7389528Z install ./include/openssl/x509v3.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509v3.h
+2026-12-30T14:42:13.7413174Z install ./include/openssl/x509v3err.h -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/include/openssl/x509v3err.h
+2026-12-30T14:42:13.7468129Z install libcrypto.a -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/libcrypto.a
+2026-12-30T14:42:14.1543881Z install libssl.a -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/libssl.a
+2026-12-30T14:42:14.2357488Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/pkgconfig'
+2026-12-30T14:42:14.2373795Z install exporters/libcrypto.pc -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/pkgconfig/libcrypto.pc
+2026-12-30T14:42:14.2398406Z install exporters/libssl.pc -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/pkgconfig/libssl.pc
+2026-12-30T14:42:14.2421423Z install exporters/openssl.pc -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/pkgconfig/openssl.pc
+2026-12-30T14:42:14.2458087Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/cmake'
+2026-12-30T14:42:14.2459618Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/cmake/OpenSSL'
+2026-12-30T14:42:14.2476237Z install exporters/OpenSSLConfig.cmake -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/cmake/OpenSSL/OpenSSLConfig.cmake
+2026-12-30T14:42:14.2499845Z install exporters/OpenSSLConfigVersion.cmake -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/cmake/OpenSSL/OpenSSLConfigVersion.cmake
+2026-12-30T14:42:14.5161427Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/engines-3'
+2026-12-30T14:42:14.5170155Z *** Installing engines
+2026-12-30T14:42:14.5204767Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/ossl-modules'
+2026-12-30T14:42:14.5214406Z *** Installing modules
+2026-12-30T14:42:14.5230024Z install providers/legacy.so -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/lib/ossl-modules/legacy.so
+2026-12-30T14:42:14.8074156Z created directory `/home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/bin'
+2026-12-30T14:42:14.8083634Z *** Installing runtime programs
+2026-12-30T14:42:14.8099430Z install apps/openssl -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/bin/openssl
+2026-12-30T14:42:14.8169952Z install tools/c_rehash -> /home/runner/work/hubstry-security/hubstry-security/.tls-build/ssl/bin/c_rehash
+2026-12-30T14:42:14.8231467Z OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+2026-12-30T14:42:14.8252060Z OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+2026-12-30T14:42:14.8269801Z Cloning into '/home/runner/work/hubstry-security/hubstry-security/.tls-build/liboqs'...
+2026-12-30T14:42:15.6430709Z Note: switching to '5a1a854b0dc9f2141bdc771c555ee60c37950183'.
+2026-12-30T14:42:15.6431227Z 
+2026-12-30T14:42:15.6431626Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-30T14:42:15.6432598Z changes and commit them, and you can discard any commits you make in this
+2026-12-30T14:42:15.6433617Z state without impacting any branches by switching back to a branch.
+2026-12-30T14:42:15.6434194Z 
+2026-12-30T14:42:15.6434585Z If you want to create a new branch to retain commits you create, you may
+2026-12-30T14:42:15.6435489Z do so (now or later) by using -c with the switch command. Example:
+2026-12-30T14:42:15.6436033Z 
+2026-12-30T14:42:15.6436211Z   git switch -c <new-branch-name>
+2026-12-30T14:42:15.6436515Z 
+2026-12-30T14:42:15.6436882Z Or undo this operation with:
+2026-12-30T14:42:15.6437160Z 
+2026-12-30T14:42:15.6437295Z   git switch -
+2026-12-30T14:42:15.6437503Z 
+2026-12-30T14:42:15.6437872Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-30T14:42:15.6438424Z 
+2026-12-30T14:42:15.9720796Z 5a1a854b0dc9f2141bdc771c555ee60c37950183
+2026-12-30T14:42:16.5637918Z -- The C compiler identification is GNU 13.3.0
+2026-12-30T14:42:16.5836780Z -- The ASM compiler identification is GNU
+2026-12-30T14:42:16.5852767Z -- Found assembler: /usr/bin/cc
+2026-12-30T14:42:16.6674660Z -- Detecting C compiler ABI info
+2026-12-30T14:42:16.8295748Z -- Detecting C compiler ABI info - done
+2026-12-30T14:42:16.8470986Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-30T14:42:16.8514137Z -- Detecting C compile features
+2026-12-30T14:42:16.8520989Z -- Detecting C compile features - done
+2026-12-30T14:42:16.8891427Z -- OQS Testing: Pytest parallel workers set to 'auto'
+2026-12-30T14:42:16.8892728Z -- CMAKE_BUILD_TYPE=Release
+2026-12-30T14:42:16.9049754Z -- Performing Test CC_SUPPORTS_WA_NOEXECSTACK
+2026-12-30T14:42:16.9565368Z -- Performing Test CC_SUPPORTS_WA_NOEXECSTACK - Success
+2026-12-30T14:42:16.9619313Z -- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK
+2026-12-30T14:42:17.0133322Z -- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK - Success
+2026-12-30T14:42:17.0246464Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-30T14:42:17.0830344Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+2026-12-30T14:42:17.0907177Z -- Found Threads: TRUE
+2026-12-30T14:42:17.1396940Z -- Algorithms filtered for KEM_ml_kem_768;SIG_ml_dsa_65
+2026-12-30T14:42:17.1812654Z -- Looking for getentropy
+2026-12-30T14:42:17.2373332Z -- Looking for getentropy - found
+2026-12-30T14:42:17.2375160Z -- Looking for getentropy
+2026-12-30T14:42:17.2927857Z -- Looking for getentropy - found
+2026-12-30T14:42:17.2930074Z -- Looking for aligned_alloc
+2026-12-30T14:42:17.3507645Z -- Looking for aligned_alloc - found
+2026-12-30T14:42:17.3510135Z -- Looking for posix_memalign
+2026-12-30T14:42:17.4082052Z -- Looking for posix_memalign - found
+2026-12-30T14:42:17.4084117Z -- Looking for memalign
+2026-12-30T14:42:17.4649936Z -- Looking for memalign - found
+2026-12-30T14:42:17.4652356Z -- Looking for explicit_bzero
+2026-12-30T14:42:17.5195325Z -- Looking for explicit_bzero - found
+2026-12-30T14:42:17.5197855Z -- Looking for explicit_memset
+2026-12-30T14:42:17.5486140Z -- Looking for explicit_memset - not found
+2026-12-30T14:42:17.5488672Z -- Looking for memset_s
+2026-12-30T14:42:17.5773597Z -- Looking for memset_s - not found
+2026-12-30T14:42:17.6164407Z -- Configuring done (1.3s)
+2026-12-30T14:42:17.6751343Z -- Generating done (0.1s)
+2026-12-30T14:42:17.6757168Z -- Build files have been written to: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs-build
+2026-12-30T14:42:17.7029981Z [  0%] Building C object src/common/CMakeFiles/common.dir/aes/aes_impl.c.o
+2026-12-30T14:42:17.7071131Z [  1%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/ct.c.o
+2026-12-30T14:42:17.7444127Z [  2%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/debug.c.o
+2026-12-30T14:42:17.7771098Z [  4%] Building C object src/common/CMakeFiles/common.dir/aes/aes_c.c.o
+2026-12-30T14:42:17.7772470Z [  4%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/consts.c.o
+2026-12-30T14:42:17.8054470Z [  4%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/intt_avx2_asm.S.o
+2026-12-30T14:42:17.8214521Z [  5%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/ntt_avx2_asm.S.o
+2026-12-30T14:42:17.8375731Z [  6%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/nttunpack_avx2_asm.S.o
+2026-12-30T14:42:17.8501638Z [  7%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/pointwise_acc_l4_avx2_asm.S.o
+2026-12-30T14:42:17.8617541Z [  8%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/pointwise_acc_l5_avx2_asm.S.o
+2026-12-30T14:42:17.8737913Z [  8%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/pointwise_acc_l7_avx2_asm.S.o
+2026-12-30T14:42:17.8855104Z [  9%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/pointwise_avx2_asm.S.o
+2026-12-30T14:42:17.8973087Z [ 10%] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/poly_caddq_avx2_asm.S.o
+2026-12-30T14:42:17.9091395Z [ 11%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/poly_chknorm_avx2.c.o
+2026-12-30T14:42:18.1416030Z [ 12%] Building C object src/common/CMakeFiles/common.dir/aes/aes128_ni.c.o
+2026-12-30T14:42:18.2379326Z [ 13%] Building C object src/common/CMakeFiles/common.dir/aes/aes256_ni.c.o
+2026-12-30T14:42:18.3382490Z [ 14%] Building C object src/common/CMakeFiles/common.dir/aes/aes.c.o
+2026-12-30T14:42:18.3833046Z [ 14%] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_impl.c.o
+2026-12-30T14:42:18.3874783Z [ 15%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/poly_decompose_32_avx2.c.o
+2026-12-30T14:42:18.4235699Z [ 16%] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_c.c.o
+2026-12-30T14:42:18.7090031Z [ 16%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/poly_decompose_88_avx2.c.o
+2026-12-30T14:42:18.7399270Z [ 17%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/poly_use_hint_32_avx2.c.o
+2026-12-30T14:42:19.0615401Z [ 18%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/poly_use_hint_88_avx2.c.o
+2026-12-30T14:42:19.0891506Z [ 19%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/polyz_unpack_17_avx2.c.o
+2026-12-30T14:42:19.1169515Z [ 20%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/polyz_unpack_19_avx2.c.o
+2026-12-30T14:42:19.3150957Z [ 21%] Building C object src/common/CMakeFiles/common.dir/sha2/sha2.c.o
+2026-12-30T14:42:19.3650514Z [ 22%] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3.c.o
+2026-12-30T14:42:19.4424468Z [ 23%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/rej_uniform_avx2.c.o
+2026-12-30T14:42:19.4863822Z [ 24%] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3x4.c.o
+2026-12-30T14:42:19.5721899Z [ 24%] Building C object src/common/CMakeFiles/common.dir/sha3/avx512vl_sha3.c.o
+2026-12-30T14:42:19.6238378Z [ 25%] Building C object src/common/CMakeFiles/common.dir/sha3/avx512vl_sha3x4.c.o
+2026-12-30T14:42:19.6626776Z [ 26%] Building C object src/common/CMakeFiles/common.dir/sha3/sha3.c.o
+2026-12-30T14:42:19.7236724Z [ 27%] Building C object src/common/CMakeFiles/common.dir/sha3/sha3x4.c.o
+2026-12-30T14:42:19.7682425Z [ 28%] Building C object src/common/CMakeFiles/common.dir/common.c.o
+2026-12-30T14:42:19.8051112Z [ 28%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/rej_uniform_eta2_avx2.c.o
+2026-12-30T14:42:19.8330302Z [ 29%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/rej_uniform_eta4_avx2.c.o
+2026-12-30T14:42:19.8403376Z [ 29%] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202.c.o
+2026-12-30T14:42:19.8771904Z [ 30%] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202x4.c.o
+2026-12-30T14:42:20.1961639Z [ 31%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/native/x86_64/src/rej_uniform_table.c.o
+2026-12-30T14:42:20.2259200Z [ 32%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/packing.c.o
+2026-12-30T14:42:20.2284034Z [ 33%] Building C object src/common/CMakeFiles/common.dir/rand/rand.c.o
+2026-12-30T14:42:20.2697669Z [ 33%] Built target common
+2026-12-30T14:42:20.2772474Z [ 34%] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600_plain64.dir/KeccakP-1600/plain-64bits/KeccakP-1600-opt64.c.o
+2026-12-30T14:42:20.2916390Z [ 35%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/poly.c.o
+2026-12-30T14:42:20.7471081Z [ 35%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/poly_kl.c.o
+2026-12-30T14:42:21.2666387Z [ 36%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/polyvec.c.o
+2026-12-30T14:42:21.3384702Z [ 37%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/polyvec_lazy.c.o
+2026-12-30T14:42:21.3927985Z [ 38%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_x86_64.dir/mldsa-native_ml-dsa-65_x86_64/mldsa/src/sign.c.o
+2026-12-30T14:42:21.8623271Z [ 38%] Built target ml_dsa_65_x86_64
+2026-12-30T14:42:21.8699208Z [ 39%] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600times4_serial.dir/KeccakP-1600times4/serial/KeccakP-1600-times4-on1.c.o
+2026-12-30T14:42:21.9181606Z [ 39%] Built target xkcp_low_keccakp_1600times4_serial
+2026-12-30T14:42:21.9261075Z [ 40%] Building ASM object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600_avx2.dir/KeccakP-1600/avx2/KeccakP-1600-AVX2.S.o
+2026-12-30T14:42:21.9393108Z [ 40%] Built target xkcp_low_keccakp_1600_avx2
+2026-12-30T14:42:21.9467566Z [ 41%] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600times4_avx2.dir/KeccakP-1600times4/avx2/KeccakP-1600-times4-SIMD256.c.o
+2026-12-30T14:42:22.7615892Z [ 41%] Built target xkcp_low_keccakp_1600_plain64
+2026-12-30T14:42:22.7701751Z [ 42%] Building ASM object src/common/sha3/avx512vl_low/CMakeFiles/sha3_avx512vl_low.dir/KeccakP-1600-AVX512VL.S.o
+2026-12-30T14:42:22.7824701Z [ 43%] Building ASM object src/common/sha3/avx512vl_low/CMakeFiles/sha3_avx512vl_low.dir/SHA3-AVX512VL.S.o
+2026-12-30T14:42:22.7964771Z [ 43%] Building ASM object src/common/sha3/avx512vl_low/CMakeFiles/sha3_avx512vl_low.dir/KeccakP-1600-times4-AVX512VL.S.o
+2026-12-30T14:42:22.8081663Z [ 44%] Building ASM object src/common/sha3/avx512vl_low/CMakeFiles/sha3_avx512vl_low.dir/SHA3-times4-AVX512VL.S.o
+2026-12-30T14:42:22.8219903Z [ 44%] Built target sha3_avx512vl_low
+2026-12-30T14:42:22.8299155Z [ 45%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/kem_ml_kem_768.c.o
+2026-12-30T14:42:22.8735862Z [ 45%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/compress.c.o
+2026-12-30T14:42:23.0815022Z [ 46%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/debug.c.o
+2026-12-30T14:42:23.1070033Z [ 47%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/indcpa.c.o
+2026-12-30T14:42:23.4797601Z [ 48%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/kem.c.o
+2026-12-30T14:42:23.8570716Z [ 49%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly.c.o
+2026-12-30T14:42:24.3101406Z [ 49%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly_k.c.o
+2026-12-30T14:42:24.6894186Z [ 50%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/sampling.c.o
+2026-12-30T14:42:24.7831405Z [ 50%] Built target xkcp_low_keccakp_1600times4_avx2
+2026-12-30T14:42:24.7964184Z [ 51%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/compress.c.o
+2026-12-30T14:42:24.8857166Z [ 52%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/debug.c.o
+2026-12-30T14:42:24.9132891Z [ 52%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/indcpa.c.o
+2026-12-30T14:42:25.1105926Z [ 53%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/verify.c.o
+2026-12-30T14:42:25.1367386Z [ 53%] Built target ml_kem_768_ref
+2026-12-30T14:42:25.1445087Z [ 54%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/sig_ml_dsa_65.c.o
+2026-12-30T14:42:25.1909875Z [ 55%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/ct.c.o
+2026-12-30T14:42:25.2171091Z [ 55%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/debug.c.o
+2026-12-30T14:42:25.2425689Z [ 56%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/packing.c.o
+2026-12-30T14:42:25.2702970Z [ 57%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/kem.c.o
+2026-12-30T14:42:25.3050677Z [ 58%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/poly.c.o
+2026-12-30T14:42:25.6310390Z [ 59%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/compress_consts.c.o
+2026-12-30T14:42:25.6588583Z [ 60%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/consts.c.o
+2026-12-30T14:42:25.6868330Z [ 61%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/intt_avx2_asm.S.o
+2026-12-30T14:42:25.7001271Z [ 61%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/ntt_avx2_asm.S.o
+2026-12-30T14:42:25.7126970Z [ 62%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/nttfrombytes_avx2_asm.S.o
+2026-12-30T14:42:25.7245649Z [ 63%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/ntttobytes_avx2_asm.S.o
+2026-12-30T14:42:25.7364028Z [ 64%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/nttunpack_avx2_asm.S.o
+2026-12-30T14:42:25.7483574Z [ 65%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_compress_d10_avx2_asm.S.o
+2026-12-30T14:42:25.7604349Z [ 66%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_compress_d11_avx2_asm.S.o
+2026-12-30T14:42:25.7720700Z [ 66%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_compress_d4_avx2_asm.S.o
+2026-12-30T14:42:25.7848255Z [ 67%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_compress_d5_avx2_asm.S.o
+2026-12-30T14:42:25.7957641Z [ 68%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_decompress_d10_avx2_asm.S.o
+2026-12-30T14:42:25.8006007Z [ 69%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/poly_kl.c.o
+2026-12-30T14:42:25.8077452Z [ 70%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_decompress_d11_avx2_asm.S.o
+2026-12-30T14:42:25.8192524Z [ 71%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_decompress_d4_avx2_asm.S.o
+2026-12-30T14:42:25.8309398Z [ 71%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_decompress_d5_avx2_asm.S.o
+2026-12-30T14:42:25.8424740Z [ 72%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/poly_mulcache_compute_avx2_asm.S.o
+2026-12-30T14:42:25.8542315Z [ 73%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S.o
+2026-12-30T14:42:25.8785696Z [ 74%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S.o
+2026-12-30T14:42:25.8910588Z [ 75%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S.o
+2026-12-30T14:42:25.9028549Z [ 75%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/reduce_avx2_asm.S.o
+2026-12-30T14:42:25.9145536Z [ 76%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/rej_uniform_avx2_asm.S.o
+2026-12-30T14:42:25.9261290Z [ 77%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/rej_uniform_table.c.o
+2026-12-30T14:42:25.9563011Z [ 78%] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/native/x86_64/src/tomont_avx2_asm.S.o
+2026-12-30T14:42:25.9679700Z [ 79%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/poly.c.o
+2026-12-30T14:42:26.3093675Z [ 79%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/poly_k.c.o
+2026-12-30T14:42:26.3487937Z [ 80%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/polyvec.c.o
+2026-12-30T14:42:26.4218804Z [ 80%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/polyvec_lazy.c.o
+2026-12-30T14:42:26.4724908Z [ 81%] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/sign.c.o
+2026-12-30T14:42:26.6517695Z [ 82%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/sampling.c.o
+2026-12-30T14:42:26.9479108Z [ 82%] Built target ml_dsa_65_ref
+2026-12-30T14:42:26.9559396Z [ 83%] Building C object src/common/CMakeFiles/internal.dir/aes/aes_impl.c.o
+2026-12-30T14:42:27.0136112Z [ 84%] Building C object src/common/CMakeFiles/internal.dir/aes/aes_c.c.o
+2026-12-30T14:42:27.0521487Z [ 85%] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_x86_64.dir/mlkem-native_ml-kem-768_x86_64/mlkem/src/verify.c.o
+2026-12-30T14:42:27.0819398Z [ 85%] Built target ml_kem_768_x86_64
+2026-12-30T14:42:27.0900407Z [ 86%] Building C object src/CMakeFiles/oqs.dir/kem/kem.c.o
+2026-12-30T14:42:27.1458109Z [ 87%] Building C object src/CMakeFiles/oqs.dir/sig/sig.c.o
+2026-12-30T14:42:27.2109504Z [ 87%] Building C object src/CMakeFiles/oqs.dir/sig_stfl/sig_stfl.c.o
+2026-12-30T14:42:27.2737492Z [ 88%] Linking C shared library ../lib/liboqs.so
+2026-12-30T14:42:27.3205738Z [ 88%] Built target oqs
+2026-12-30T14:42:27.3229619Z [ 88%] Building C object src/common/CMakeFiles/internal.dir/aes/aes128_ni.c.o
+2026-12-30T14:42:27.3533357Z [ 89%] Building C object src/common/CMakeFiles/internal.dir/aes/aes256_ni.c.o
+2026-12-30T14:42:27.4158030Z [ 90%] Building C object src/common/CMakeFiles/internal.dir/aes/aes.c.o
+2026-12-30T14:42:27.4507268Z [ 91%] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_impl.c.o
+2026-12-30T14:42:27.4602513Z [ 92%] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_c.c.o
+2026-12-30T14:42:27.4911522Z [ 92%] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2.c.o
+2026-12-30T14:42:27.5400038Z [ 93%] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3.c.o
+2026-12-30T14:42:27.6602995Z [ 94%] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3x4.c.o
+2026-12-30T14:42:27.7466742Z [ 95%] Building C object src/common/CMakeFiles/internal.dir/sha3/avx512vl_sha3.c.o
+2026-12-30T14:42:27.7994751Z [ 96%] Building C object src/common/CMakeFiles/internal.dir/sha3/avx512vl_sha3x4.c.o
+2026-12-30T14:42:27.8393293Z [ 97%] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3.c.o
+2026-12-30T14:42:27.8999295Z [ 97%] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3x4.c.o
+2026-12-30T14:42:27.9437518Z [ 98%] Building C object src/common/CMakeFiles/internal.dir/common.c.o
+2026-12-30T14:42:28.0070756Z [ 99%] Building C object src/common/CMakeFiles/internal.dir/rand/rand_nist.c.o
+2026-12-30T14:42:28.3242559Z [ 99%] Built target internal
+2026-12-30T14:42:28.3317288Z [100%] Linking C static library ../lib/liboqs-internal.a
+2026-12-30T14:42:28.4384283Z [100%] Built target oqs-internal
+2026-12-30T14:42:28.4531570Z Install the project...
+2026-12-30T14:42:28.4551637Z -- Install configuration: "Release"
+2026-12-30T14:42:28.4645630Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/cmake/liboqs/liboqsConfig.cmake
+2026-12-30T14:42:28.4647370Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/cmake/liboqs/liboqsConfigVersion.cmake
+2026-12-30T14:42:28.4649806Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/pkgconfig/liboqs.pc
+2026-12-30T14:42:28.4652058Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/liboqs.so.0.16.0
+2026-12-30T14:42:28.4660554Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/liboqs.so.9
+2026-12-30T14:42:28.4662091Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/liboqs.so
+2026-12-30T14:42:28.4663398Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/cmake/liboqs/liboqsTargets.cmake
+2026-12-30T14:42:28.4665120Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/lib/cmake/liboqs/liboqsTargets-release.cmake
+2026-12-30T14:42:28.4667689Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/oqs.h
+2026-12-30T14:42:28.4669160Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/aes_ops.h
+2026-12-30T14:42:28.4670912Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/common.h
+2026-12-30T14:42:28.4672482Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/rand.h
+2026-12-30T14:42:28.4674228Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/sha2_ops.h
+2026-12-30T14:42:28.4675768Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/sha3_ops.h
+2026-12-30T14:42:28.4677793Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/sha3x4_ops.h
+2026-12-30T14:42:28.4679254Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/kem.h
+2026-12-30T14:42:28.4681139Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/sig.h
+2026-12-30T14:42:28.4683240Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/sig_stfl.h
+2026-12-30T14:42:28.4685257Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/kem_ml_kem.h
+2026-12-30T14:42:28.4686973Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/sig_ml_dsa.h
+2026-12-30T14:42:28.4688985Z -- Installing: /home/runner/work/hubstry-security/hubstry-security/.tls-build/oqs/include/oqs/oqsconfig.h
+2026-12-30T14:42:28.8076409Z ##[group]Run export OQS_INSTALL_PATH="$PWD/.tls-build/oqs"
+2026-12-30T14:42:28.8077130Z [36;1mexport OQS_INSTALL_PATH="$PWD/.tls-build/oqs"[0m
+2026-12-30T14:42:28.8077582Z [36;1mexport LD_LIBRARY_PATH="$OQS_INSTALL_PATH/lib"[0m
+2026-12-30T14:42:28.8078145Z [36;1m.venv/bin/python -m pytest -q -s bench/tls_compare/test_determinism.py | tee results/test.log[0m
+2026-12-30T14:42:28.8079058Z [36;1m.venv/bin/python -m bench.tls_compare.measure results/primary.json[0m
+2026-12-30T14:42:28.8124576Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T14:42:28.8124903Z env:
+2026-12-30T14:42:28.8125157Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:28.8125602Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-30T14:42:28.8126035Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:28.8126409Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:28.8127009Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:28.8127391Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-30T14:42:28.8127705Z ##[endgroup]
+2026-12-30T14:42:29.2579373Z liboqs-python faulthandler is disabled
+2026-12-30T14:42:29.4218080Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:29.4341259Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:29.4515524Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:29.6912291Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:29.7057001Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:29.7224739Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:29.9320328Z chain 64 [16004, 15827] 5 identical
+2026-12-30T14:42:29.9320879Z chain 1024 [16964, 15827] 5 identical
+2026-12-30T14:42:29.9321376Z chain 16355 [32295, 15827] 5 identical
+2026-12-30T14:42:29.9321830Z chain 16384 [32324, 15827] 5 identical
+2026-12-30T14:42:29.9322271Z leaf 64 [10490, 10313] 5 identical
+2026-12-30T14:42:29.9322707Z leaf 1024 [11450, 10313] 5 identical
+2026-12-30T14:42:29.9323159Z leaf 16355 [26781, 10313] 5 identical
+2026-12-30T14:42:29.9323624Z leaf 16384 [26810, 10313] 5 identical
+2026-12-30T14:42:29.9324076Z rpk 64 [6921, 6742] 5 identical
+2026-12-30T14:42:29.9324499Z rpk 1024 [7881, 6742] 5 identical
+2026-12-30T14:42:29.9324912Z rpk 16355 [23212, 6742] 5 identical
+2026-12-30T14:42:29.9325363Z rpk 16384 [23241, 6742] 5 identical
+2026-12-30T14:42:29.9325804Z hsl 64 [4722, 4548] 4 identical
+2026-12-30T14:42:29.9326232Z hsl 1024 [5682, 4548] 4 identical
+2026-12-30T14:42:29.9326920Z hsl 16355 [21013, 4548] 4 identical
+2026-12-30T14:42:29.9327384Z hsl 16384 [21075, 4548] 4 identical
+2026-12-30T14:42:29.9448573Z .
+2026-12-30T14:42:29.9448910Z 1 passed in 0.78s
+2026-12-30T14:42:30.0484314Z liboqs-python faulthandler is disabled
+2026-12-30T14:42:30.1231993Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:30.1373498Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:30.1557326Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:30.3829118Z {"openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)", "liboqs": "0.16.0", "binding": "0.16.0.2", "cryptography": "51.0.1", "credentials": {"root": "bcf7d1748390bc043ba76866cab94944c2d8df170ffb7dda9343e8a5a4702f1f", "issuer": "28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "client": "0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "client.spki": "47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8", "server": "1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "server.spki": "2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9"}, "rows": [{"mode": "chain", "size": 64, "blocks": {"handshake": [15894, 15803], "data": [86, 0], "close": [24, 24]}, "totals": [16004, 15827], "handshake_flights": [[0, 1371], [1, 15803], [0, 14523]], "flights": [[0, 1371], [1, 15803], [0, 14609], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["data", 86], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 11104", "message 11 11082", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 86", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 11104", "message 11 11082", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 11, 11, 1, 1], "fits_iw10": [true, false, false, true, true], "total": 25, "payload_total": 31831, "block_totals": {"handshake": 31697, "data": 86, "close": 48}, "handshake_segments": [1, 11, 10], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "chain", "size": 1024, "blocks": {"handshake": [15894, 15803], "data": [1046, 0], "close": [24, 24]}, "totals": [16964, 15827], "handshake_flights": [[0, 1371], [1, 15803], [0, 14523]], "flights": [[0, 1371], [1, 15803], [0, 15569], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["data", 1046], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 11104", "message 11 11082", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 1046", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 11104", "message 11 11082", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 11, 11, 1, 1], "fits_iw10": [true, false, false, true, true], "total": 25, "payload_total": 32791, "block_totals": {"handshake": 31697, "data": 1046, "close": 48}, "handshake_segments": [1, 11, 10], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "chain", "size": 16355, "blocks": {"handshake": [15894, 15803], "data": [16377, 0], "close": [24, 24]}, "totals": [32295, 15827], "handshake_flights": [[0, 1371], [1, 15803], [0, 14523]], "flights": [[0, 1371], [1, 15803], [0, 30900], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["data", 16377], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 11104", "message 11 11082", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 16377", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 11104", "message 11 11082", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 11, 22, 1, 1], "fits_iw10": [true, false, false, true, true], "total": 36, "payload_total": 48122, "block_totals": {"handshake": 31697, "data": 16377, "close": 48}, "handshake_segments": [1, 11, 10], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "chain", "size": 16384, "blocks": {"handshake": [15894, 15803], "data": [16406, 0], "close": [24, 24]}, "totals": [32324, 15827], "handshake_flights": [[0, 1371], [1, 15803], [0, 14523]], "flights": [[0, 1371], [1, 15803], [0, 30929], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["data", 16406], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 11104], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 11104", "message 11 11082", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 16406", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 11104", "message 11 11082", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "credential 5509 28acf835e98db1b8ed2d2d522d68ed08a6b6f58e206817fe7472d44b6f436938", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 11, 22, 1, 1], "fits_iw10": [true, false, false, true, true], "total": 36, "payload_total": 48151, "block_totals": {"handshake": 31697, "data": 16406, "close": 48}, "handshake_segments": [1, 11, 10], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "leaf", "size": 64, "blocks": {"handshake": [10380, 10289], "data": [86, 0], "close": [24, 24]}, "totals": [10490, 10313], "handshake_flights": [[0, 1371], [1, 10289], [0, 9009]], "flights": [[0, 1371], [1, 10289], [0, 9095], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["data", 86], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 5590", "message 11 5568", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 86", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 5590", "message 11 5568", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 8, 7, 1, 1], "fits_iw10": [true, true, true, true, true], "total": 18, "payload_total": 20803, "block_totals": {"handshake": 20669, "data": 86, "close": 48}, "handshake_segments": [1, 8, 7], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "leaf", "size": 1024, "blocks": {"handshake": [10380, 10289], "data": [1046, 0], "close": [24, 24]}, "totals": [11450, 10313], "handshake_flights": [[0, 1371], [1, 10289], [0, 9009]], "flights": [[0, 1371], [1, 10289], [0, 10055], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["data", 1046], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 5590", "message 11 5568", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 1046", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 5590", "message 11 5568", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 8, 7, 1, 1], "fits_iw10": [true, true, true, true, true], "total": 18, "payload_total": 21763, "block_totals": {"handshake": 20669, "data": 1046, "close": 48}, "handshake_segments": [1, 8, 7], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "leaf", "size": 16355, "blocks": {"handshake": [10380, 10289], "data": [16377, 0], "close": [24, 24]}, "totals": [26781, 10313], "handshake_flights": [[0, 1371], [1, 10289], [0, 9009]], "flights": [[0, 1371], [1, 10289], [0, 25386], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["data", 16377], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 5590", "message 11 5568", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 16377", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 5590", "message 11 5568", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 8, 18, 1, 1], "fits_iw10": [true, true, false, true, true], "total": 29, "payload_total": 37094, "block_totals": {"handshake": 20669, "data": 16377, "close": 48}, "handshake_segments": [1, 8, 7], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "leaf", "size": 16384, "blocks": {"handshake": [10380, 10289], "data": [16406, 0], "close": [24, 24]}, "totals": [26810, 10313], "handshake_flights": [[0, 1371], [1, 10289], [0, 9009]], "flights": [[0, 1371], [1, 10289], [0, 25415], [1, 24], [0, 24]], "records": [[["handshake", 1371], ["handshake", 6], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["data", 16406], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 28], ["handshake", 37], ["handshake", 5590], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1371", "message 1 1366", "record handshake 20 6", "record handshake 23 5590", "message 11 5568", "credential 5555 0ddb4dd7735240080ae87792a56d00172f09e0be60488fc633809a306b12b753", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 16406", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 28", "message 8 6", "record handshake 23 37", "message 13 15", "record handshake 23 5590", "message 11 5568", "credential 5555 1c1704dadb2bce327622f89727a92bb49668ba0e8d2e61d1cfed96b927c9bd0e", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 8, 18, 1, 1], "fits_iw10": [true, true, false, true, true], "total": 29, "payload_total": 37123, "block_totals": {"handshake": 20669, "data": 16406, "close": 48}, "handshake_segments": [1, 8, 7], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "rpk", "size": 64, "blocks": {"handshake": [6811, 6718], "data": [86, 0], "close": [24, 24]}, "totals": [6921, 6742], "handshake_flights": [[0, 1383], [1, 6718], [0, 5428]], "flights": [[0, 1383], [1, 6718], [0, 5514], [1, 24], [0, 24]], "records": [[["handshake", 1383], ["handshake", 6], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["data", 86], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 38], ["handshake", 37], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1383", "message 1 1378", "record handshake 20 6", "record handshake 23 2009", "message 11 1987", "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 86", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 38", "message 8 16", "record handshake 23 37", "message 13 15", "record handshake 23 2009", "message 11 1987", "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 5, 4, 1, 1], "fits_iw10": [true, true, true, true, true], "total": 12, "payload_total": 13663, "block_totals": {"handshake": 13529, "data": 86, "close": 48}, "handshake_segments": [1, 5, 4], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "rpk", "size": 1024, "blocks": {"handshake": [6811, 6718], "data": [1046, 0], "close": [24, 24]}, "totals": [7881, 6742], "handshake_flights": [[0, 1383], [1, 6718], [0, 5428]], "flights": [[0, 1383], [1, 6718], [0, 6474], [1, 24], [0, 24]], "records": [[["handshake", 1383], ["handshake", 6], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["data", 1046], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 38], ["handshake", 37], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1383", "message 1 1378", "record handshake 20 6", "record handshake 23 2009", "message 11 1987", "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 1046", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 38", "message 8 16", "record handshake 23 37", "message 13 15", "record handshake 23 2009", "message 11 1987", "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 5, 5, 1, 1], "fits_iw10": [true, true, true, true, true], "total": 13, "payload_total": 14623, "block_totals": {"handshake": 13529, "data": 1046, "close": 48}, "handshake_segments": [1, 5, 4], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "rpk", "size": 16355, "blocks": {"handshake": [6811, 6718], "data": [16377, 0], "close": [24, 24]}, "totals": [23212, 6742], "handshake_flights": [[0, 1383], [1, 6718], [0, 5428]], "flights": [[0, 1383], [1, 6718], [0, 21805], [1, 24], [0, 24]], "records": [[["handshake", 1383], ["handshake", 6], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["data", 16377], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 38], ["handshake", 37], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1383", "message 1 1378", "record handshake 20 6", "record handshake 23 2009", "message 11 1987", "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 16377", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 38", "message 8 16", "record handshake 23 37", "message 13 15", "record handshake 23 2009", "message 11 1987", "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 5, 15, 1, 1], "fits_iw10": [true, true, false, true, true], "total": 23, "payload_total": 29954, "block_totals": {"handshake": 13529, "data": 16377, "close": 48}, "handshake_segments": [1, 5, 4], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "rpk", "size": 16384, "blocks": {"handshake": [6811, 6718], "data": [16406, 0], "close": [24, 24]}, "totals": [23241, 6742], "handshake_flights": [[0, 1383], [1, 6718], [0, 5428]], "flights": [[0, 1383], [1, 6718], [0, 21834], [1, 24], [0, 24]], "records": [[["handshake", 1383], ["handshake", 6], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["data", 16406], ["close", 24]], [["handshake", 1215], ["handshake", 6], ["handshake", 38], ["handshake", 37], ["handshake", 2009], ["handshake", 3339], ["handshake", 74], ["close", 24]]], "hrr": 0, "first_share": ["11ec", 1216], "openssl": [["record handshake 22 1383", "message 1 1378", "record handshake 20 6", "record handshake 23 2009", "message 11 1987", "credential 1974 47338a143a5ea96e3c8bf1983199caf3b6804eac05befb6980c51258e29566d8", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record data 23 16406", "record close 23 24", "close_notify", "complete"], ["record handshake 22 1215", "message 2 1210", "record handshake 20 6", "record handshake 23 38", "message 8 16", "record handshake 23 37", "message 13 15", "record handshake 23 2009", "message 11 1987", "credential 1974 2f75725a93ed652270842499437753635a6bd25c81d02103f1ac5f19949e48e9", "record handshake 23 3339", "message 15 3317", "signature 0905 3309", "record handshake 23 74", "message 20 52", "verified TLSv1.3 TLS_AES_256_GCM_SHA384 X25519MLKEM768", "record close 23 24", "close_notify", "complete"]], "derived": {"segments": [1, 5, 15, 1, 1], "fits_iw10": [true, true, false, true, true], "total": 23, "payload_total": 29983, "block_totals": {"handshake": 13529, "data": 16406, "close": 48}, "handshake_segments": [1, 5, 4], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 22}}, {"mode": "hsl", "size": 64, "blocks": {"handshake": [4625, 4515], "data": [97, 0], "close": [0, 33]}, "totals": [4722, 4548], "handshake_flights": [[0, 1278], [1, 4515], [0, 3347]], "flights": [[0, 1278], [1, 4515], [0, 3444], [1, 33]], "records": [[["handshake", 1278], ["handshake", 3347], ["data", 97]], [["handshake", 4515], ["close", 33]]], "hrr": null, "first_share": null, "openssl": null, "derived": {"segments": [1, 4, 3, 1], "fits_iw10": [true, true, true, true], "total": 9, "payload_total": 9270, "block_totals": {"handshake": 9140, "data": 97, "close": 33}, "handshake_segments": [1, 4, 3], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 33}}, {"mode": "hsl", "size": 1024, "blocks": {"handshake": [4625, 4515], "data": [1057, 0], "close": [0, 33]}, "totals": [5682, 4548], "handshake_flights": [[0, 1278], [1, 4515], [0, 3347]], "flights": [[0, 1278], [1, 4515], [0, 4404], [1, 33]], "records": [[["handshake", 1278], ["handshake", 3347], ["data", 1057]], [["handshake", 4515], ["close", 33]]], "hrr": null, "first_share": null, "openssl": null, "derived": {"segments": [1, 4, 4, 1], "fits_iw10": [true, true, true, true], "total": 10, "payload_total": 10230, "block_totals": {"handshake": 9140, "data": 1057, "close": 33}, "handshake_segments": [1, 4, 3], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 33}}, {"mode": "hsl", "size": 16355, "blocks": {"handshake": [4625, 4515], "data": [16388, 0], "close": [0, 33]}, "totals": [21013, 4548], "handshake_flights": [[0, 1278], [1, 4515], [0, 3347]], "flights": [[0, 1278], [1, 4515], [0, 19735], [1, 33]], "records": [[["handshake", 1278], ["handshake", 3347], ["data", 16388]], [["handshake", 4515], ["close", 33]]], "hrr": null, "first_share": null, "openssl": null, "derived": {"segments": [1, 4, 14, 1], "fits_iw10": [true, true, false, true], "total": 20, "payload_total": 25561, "block_totals": {"handshake": 9140, "data": 16388, "close": 33}, "handshake_segments": [1, 4, 3], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 33}}, {"mode": "hsl", "size": 16384, "blocks": {"handshake": [4625, 4515], "data": [16450, 0], "close": [0, 33]}, "totals": [21075, 4548], "handshake_flights": [[0, 1278], [1, 4515], [0, 3347]], "flights": [[0, 1278], [1, 4515], [0, 19797], [1, 33]], "records": [[["handshake", 1278], ["handshake", 3347], ["data", 16388], ["data", 62]], [["handshake", 4515], ["close", 33]]], "hrr": null, "first_share": null, "openssl": null, "derived": {"segments": [1, 4, 14, 1], "fits_iw10": [true, true, false, true], "total": 20, "payload_total": 25623, "block_totals": {"handshake": 9140, "data": 16450, "close": 33}, "handshake_segments": [1, 4, 3], "initiator_rtt": 1.0, "responder_rtt": 1.5, "excess": 66}}]}
+2026-12-30T14:42:30.3977957Z ##[group]Run sudo apt-get update -q
+2026-12-30T14:42:30.3978305Z [36;1msudo apt-get update -q[0m
+2026-12-30T14:42:30.3978597Z [36;1msudo apt-get install -y iproute2 ethtool[0m
+2026-12-30T14:42:30.3978934Z [36;1mif ! sudo modprobe sch_netem; then[0m
+2026-12-30T14:42:30.3979318Z [36;1m  sudo apt-get install -y "linux-modules-extra-$(uname -r)"[0m
+2026-12-30T14:42:30.3979690Z [36;1m  sudo modprobe sch_netem[0m
+2026-12-30T14:42:30.3979932Z [36;1mfi[0m
+2026-12-30T14:42:30.3980244Z [36;1msudo bash bench/tls_compare/netns.sh 10 2>&1 | tee results/network.log[0m
+2026-12-30T14:42:30.4022053Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T14:42:30.4022385Z env:
+2026-12-30T14:42:30.4022644Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:30.4023072Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-30T14:42:30.4023512Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:30.4023911Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:30.4024296Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:42:30.4024672Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-30T14:42:30.4024986Z ##[endgroup]
+2026-12-30T14:42:30.4771534Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-30T14:42:30.5134845Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-30T14:42:30.5136280Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-30T14:42:30.5158047Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-30T14:42:30.5170758Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-30T14:42:30.5249580Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-30T14:42:30.6519506Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-30T14:42:30.6621073Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1026 kB]
+2026-12-30T14:42:30.6727649Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [948 kB]
+2026-12-30T14:42:30.6984118Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+2026-12-30T14:42:30.7067913Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+2026-12-30T14:42:30.7086348Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1761 kB]
+2026-12-30T14:42:30.7179013Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+2026-12-30T14:42:30.7183173Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2153 kB]
+2026-12-30T14:42:30.7289257Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+2026-12-30T14:42:30.7318230Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.9 kB]
+2026-12-30T14:42:30.7330477Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+2026-12-30T14:42:30.7635935Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+2026-12-30T14:42:30.7645878Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+2026-12-30T14:42:30.8546791Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1319 kB]
+2026-12-30T14:42:30.8614531Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [262 kB]
+2026-12-30T14:42:30.8635247Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1298 kB]
+2026-12-30T14:42:30.8690202Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [277 kB]
+2026-12-30T14:42:30.8711130Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1983 kB]
+2026-12-30T14:42:30.8792309Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [453 kB]
+2026-12-30T14:42:30.8815121Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-30T14:42:30.8822797Z Get:27 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-30T14:42:36.0569902Z Fetched 14.9 MB in 1s (10.4 MB/s)
+2026-12-30T14:42:37.7427361Z Reading package lists...
+2026-12-30T14:42:37.7832581Z Reading package lists...
+2026-12-30T14:42:38.1215486Z Building dependency tree...
+2026-12-30T14:42:38.1223203Z Reading state information...
+2026-12-30T14:42:38.2913957Z iproute2 is already the newest version (6.1.0-1ubuntu6.4).
+2026-12-30T14:42:38.2914672Z ethtool is already the newest version (1:6.7-1build1).
+2026-12-30T14:42:38.2915243Z ethtool set to manually installed.
+2026-12-30T14:42:38.2915821Z 0 upgraded, 0 newly installed, 0 to remove and 257 not upgraded.
+2026-12-30T14:42:38.4052032Z tcp-segmentation-offload: off
+2026-12-30T14:42:38.4066018Z generic-segmentation-offload: off
+2026-12-30T14:42:38.4080627Z generic-receive-offload: off
+2026-12-30T14:42:38.4099733Z 3: wireI@if2: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc netem state LOWERLAYERDOWN mode DEFAULT group default qlen 1000\    link/ether 4a:a1:ea:8f:0a:83 brd ff:ff:ff:ff:ff:ff link-netns tls-r-15221
+2026-12-30T14:42:38.4201751Z tcp-segmentation-offload: off
+2026-12-30T14:42:38.4215594Z generic-segmentation-offload: off
+2026-12-30T14:42:38.4229490Z generic-receive-offload: off
+2026-12-30T14:42:38.4250266Z 2: wireR@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc netem state UP mode DEFAULT group default qlen 1000\    link/ether 06:8a:65:c1:3f:67 brd ff:ff:ff:ff:ff:ff link-netns tls-i-15221
+2026-12-30T14:42:38.4329302Z qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms
+2026-12-30T14:42:38.4356436Z qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms
+2026-12-30T14:42:38.5140695Z liboqs-python faulthandler is disabled
+2026-12-30T14:42:38.5917496Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:38.6045348Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:38.6210246Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:42:47.9297899Z SECONDARY 0 {'mode': 'chain', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 227.3500195, 'mad_ms': 0.11591950000000395}
+2026-12-30T14:42:47.9299217Z SECONDARY 0 {'mode': 'leaf', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.38388, 'mad_ms': 0.4584184999999934}
+2026-12-30T14:42:47.9300045Z SECONDARY 0 {'mode': 'rpk', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.626545, 'mad_ms': 0.29234049999999456}
+2026-12-30T14:42:47.9300858Z SECONDARY 0 {'mode': 'hsl', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 102.672447, 'mad_ms': 0.14492249999999984}
+2026-12-30T14:42:57.1702922Z SECONDARY 0 {'mode': 'chain', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 227.26449250000002, 'mad_ms': 0.04423199999997962}
+2026-12-30T14:42:57.1703783Z SECONDARY 0 {'mode': 'leaf', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 128.879709, 'mad_ms': 0.4571889999999996}
+2026-12-30T14:42:57.1704818Z SECONDARY 0 {'mode': 'rpk', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 129.5042605, 'mad_ms': 0.45404299999998443}
+2026-12-30T14:42:57.1705538Z SECONDARY 0 {'mode': 'hsl', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 102.6106715, 'mad_ms': 0.1659594999999925}
+2026-12-30T14:43:07.9325622Z SECONDARY 0 {'mode': 'chain', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 227.2857735, 'mad_ms': 0.05243150000001151}
+2026-12-30T14:43:07.9327161Z SECONDARY 0 {'mode': 'leaf', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 179.529835, 'mad_ms': 0.9884185000000087}
+2026-12-30T14:43:07.9328708Z SECONDARY 0 {'mode': 'rpk', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 180.3270705, 'mad_ms': 0.697046499999999}
+2026-12-30T14:43:07.9329549Z SECONDARY 0 {'mode': 'hsl', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 152.3980965, 'mad_ms': 0.0984084999999908}
+2026-12-30T14:43:18.6912735Z SECONDARY 0 {'mode': 'chain', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 227.2969405, 'mad_ms': 0.05116350000000125}
+2026-12-30T14:43:18.6914185Z SECONDARY 0 {'mode': 'leaf', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.522112, 'mad_ms': 0.7014999999999816}
+2026-12-30T14:43:18.6915551Z SECONDARY 0 {'mode': 'rpk', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.052196, 'mad_ms': 0.5280169999999913}
+2026-12-30T14:43:18.6917040Z SECONDARY 0 {'mode': 'hsl', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 152.3314525, 'mad_ms': 0.0751885000000101}
+2026-12-30T14:43:18.7131078Z qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms
+2026-12-30T14:43:18.7131750Z  Sent 3137800 bytes 4057 pkt (dropped 0, overlimits 0 requeues 0) 
+2026-12-30T14:43:18.7132338Z  backlog 0b 0p requeues 0
+2026-12-30T14:43:18.7158845Z qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms
+2026-12-30T14:43:18.7159371Z  Sent 1667680 bytes 2562 pkt (dropped 0, overlimits 0 requeues 0) 
+2026-12-30T14:43:18.7159742Z  backlog 0b 0p requeues 0
+2026-12-30T14:43:18.7241001Z qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 1%
+2026-12-30T14:43:18.7268122Z qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 1%
+2026-12-30T14:43:18.8031197Z liboqs-python faulthandler is disabled
+2026-12-30T14:43:18.8803604Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:43:18.8933628Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:43:18.9094386Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:43:28.7170820Z SECONDARY 1 {'mode': 'chain', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 227.362189, 'mad_ms': 0.09900850000001071}
+2026-12-30T14:43:28.7172242Z SECONDARY 1 {'mode': 'leaf', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.72851500000002, 'mad_ms': 0.9765830000000051}
+2026-12-30T14:43:28.7173532Z SECONDARY 1 {'mode': 'rpk', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 130.551848, 'mad_ms': 0.5298925000000025}
+2026-12-30T14:43:28.7174470Z SECONDARY 1 {'mode': 'hsl', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 102.69357249999999, 'mad_ms': 0.19653350000001524}
+2026-12-30T14:43:40.7472599Z SECONDARY 1 {'mode': 'chain', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 227.3082795, 'mad_ms': 0.2777889999999985}
+2026-12-30T14:43:40.7473627Z SECONDARY 1 {'mode': 'leaf', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 129.53315, 'mad_ms': 0.5212865000000022}
+2026-12-30T14:43:40.7474468Z SECONDARY 1 {'mode': 'rpk', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 131.0779305, 'mad_ms': 0.7424680000000166}
+2026-12-30T14:43:40.7475314Z SECONDARY 1 {'mode': 'hsl', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 102.6632865, 'mad_ms': 0.155863999999994}
+2026-12-30T14:43:54.9945864Z SECONDARY 1 {'mode': 'chain', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 227.420661, 'mad_ms': 0.17367649999999912}
+2026-12-30T14:43:54.9947318Z SECONDARY 1 {'mode': 'leaf', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 180.2752215, 'mad_ms': 1.7007944999999864}
+2026-12-30T14:43:54.9948768Z SECONDARY 1 {'mode': 'rpk', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 179.078463, 'mad_ms': 0.332059000000001}
+2026-12-30T14:43:54.9949855Z SECONDARY 1 {'mode': 'hsl', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 152.363087, 'mad_ms': 0.17965699999999174}
+2026-12-30T14:44:09.1147387Z SECONDARY 1 {'mode': 'chain', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 227.34567349999998, 'mad_ms': 0.05177949999998077}
+2026-12-30T14:44:09.1148598Z SECONDARY 1 {'mode': 'leaf', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 180.924632, 'mad_ms': 1.7823680000000053}
+2026-12-30T14:44:09.1149543Z SECONDARY 1 {'mode': 'rpk', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.643511, 'mad_ms': 0.9923899999999861}
+2026-12-30T14:44:09.1150304Z SECONDARY 1 {'mode': 'hsl', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 152.4710945, 'mad_ms': 0.22896149999999693}
+2026-12-30T14:44:09.1370803Z qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 1%
+2026-12-30T14:44:09.1371571Z  Sent 6275224 bytes 8101 pkt (dropped 36, overlimits 0 requeues 0) 
+2026-12-30T14:44:09.1372170Z  backlog 0b 0p requeues 0
+2026-12-30T14:44:09.1398039Z qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 1%
+2026-12-30T14:44:09.1398806Z  Sent 3338808 bytes 5168 pkt (dropped 25, overlimits 0 requeues 0) 
+2026-12-30T14:44:09.1399317Z  backlog 0b 0p requeues 0
+2026-12-30T14:44:09.1477980Z qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 5%
+2026-12-30T14:44:09.1504469Z qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 5%
+2026-12-30T14:44:09.2272171Z liboqs-python faulthandler is disabled
+2026-12-30T14:44:09.3014708Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:44:09.3183005Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:44:09.3341719Z Warning: Not using -key or -newkey for signing since -CA option is given
+2026-12-30T14:44:26.2960320Z SECONDARY 5 {'mode': 'chain', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 227.337651, 'mad_ms': 0.061334999999999695}
+2026-12-30T14:44:26.2961484Z SECONDARY 5 {'mode': 'leaf', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 129.542686, 'mad_ms': 0.6632595000000094}
+2026-12-30T14:44:26.2962833Z SECONDARY 5 {'mode': 'rpk', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 130.62179600000002, 'mad_ms': 1.5967205000000178}
+2026-12-30T14:44:26.2964200Z SECONDARY 5 {'mode': 'hsl', 'size': 64, 'successes': 10, 'failures': 0, 'median_ms': 102.712639, 'mad_ms': 0.3698684999999955}
+2026-12-30T14:44:42.6521961Z SECONDARY 5 {'mode': 'chain', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 227.2926005, 'mad_ms': 0.19264249999999095}
+2026-12-30T14:44:42.6523314Z SECONDARY 5 {'mode': 'leaf', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 153.9977925, 'mad_ms': 25.7028035}
+2026-12-30T14:44:42.6524624Z SECONDARY 5 {'mode': 'rpk', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 131.9529215, 'mad_ms': 2.8078634999999963}
+2026-12-30T14:44:42.6525613Z SECONDARY 5 {'mode': 'hsl', 'size': 1024, 'successes': 10, 'failures': 0, 'median_ms': 102.660394, 'mad_ms': 0.18662199999999984}
+2026-12-30T14:45:07.7331549Z SECONDARY 5 {'mode': 'chain', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 278.1199575, 'mad_ms': 8.073566499999998}
+2026-12-30T14:45:07.7332829Z SECONDARY 5 {'mode': 'leaf', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 179.8837535, 'mad_ms': 1.4830230000000029}
+2026-12-30T14:45:07.7334129Z SECONDARY 5 {'mode': 'rpk', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 254.688852, 'mad_ms': 74.115518}
+2026-12-30T14:45:07.7335092Z SECONDARY 5 {'mode': 'hsl', 'size': 16355, 'successes': 10, 'failures': 0, 'median_ms': 152.5713495, 'mad_ms': 0.3255499999999927}
+2026-12-30T14:45:37.9107998Z SECONDARY 5 {'mode': 'chain', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 277.1136695, 'mad_ms': 17.80777049999999}
+2026-12-30T14:45:37.9109657Z SECONDARY 5 {'mode': 'leaf', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 179.60265850000002, 'mad_ms': 0.7265845000000013}
+2026-12-30T14:45:37.9110832Z SECONDARY 5 {'mode': 'rpk', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 229.8771685, 'mad_ms': 48.75391850000001}
+2026-12-30T14:45:37.9111713Z SECONDARY 5 {'mode': 'hsl', 'size': 16384, 'successes': 10, 'failures': 0, 'median_ms': 152.6164165, 'mad_ms': 0.48375750000001005}
+2026-12-30T14:45:37.9332884Z qdisc netem 8001: root refcnt 5 limit 1000 delay 25ms loss 5%
+2026-12-30T14:45:37.9333619Z  Sent 9414538 bytes 12126 pkt (dropped 185, overlimits 0 requeues 0) 
+2026-12-30T14:45:37.9334021Z  backlog 0b 0p requeues 0
+2026-12-30T14:45:37.9360205Z qdisc netem 8002: root refcnt 5 limit 1000 delay 25ms loss 5%
+2026-12-30T14:45:37.9360729Z  Sent 5016565 bytes 7832 pkt (dropped 141, overlimits 0 requeues 0) 
+2026-12-30T14:45:37.9361159Z  backlog 0b 0p requeues 0
+2026-12-30T14:45:37.9514544Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-30T14:45:37.9514962Z with:
+2026-12-30T14:45:37.9515163Z   name: tls-compare-52772280796-1
+2026-12-30T14:45:37.9515408Z   path: results/
+2026-12-30T14:45:37.9515613Z   if-no-files-found: error
+2026-12-30T14:45:37.9515841Z   retention-days: 14
+2026-12-30T14:45:37.9516056Z   compression-level: 6
+2026-12-30T14:45:37.9516277Z   overwrite: false
+2026-12-30T14:45:37.9516493Z   include-hidden-files: false
+2026-12-30T14:45:37.9517021Z env:
+2026-12-30T14:45:37.9517271Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:45:37.9517707Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-30T14:45:37.9518139Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:45:37.9518526Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:45:37.9518911Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T14:45:37.9519349Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-30T14:45:37.9519675Z ##[endgroup]
+2026-12-30T14:45:38.1273864Z (node:16254) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T14:45:38.1275176Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T14:45:38.1414809Z With the provided path, there will be 7 files uploaded
+2026-12-30T14:45:38.1423329Z Artifact name is valid!
+2026-12-30T14:45:38.1423919Z Root directory input is valid!
+2026-12-30T14:45:38.4414464Z Beginning upload of artifact content to blob storage
+2026-12-30T14:45:38.4766316Z (node:16254) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-30T14:45:38.6410079Z Uploaded bytes 15863
+2026-12-30T14:45:38.6830080Z Finished uploading artifact content to blob storage!
+2026-12-30T14:45:38.6830966Z SHA256 digest of uploaded artifact zip is 15bc57e66bbb252e098e87035ee3e0fb88cc7f65ab616ecc9fb3f0ffa1a3e54b
+2026-12-30T14:45:38.6832593Z Finalizing artifact upload
+2026-12-30T14:45:39.0434121Z Artifact tls-compare-52772280796-1.zip successfully finalized. Artifact ID 18249353627
+2026-12-30T14:45:39.0435874Z Artifact tls-compare-52772280796-1 has been successfully uploaded! Final size is 15863 bytes. Artifact ID is 18249353627
+2026-12-30T14:45:39.0442377Z Artifact download URL: https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/52772280796/artifacts/18249353627
+2026-12-30T14:45:39.1244378Z Post job cleanup.
+2026-12-30T14:45:39.2282932Z (node:16280) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T14:45:39.2283861Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T14:45:39.2493236Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hubstry-security/hubstry-security --files-from manifest.txt --use-compress-program zstdmt
+2026-12-30T14:45:39.5776734Z (node:16280) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-30T14:45:40.5694985Z Sent 53341391 of 53341391 (100.0%), 50.9 MBs/sec
+2026-12-30T14:45:40.8261341Z Cache saved with key: tls-compare-ubuntu2404-x64-3.5.10-83c31ecf436ca3f43a52b767cf8b837db10d7ee05c587761c22a6f8c77b709bf
+2026-12-30T14:45:40.8437437Z Post job cleanup.
+2026-12-30T14:45:40.9822715Z Post job cleanup.
+2026-12-30T14:45:41.0799779Z [command]/usr/bin/git version
+2026-12-30T14:45:41.0880168Z git version 2.56.1
+2026-12-30T14:45:41.0922204Z Temporarily overriding HOME='/home/runner/work/_temp/bb1f088f-6edd-4ee5-b5f8-9a1aae31c377' before making global git config changes
+2026-12-30T14:45:41.0923874Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T14:45:41.0927987Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hubstry-security/hubstry-security
+2026-12-30T14:45:41.0963113Z Removing SSH command configuration
+2026-12-30T14:45:41.0970229Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T14:45:41.1048859Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T14:45:41.1317405Z Removing HTTP extra header
+2026-12-30T14:45:41.1318639Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T14:45:41.1363929Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T14:45:41.1658124Z Removing includeIf entries pointing to credentials config files
+2026-12-30T14:45:41.1668792Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T14:45:41.1717659Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T14:45:41.2200771Z Cleaning up orphan processes
+2026-12-30T14:45:41.2565456Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

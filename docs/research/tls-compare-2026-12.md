@@ -90,21 +90,52 @@ Nas linhas por tamanho, a sequência é I / R / I / R / I para TLS e I / R / I /
 
 ## Experimento secundário: rede emulada
 
-Configuração solicitada, não resultados: namespaces ligados diretamente por veth, sem relay intermediário, MTU 1500, TSO/GSO/GRO desligados e verificados, 25 ms de saída em cada lado (alvo de 50 ms RTT). Perda por direção, não por RTT. Dez tentativas por combinação de variante, tamanho e perda. A tabela vale para todos os tamanhos.
+Namespaces ligados diretamente por veth, sem relay intermediário, MTU 1500, TSO/GSO/GRO desligados e verificados, 25 ms de saída em cada lado (50 ms de RTT). Perda por direção, não por RTT. Dez tentativas por combinação de variante, tamanho e perda.
 
-| Medida | 1 · TLS cadeia | 2 · TLS folha | 2b · TLS RPK | 3 · HSL |
+Fonte: execução 52772280796 (tentativa 1) do workflow tls-compare na main, commit 5b5f26f, runner ubuntu-24.04 do GitHub. Artefato tls-compare-52772280796-1, sha256 15bc57e66bbb252e098e87035ee3e0fb88cc7f65ab616ecc9fb3f0ffa1a3e54b, igual ao digest registrado pelo GitHub. Os arquivos do artefato e o log do job estão em [evidence/tls-compare-run-52772280796](evidence/tls-compare-run-52772280796/), com SHA256SUMS. Na mesma pasta, secondary_table.csv é um resumo derivado, gerado depois a partir de netem-*.json, e não faz parte do artefato. As medianas e os MAD foram recalculados a partir das tentativas em netem-*.json e conferem com os resumos do arquivo e com as linhas SECONDARY do log. primary.json desta execução reproduz os totais de handshake das tabelas acima.
+
+**Perda 0% por ponta.** Mediana em ms (MAD) e sucessos/falhas.
+
+| Variante | 64 B | 1.024 B | 16.355 B | 16.384 B |
 |---|---:|---:|---:|---:|
-| 0% por ponta | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| 1% por ponta | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
-| 5% por ponta | NOT TESTED | NOT TESTED | NOT TESTED | NOT TESTED |
+| 1 · TLS cadeia | OBSERVED 227.4 (0.1) · 10/0 | OBSERVED 227.3 (0.0) · 10/0 | OBSERVED 227.3 (0.1) · 10/0 | OBSERVED 227.3 (0.1) · 10/0 |
+| 2 · TLS folha | OBSERVED 129.4 (0.5) · 10/0 | OBSERVED 128.9 (0.5) · 10/0 | OBSERVED 179.5 (1.0) · 10/0 | OBSERVED 179.5 (0.7) · 10/0 |
+| 2b · TLS RPK | OBSERVED 129.6 (0.3) · 10/0 | OBSERVED 129.5 (0.5) · 10/0 | OBSERVED 180.3 (0.7) · 10/0 | OBSERVED 179.1 (0.5) · 10/0 |
+| 3 · HSL | OBSERVED 102.7 (0.1) · 10/0 | OBSERVED 102.6 (0.2) · 10/0 | OBSERVED 152.4 (0.1) · 10/0 | OBSERVED 152.3 (0.1) · 10/0 |
 
-A criação dos namespaces funcionou com sudo, mas tc devolveu `Error: Specified qdisc kind is unknown.` e modprobe confirmou `Module sch_netem not found in directory /lib/modules/6.1.155`. O script parou e removeu os namespaces. Um teste funcional separado pelo veth sem netem completou as quatro variantes; não é medida de latência. Não se usou lo para netem. Nenhuma execução remota de CI foi presumida.
+**Perda 1% por ponta.** Mediana em ms (MAD) e sucessos/falhas.
+
+| Variante | 64 B | 1.024 B | 16.355 B | 16.384 B |
+|---|---:|---:|---:|---:|
+| 1 · TLS cadeia | OBSERVED 227.4 (0.1) · 10/0 | OBSERVED 227.3 (0.3) · 10/0 | OBSERVED 227.4 (0.2) · 10/0 | OBSERVED 227.3 (0.1) · 10/0 |
+| 2 · TLS folha | OBSERVED 129.7 (1.0) · 10/0 | OBSERVED 129.5 (0.5) · 10/0 | OBSERVED 180.3 (1.7) · 10/0 | OBSERVED 180.9 (1.8) · 10/0 |
+| 2b · TLS RPK | OBSERVED 130.6 (0.5) · 10/0 | OBSERVED 131.1 (0.7) · 10/0 | OBSERVED 179.1 (0.3) · 10/0 | OBSERVED 179.6 (1.0) · 10/0 |
+| 3 · HSL | OBSERVED 102.7 (0.2) · 10/0 | OBSERVED 102.7 (0.2) · 10/0 | OBSERVED 152.4 (0.2) · 10/0 | OBSERVED 152.5 (0.2) · 10/0 |
+
+**Perda 5% por ponta.** Mediana em ms (MAD) e sucessos/falhas.
+
+| Variante | 64 B | 1.024 B | 16.355 B | 16.384 B |
+|---|---:|---:|---:|---:|
+| 1 · TLS cadeia | OBSERVED 227.3 (0.1) · 10/0 | OBSERVED 227.3 (0.2) · 10/0 | OBSERVED 278.1 (8.1) · 10/0 | OBSERVED 277.1 (17.8) · 10/0 |
+| 2 · TLS folha | OBSERVED 129.5 (0.7) · 10/0 | OBSERVED 154.0 (25.7) · 10/0 | OBSERVED 179.9 (1.5) · 10/0 | OBSERVED 179.6 (0.7) · 10/0 |
+| 2b · TLS RPK | OBSERVED 130.6 (1.6) · 10/0 | OBSERVED 132.0 (2.8) · 10/0 | OBSERVED 254.7 (74.1) · 10/0 | OBSERVED 229.9 (48.8) · 10/0 |
+| 3 · HSL | OBSERVED 102.7 (0.4) · 10/0 | OBSERVED 102.7 (0.2) · 10/0 | OBSERVED 152.6 (0.3) · 10/0 | OBSERVED 152.6 (0.5) · 10/0 |
+
+Todas as 48 células tiveram 10 sucessos e nenhuma falha. A MAD resume a dispersão típica; tentativas isoladas com perda chegaram a valores muito acima da mediana (máximo observado: 7.900 ms, TLS cadeia, 16.384 B, 5%), compatíveis com timeouts de retransmissão do TCP. Os valores mínimo e máximo de cada célula estão em secondary_table.csv na pasta de evidência.
+
+Descartes do netem (tc -s; contadores acumulados entre níveis, valores por nível obtidos por subtração), nas duas interfaces. O contador Sent conta só os pacotes transmitidos, sem os descartados. Sem perda: 0 e 0 descartados. A 1%: 36 descartados e 4.044 enviados; 25 descartados e 2.606 enviados. A 5%: 149 descartados e 4.025 enviados; 116 descartados e 2.664 enviados.
+
+**Leitura.**
+- DERIVED: com 64 B, a cadeia fica cerca de 98 ms (cerca de 2 RTT) acima da folha. Com o registro de 64 B, a cadeia tem voos de 11 e 11 segmentos derivados contra 8 e 7 da folha, e o resultado é compatível com o limite de 10 segmentos da janela inicial do TCP. Não houve captura de pacotes, então isso é hipótese, não observação. A afirmação vale apenas para este perfil (ML-DSA-65, cadeia com intermediária) nesta rede emulada: a folha pós-quântica sozinha coube na janela inicial.
+- DERIVED: sem perda e a 1%, com 16.355 e 16.384 B, folha, RPK e HSL sobem cerca de 50 ms (1 RTT), compatível com o voo de dados também passar de 10 segmentos; a cadeia não muda, compatível com o terceiro voo já exceder 10 segmentos com 64 B. A 5% essa leitura não vale: a cadeia e o RPK também sobem.
+- DERIVED: a diferença entre HSL e TLS RPK, cerca de 27 ms, corresponde a meio RTT, o quinto voo de fechamento do TLS neste teste (ver Encerramento não equivalente). Descontado esse voo, não sobra vantagem de latência para o HSL nesta medição.
+- Com 1% e 5% de perda e 10 tentativas, as medianas mais altas e as MAD grandes (por exemplo TLS RPK a 5% com 16 KB) dependem de quais pacotes a perda aleatória atingiu. Não se tira conclusão sobre robustez à perda a partir destes dados.
 
 Apenas nessa etapa mede-se relógio monotônico entre liberação dos endpoints preparados e conclusão do fluxo, sem conexão TCP inicial nem geração das identidades. Inclui processamento, agendamento e coordenação local. netem-*.json guarda tentativas, erros, sucessos, mediana e MAD (mediana dos desvios absolutos em relação à mediana, sem escala), em ms sobre sucessos. Células sem sucessos falham explicitamente. Não substituir erros por zeros.
 
 ## Limites e observações de engenharia
 
-- Uma máquina, rede emulada apenas no experimento secundário. Python contra C: sem comparação de CPU. Nenhuma equivalência de segurança é inferida. Não há auditoria externa nem modelo formal da v3 e do canal registrados nesta base; verificações de versões anteriores não se transferem.
+- Uma máquina, rede emulada apenas no experimento secundário, que rodou uma única vez, num único runner do GitHub, com 10 tentativas por célula. O tempo medido inclui processamento: o HSL roda em Python e o TLS em C, então ele não compara a velocidade dos protocolos. Na primeira reprodução, fora da CI, o kernel não tinha sch_netem e o experimento secundário não rodou. Nenhuma equivalência de segurança é inferida. Não há auditoria externa nem modelo formal da v3 e do canal registrados nesta base; verificações de versões anteriores não se transferem.
 - Não há rotação automática acima de 2^20 registros por direção: o último é reservado para CLOSE. O registro de impressões de envio cresce por processo, não coordena reinícios e não substitui a emissão única no handshake.
 - A v3 não dá confirmação explícita de chave; finish libera a sessão antes de complete no par. A primeira mensagem não é autenticada e o respondente já executa operações criptográficas antes de autenticar o iniciador. O envelope do laboratório altera temporariamente o timeout do socket; aqui não há leituras simultâneas na mesma ponta. Não foram alterados os módulos medidos.
 - O repositório fixa checkout e setup-python por SHA no workflow do canal, mas cache e upload-artifact aparecem somente como tags em outros workflows. O experimento resolve essas referências v4 para commits completos. Workflow exclusivamente manual em main, sem gate de PR.
