@@ -1,6 +1,13 @@
 name: Besu JSON-RPC TLS probe
 on:
   workflow_dispatch:
+    inputs:
+      besu_image:
+        description: Besu image, ideally pinned as name@sha256:...
+        default: hyperledger/besu:26.12.1
+      nginx_image:
+        description: nginx image, ideally pinned as name@sha256:...
+        default: nginx:alpine
 
 permissions:
   contents: read
@@ -27,7 +34,12 @@ jobs:
         run: |
           mkdir -p results
           bash bench/tls_compare/build.sh ssl | tee results/build.log
+      - name: Test the probe classifier offline
+        run: python3 -m unittest bench.besu_tls.test_classify
       - name: Probe Besu and an OpenSSL proxy
+        env:
+          BESU_IMAGE: ${{ inputs.besu_image }}
+          NGINX_IMAGE: ${{ inputs.nginx_image }}
         run: bash bench/besu_tls/probe.sh results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

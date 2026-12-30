@@ -1,0 +1,4 @@
+verify error:num=18:self-signed certificate
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification error: self-signed certificate
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
