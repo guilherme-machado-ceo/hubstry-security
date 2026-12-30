@@ -77,7 +77,7 @@ flowchart TD
     H --> LAB[Digital Laboratory Twin]
     H --> AV[Attack Vectors]
     H --> CM[Compliance Mapping]
-    H -.-> QR[Separate research track: HALE / quantum]
+    H -.-> QR["Separate research track: HALE / quantum"]
 
     PQC --> PQC1["ML-KEM · ML-DSA · SLH-DSA (NIST FIPS 203/204/205)"]
     HSL --> HSL3["HSL Auth v3: ML-KEM-768 + X25519, ML-DSA-65"]
