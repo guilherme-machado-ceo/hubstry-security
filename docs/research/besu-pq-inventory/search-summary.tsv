@@ -1,0 +1,25 @@
+id	escopo	padrao	linhas	arquivos
+S-A1	java	recoverPublicKeyFromSignature\(	13	10
+S-A2	java	SignatureAlgorithmFactory\.(getInstance|switchInstance)\(	49	43
+S-A3	java	keccak256\(|Hash\.hash\(	122	76
+S-A4	java	SecureRandom	32	9
+S-A5	java	static final (SignatureAlgorithm|Supplier<SignatureAlgorithm>)\s	17	17
+S-B1	java	nodeKey\.sign\(	7	7
+S-B2	java	signatureToAddress\(	9	8
+S-B3	java	decodeSignature\(	10	8
+S-C1	java	calculateECDHKeyAgreement(Compressed)?\(	25	10
+S-C2	java	Cipher\.getInstance\(|new (SICBlockCipher|AESEngine|HMac|KeccakDigest|SHA256Digest)\(	12	6
+S-C3	java	(MessageDigest|Mac|Signature|KeyPairGenerator|KeyFactory|KeyAgreement|SecretKeyFactory|KeyStore)\.getInstance\(	2	2
+S-C4	java	(?i)p2p[-_]?tls	0	0
+S-D1	java	setSsl\(|setEnabledSecureTransportProtocols|addEnabledCipherSuite|setClientAuth\(|setUseAlpn\(	15	6
+S-D2	java	PfxOptions|JksOptions|PemKeyCertOptions|PemTrustOptions	18	6
+S-D3	java	TLSv1|SSLv3|DEFAULT_TLS_PROTOCOLS	2	2
+S-D4	java	namedGroups|jdk\.tls	0	0
+S-D5	java	JwtAlgorithm\.|RS256|HS256|ES256	14	8
+S-D6	java	setSslEngineOptions|OpenSSLEngineOptions|JdkSSLEngineOptions	0	0
+S-D7	ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket	setEnabledSecureTransportProtocols|addEnabledCipherSuite	0	0
+S-E1	java	loadKeyPair\(|storeKeyPair\(|storeKeyFile\(|getDefaultKeyFile\(	14	4
+S-E2	java	\bSecurityModule\b	18	7
+S-R1	java	(?i)web3signer|ethsigner	0	0
+S-R2	evm/src/main/java/org/hyperledger/besu/evm/precompile/MainnetPrecompiledContracts.java	registry\.put\(	22	1
+S-R3	platform/build.gradle	bouncycastle|org\.hyperledger\.besu:|tuweni|vertx|netty|consensys\.protocols|spring-security-crypto|jna	25	1

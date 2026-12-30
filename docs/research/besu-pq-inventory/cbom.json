@@ -1,0 +1,1923 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:5f9b1160-b92a-56bc-a786-3fef1a8b61d3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T20:34:13Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "besu",
+      "group": "hyperledger",
+      "name": "besu",
+      "version": "26.12.1",
+      "purl": "pkg:github/hyperledger/besu@26.12.1",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/hyperledger/besu/tree/26.12.1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hubstry:besu:commit",
+          "value": "fd5c6b04693880e79d4331ec2adc9e338b3d41fb"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "hubstry:method",
+        "value": "inventário estático: clone raso da tag, ripgrep e leitura do código; sem compilação e sem execução"
+      },
+      {
+        "name": "hubstry:scope",
+        "value": "cinco superfícies de um nó em rede permissionada; precompiles da EVM ficam em annex-evm-precompiles.csv, fora deste CBOM"
+      },
+      {
+        "name": "hubstry:nist-ir-8547:edition",
+        "value": "NIST IR 8547 final, 2026-10-27, https://doi.org/10.6028/NIST.IR.8547 (conferido em 2026-12-30)"
+      },
+      {
+        "name": "hubstry:external-boundary",
+        "value": "Web3Signer e HSM: fronteira externa via plugin SecurityModule (inventory.csv R02); não analisado"
+      },
+      {
+        "name": "hubstry:protocol-note",
+        "value": "secp256k1 e Keccak-256 são exigência do protocolo Ethereum, não escolha do projeto Besu"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ecdsa-secp256k1",
+      "name": "ECDSA-secp256k1",
+      "description": "Assinatura e recuperação de chave pública: transações, selos e mensagens QBFT/IBFT 2.0, handshake RLPx, discv4, discv5, ENR, árvore DNS.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "curve": "secp256k1",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java",
+            "line": 1634,
+            "additionalContext": "inventory.csv A02: assinatura de transação"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java",
+            "line": 528,
+            "additionalContext": "inventory.csv A03: recuperação do remetente (ecrecover)"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java",
+            "line": 27,
+            "additionalContext": "inventory.csv A06: curva padrão"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/BesuCommand.java",
+            "line": 3101,
+            "additionalContext": "inventory.csv A08: ponto de configuração da curva"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java",
+            "line": 211,
+            "additionalContext": "inventory.csv A10: assinatura nativa"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetTransactionValidator.java",
+            "line": 403,
+            "additionalContext": "inventory.csv A11: regra de s baixo"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/CodeDelegation.java",
+            "line": 211,
+            "additionalContext": "inventory.csv A13: autorização EIP-7702"
+          },
+          {
+            "location": "consensus/qbft-core/src/main/java/org/hyperledger/besu/consensus/qbft/core/statemachine/QbftRound.java",
+            "line": 388,
+            "additionalContext": "inventory.csv B03: selo de commit QBFT"
+          },
+          {
+            "location": "consensus/ibft/src/main/java/org/hyperledger/besu/consensus/ibft/statemachine/IbftRound.java",
+            "line": 366,
+            "additionalContext": "inventory.csv B04: selo de commit IBFT 2.0"
+          },
+          {
+            "location": "consensus/qbft/src/main/java/org/hyperledger/besu/consensus/qbft/QbftExtraDataCodec.java",
+            "line": 104,
+            "additionalContext": "inventory.csv B05: selos no extraData (QBFT)"
+          },
+          {
+            "location": "consensus/ibft/src/main/java/org/hyperledger/besu/consensus/ibft/IbftExtraDataCodec.java",
+            "line": 102,
+            "additionalContext": "inventory.csv B06: selos no extraData (IBFT 2.0)"
+          },
+          {
+            "location": "consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/BftBlockInterface.java",
+            "line": 135,
+            "additionalContext": "inventory.csv B07: recuperação dos validadores"
+          },
+          {
+            "location": "consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/headervalidationrules/BftCommitSealsValidationRule.java",
+            "line": 83,
+            "additionalContext": "inventory.csv B08: regra de quórum dos selos"
+          },
+          {
+            "location": "consensus/qbft-core/src/main/java/org/hyperledger/besu/consensus/qbft/core/payload/MessageFactory.java",
+            "line": 203,
+            "additionalContext": "inventory.csv B09: assinatura das mensagens QBFT"
+          },
+          {
+            "location": "consensus/ibft/src/main/java/org/hyperledger/besu/consensus/ibft/payload/MessageFactory.java",
+            "line": 161,
+            "additionalContext": "inventory.csv B10: assinatura das mensagens IBFT 2.0"
+          },
+          {
+            "location": "consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/payload/SignedData.java",
+            "line": 58,
+            "additionalContext": "inventory.csv B11: autor da mensagem de consenso"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/InitiatorHandshakeMessageV4.java",
+            "line": 50,
+            "additionalContext": "inventory.csv C07: RLPx handshake: assinatura do iniciador"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java",
+            "line": 97,
+            "additionalContext": "inventory.csv C14: discv4: assinatura dos pacotes"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/NodeRecordManager.java",
+            "line": 520,
+            "additionalContext": "inventory.csv C16: ENR: assinatura do registro do nó"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java",
+            "line": 422,
+            "additionalContext": "inventory.csv C18: discv5: assinatura de identidade"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/dns/DNSResolver.java",
+            "line": 708,
+            "additionalContext": "inventory.csv C20: descoberta por DNS: raiz da árvore"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/KeyPairUtil.java",
+            "line": 93,
+            "additionalContext": "inventory.csv E03: geração na primeira execução"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "A02,A03,A06,A08,A10,A11,A13,B03,B04,B05,B06,B07,B08,B09,B10,B11,C07,C14,C16,C18,C20,E03"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "a-transacoes,b-consenso-bft,c-p2p,e-chave-do-no"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "chave pública: assinatura digital; IR 8547 Tabela 2; obsoleto (deprecated) após 2030, proibido (disallowed) após 2035; SP 800-186 Apêndice H.2"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ecdsa-secp256r1",
+      "name": "ECDSA-secp256r1",
+      "description": "Curva alternativa opcional (chave `ecCurve` do genesis), descrita como experimental no log do código.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "curve": "secp256r1",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SignatureAlgorithmFactory.java",
+            "line": 47,
+            "additionalContext": "inventory.csv A07: curva alternativa"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "A07"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "a-transacoes"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "chave pública: assinatura digital; IR 8547 Tabela 2; obsoleto (deprecated) após 2030, proibido (disallowed) após 2035"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do projeto Besu"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ecdh-secp256k1",
+      "name": "ECDH-secp256k1",
+      "description": "Acordo de chaves do RLPx (estático, efêmero e ECIES) e do discv5.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "256",
+          "curve": "secp256k1",
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 126,
+            "additionalContext": "inventory.csv C05: RLPx handshake: ECDH do ECIES"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 126,
+            "additionalContext": "inventory.csv C06: RLPx handshake: ECDH estático"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 303,
+            "additionalContext": "inventory.csv C08: RLPx sessão: ECDH efêmero"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java",
+            "line": 411,
+            "additionalContext": "inventory.csv C17: discv5: acordo de chaves da sessão"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C05,C06,C08,C17"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "chave pública: estabelecimento de chaves; IR 8547 Tabela 4 (mapeado pela família ECDH); obsoleto (deprecated) após 2030, proibido (disallowed) após 2035"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ecies-rlpx",
+      "name": "ECIES-RLPx",
+      "description": "Cifragem das mensagens auth e ack do handshake RLPx: ECDH secp256k1, KDF de concatenação SHA-256, AES-128-CTR e HMAC-SHA-256.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "curve": "secp256k1",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 75,
+            "additionalContext": "inventory.csv C02: RLPx handshake: cifra"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 126,
+            "additionalContext": "inventory.csv C05: RLPx handshake: ECDH do ECIES"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C02,C05"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "chave pública: estabelecimento de chaves; IR 8547 Tabela 4 (mapeado pela família ECDH); obsoleto (deprecated) após 2030, proibido (disallowed) após 2035"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/aes-128-ctr",
+      "name": "AES-128-CTR",
+      "description": "Cifra do ECIES no handshake RLPx; também usada no mascaramento do cabeçalho discv5 (chave não secreta).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128",
+          "mode": "ctr",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 62,
+            "additionalContext": "inventory.csv C01: RLPx handshake: tamanho da chave"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 75,
+            "additionalContext": "inventory.csv C02: RLPx handshake: cifra"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java",
+            "line": 100,
+            "additionalContext": "inventory.csv C19: discv5: mascaramento do cabeçalho"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C01,C02,C19"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547; Tabela 6: AES-128, categoria 1"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/aes-256-ctr",
+      "name": "AES-256-CTR",
+      "description": "Cifra dos quadros de dados do RLPx, com a chave aes-secret de 32 bytes.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "256",
+          "mode": "ctr",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java",
+            "line": 119,
+            "additionalContext": "inventory.csv C10: RLPx quadros: cifra"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/HandshakeSecrets.java",
+            "line": 59,
+            "additionalContext": "inventory.csv C11: RLPx quadros: tamanho da chave"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C10,C11"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547; Tabela 6: AES-256, categoria 5"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/rlpx-frame-mac",
+      "name": "RLPx-frame-MAC-Keccak256-AES256",
+      "description": "MAC dos quadros do RLPx: estado Keccak-256 contínuo combinado com um bloco AES-256 sob mac-secret; tag de 16 bytes.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java",
+            "line": 111,
+            "additionalContext": "inventory.csv C12: RLPx quadros: MAC"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C12"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547; construção sem tabela própria"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/hmac-sha-256",
+      "name": "HMAC-SHA-256",
+      "description": "MAC do ECIES no handshake RLPx, nonce RFC 6979 no caminho Java e JWT HS256 da Engine API.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "tag"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java",
+            "line": 116,
+            "additionalContext": "inventory.csv A09: nonce k da assinatura"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 73,
+            "additionalContext": "inventory.csv C03: RLPx handshake: MAC"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/EngineAuthService.java",
+            "line": 76,
+            "additionalContext": "inventory.csv R01: Engine API"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "A09,C03,R01"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "a-transacoes,c-p2p,registro-sem-analise"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547; sem tabela própria (seções 2.1.3 e 4.1.3)"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "devp2p (RLPx), Engine API e escolha do projeto Besu (RFC 6979)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/concat-kdf-sha-256",
+      "name": "ConcatKDF-SHA-256",
+      "description": "KDF de concatenação do ECIES do RLPx (contador antes do segredo).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 315,
+            "additionalContext": "inventory.csv C04: RLPx handshake: KDF"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C04"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547; sem tabela própria (seções 2.1.3 e 4.1.3)"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/keccak-256",
+      "name": "Keccak-256",
+      "description": "Hash de transações, endereços, cabeçalhos, mensagens de consenso, pacotes discv4 e derivação das chaves de sessão do RLPx.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java",
+            "line": 898,
+            "additionalContext": "inventory.csv A01: hash de assinatura da transação"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java",
+            "line": 534,
+            "additionalContext": "inventory.csv A04: derivação do endereço"
+          },
+          {
+            "location": "ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/Transaction.java",
+            "line": 679,
+            "additionalContext": "inventory.csv A05: hash identificador da transação"
+          },
+          {
+            "location": "consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/BftBlockHashing.java",
+            "line": 55,
+            "additionalContext": "inventory.csv B01: hash do cabeçalho para o selo"
+          },
+          {
+            "location": "consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/BftBlockHashing.java",
+            "line": 86,
+            "additionalContext": "inventory.csv B02: hash do bloco na cadeia"
+          },
+          {
+            "location": "consensus/qbft/src/main/java/org/hyperledger/besu/consensus/qbft/QbftExtraDataCodec.java",
+            "line": 91,
+            "additionalContext": "inventory.csv B12: identidade do validador"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 309,
+            "additionalContext": "inventory.csv C09: RLPx sessão: derivação das chaves"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java",
+            "line": 99,
+            "additionalContext": "inventory.csv C15: discv4: hash de integridade"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "A01,A04,A05,B01,B02,B12,C09,C15"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "a-transacoes,b-consenso-bft,c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547; Keccak-256 não está na Tabela 8, que lista SHA3-256"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/sha-256",
+      "name": "SHA-256",
+      "description": "Digest interno do HMAC e do KDF do ECIES e do nonce RFC 6979.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/SECP256K1.java",
+            "line": 116,
+            "additionalContext": "inventory.csv A09: nonce k da assinatura"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 73,
+            "additionalContext": "inventory.csv C03: RLPx handshake: MAC"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 315,
+            "additionalContext": "inventory.csv C04: RLPx handshake: KDF"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "A09,C03,C04"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "a-transacoes,c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547; Tabela 8: SHA-256, colisão categoria 2, pré-imagem categoria 5"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/rsa-2048-rs256",
+      "name": "RSA-2048-RS256",
+      "description": "Par RSA gerado em memória para os tokens JWT de login do JSON-RPC e do WebSocket; RS256 é o algoritmo padrão para chave pública externa.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/DefaultCommandValues.java",
+            "line": 90,
+            "additionalContext": "inventory.csv D11: JSON-RPC e WebSocket: JWT com chave pública"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java",
+            "line": 108,
+            "additionalContext": "inventory.csv D12: JSON-RPC e WebSocket: par RSA gerado"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "D11,D12"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "d-tls-e-autenticacao"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "chave pública: assinatura digital; IR 8547 Tabela 2; obsoleto (deprecated) após 2030, proibido (disallowed) após 2035"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do projeto Besu"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/bcrypt",
+      "name": "bcrypt",
+      "description": "Hash das senhas do arquivo de credenciais da API.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/TomlAuth.java",
+            "line": 107,
+            "additionalContext": "inventory.csv D13: JSON-RPC e WebSocket: senhas"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "D13"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "d-tls-e-autenticacao"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "não listado no IR 8547"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do projeto Besu"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/jdk-securerandom",
+      "name": "JDK-SecureRandom",
+      "description": "Gerador aleatório padrão do JDK para chaves, nonces e IV.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/AbstractSECP256.java",
+            "line": 87,
+            "additionalContext": "inventory.csv A12: geração de chaves"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 98,
+            "additionalContext": "inventory.csv C13: RLPx handshake: nonces"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "A12,C13"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "a-transacoes,c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "gerador aleatório (categoria separada); DRBG efetivo é o padrão do JDK, não lido"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "padrão do JDK"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol-rlpx",
+      "name": "RLPx",
+      "description": "Transporte P2P cifrado: handshake ECIES e quadros AES-256-CTR.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "cryptoRefArray": [
+            "crypto/ecies-rlpx",
+            "crypto/ecdh-secp256k1",
+            "crypto/ecdsa-secp256k1",
+            "crypto/aes-128-ctr",
+            "crypto/hmac-sha-256",
+            "crypto/concat-kdf-sha-256",
+            "crypto/keccak-256",
+            "crypto/aes-256-ctr",
+            "crypto/rlpx-frame-mac"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 62,
+            "additionalContext": "inventory.csv C01: RLPx handshake: tamanho da chave"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 75,
+            "additionalContext": "inventory.csv C02: RLPx handshake: cifra"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 73,
+            "additionalContext": "inventory.csv C03: RLPx handshake: MAC"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 315,
+            "additionalContext": "inventory.csv C04: RLPx handshake: KDF"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESEncryptionEngine.java",
+            "line": 126,
+            "additionalContext": "inventory.csv C05: RLPx handshake: ECDH do ECIES"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 126,
+            "additionalContext": "inventory.csv C06: RLPx handshake: ECDH estático"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/InitiatorHandshakeMessageV4.java",
+            "line": 50,
+            "additionalContext": "inventory.csv C07: RLPx handshake: assinatura do iniciador"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 303,
+            "additionalContext": "inventory.csv C08: RLPx sessão: ECDH efêmero"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 309,
+            "additionalContext": "inventory.csv C09: RLPx sessão: derivação das chaves"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java",
+            "line": 119,
+            "additionalContext": "inventory.csv C10: RLPx quadros: cifra"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/HandshakeSecrets.java",
+            "line": 59,
+            "additionalContext": "inventory.csv C11: RLPx quadros: tamanho da chave"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/framing/Framer.java",
+            "line": 111,
+            "additionalContext": "inventory.csv C12: RLPx quadros: MAC"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/rlpx/handshake/ecies/ECIESHandshaker.java",
+            "line": 98,
+            "additionalContext": "inventory.csv C13: RLPx handshake: nonces"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "ver os algoritmos referenciados"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol-discv4",
+      "name": "discv4",
+      "description": "Descoberta de nós v4: pacotes assinados com a chave do nó.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "4",
+          "cryptoRefArray": [
+            "crypto/ecdsa-secp256k1",
+            "crypto/keccak-256"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java",
+            "line": 97,
+            "additionalContext": "inventory.csv C14: discv4: assinatura dos pacotes"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv4/internal/packet/PacketFactory.java",
+            "line": 99,
+            "additionalContext": "inventory.csv C15: discv4: hash de integridade"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C14,C15"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "ver os algoritmos referenciados"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol-discv5",
+      "name": "discv5",
+      "description": "Descoberta de nós v5: o Besu fornece ECDH e assinatura; a sessão fica na biblioteca io.consensys.protocols:discovery, não lida.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "5",
+          "cryptoRefArray": [
+            "crypto/ecdh-secp256k1",
+            "crypto/ecdsa-secp256k1",
+            "crypto/aes-128-ctr"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java",
+            "line": 411,
+            "additionalContext": "inventory.csv C17: discv5: acordo de chaves da sessão"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/discv5/PeerDiscoveryAgentFactoryV5.java",
+            "line": 422,
+            "additionalContext": "inventory.csv C18: discv5: assinatura de identidade"
+          },
+          {
+            "location": "ethereum/p2p/src/main/java/org/hyperledger/besu/ethereum/p2p/discovery/transport/SharedDiscoveryDemuxHandler.java",
+            "line": 100,
+            "additionalContext": "inventory.csv C19: discv5: mascaramento do cabeçalho"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "C17,C18,C19"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "c-p2p"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "ver os algoritmos referenciados; sessão não avaliada"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo devp2p do Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol-tls-1.3",
+      "name": "TLS",
+      "description": "TLS opcional do JSON-RPC HTTP e do WebSocket. O Besu não fixa suítes, grupos nem algoritmos de assinatura: valem os padrões do JDK e o certificado do operador.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/JsonRpcHttpOptions.java",
+            "line": 138,
+            "additionalContext": "inventory.csv D01: JSON-RPC HTTP: TLS ligado ou não"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/DefaultCommandValues.java",
+            "line": 130,
+            "additionalContext": "inventory.csv D02: JSON-RPC HTTP: versões do protocolo"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/JsonRpcHttpOptions.java",
+            "line": 198,
+            "additionalContext": "inventory.csv D03: JSON-RPC HTTP: suítes"
+          },
+          {
+            "location": "docker/Dockerfile",
+            "line": 6,
+            "additionalContext": "inventory.csv D04: TLS: troca de chaves e motor"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/JsonRpcHttpService.java",
+            "line": 433,
+            "additionalContext": "inventory.csv D05: JSON-RPC HTTP: chave e certificado"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/TlsClientAuthOptions.java",
+            "line": 32,
+            "additionalContext": "inventory.csv D06: JSON-RPC HTTP: autenticação do cliente"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/RpcWebsocketOptions.java",
+            "line": 127,
+            "additionalContext": "inventory.csv D07: WebSocket: TLS ligado ou não"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket/WebSocketService.java",
+            "line": 131,
+            "additionalContext": "inventory.csv D08: WebSocket: versões e suítes"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket/WebSocketService.java",
+            "line": 155,
+            "additionalContext": "inventory.csv D09: WebSocket: chave e certificado"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket/WebSocketService.java",
+            "line": 162,
+            "additionalContext": "inventory.csv D10: WebSocket: autenticação do cliente"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "D01,D02,D03,D04,D05,D06,D07,D08,D09,D10"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "d-tls-e-autenticacao"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "protocolo; troca de chaves e certificado não avaliados (dependem do JDK e do operador)"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do projeto Besu e padrão de biblioteca"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol-tls-1.2",
+      "name": "TLS",
+      "description": "TLS opcional do JSON-RPC HTTP e do WebSocket. O Besu não fixa suítes, grupos nem algoritmos de assinatura: valem os padrões do JDK e o certificado do operador.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/JsonRpcHttpOptions.java",
+            "line": 138,
+            "additionalContext": "inventory.csv D01: JSON-RPC HTTP: TLS ligado ou não"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/DefaultCommandValues.java",
+            "line": 130,
+            "additionalContext": "inventory.csv D02: JSON-RPC HTTP: versões do protocolo"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/JsonRpcHttpOptions.java",
+            "line": 198,
+            "additionalContext": "inventory.csv D03: JSON-RPC HTTP: suítes"
+          },
+          {
+            "location": "docker/Dockerfile",
+            "line": 6,
+            "additionalContext": "inventory.csv D04: TLS: troca de chaves e motor"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/JsonRpcHttpService.java",
+            "line": 433,
+            "additionalContext": "inventory.csv D05: JSON-RPC HTTP: chave e certificado"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/TlsClientAuthOptions.java",
+            "line": 32,
+            "additionalContext": "inventory.csv D06: JSON-RPC HTTP: autenticação do cliente"
+          },
+          {
+            "location": "app/src/main/java/org/hyperledger/besu/cli/options/RpcWebsocketOptions.java",
+            "line": 127,
+            "additionalContext": "inventory.csv D07: WebSocket: TLS ligado ou não"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket/WebSocketService.java",
+            "line": 131,
+            "additionalContext": "inventory.csv D08: WebSocket: versões e suítes"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket/WebSocketService.java",
+            "line": 155,
+            "additionalContext": "inventory.csv D09: WebSocket: chave e certificado"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket/WebSocketService.java",
+            "line": 162,
+            "additionalContext": "inventory.csv D10: WebSocket: autenticação do cliente"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "D01,D02,D03,D04,D05,D06,D07,D08,D09,D10"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "d-tls-e-autenticacao"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "protocolo; troca de chaves e certificado não avaliados (dependem do JDK e do operador)"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do projeto Besu e padrão de biblioteca"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/node-private-key",
+      "name": "besu-node-private-key",
+      "description": "Chave privada do nó: arquivo `key` no diretório de dados, texto hexadecimal, sem cifragem aplicada pelo Besu no módulo padrão; em memória no processo.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 256,
+          "format": "texto hexadecimal",
+          "algorithmRef": "crypto/ecdsa-secp256k1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/KeyPairUtil.java",
+            "line": 136,
+            "additionalContext": "inventory.csv E01: arquivo da chave do nó"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/KeyPairUtil.java",
+            "line": 180,
+            "additionalContext": "inventory.csv E02: formato de gravação"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/KeyPairUtil.java",
+            "line": 93,
+            "additionalContext": "inventory.csv E03: geração na primeira execução"
+          },
+          {
+            "location": "crypto/algorithms/src/main/java/org/hyperledger/besu/crypto/KeyPairUtil.java",
+            "line": 161,
+            "additionalContext": "inventory.csv E04: leitura da chave"
+          },
+          {
+            "location": "crypto/services/src/main/java/org/hyperledger/besu/cryptoservices/KeyPairSecurityModule.java",
+            "line": 39,
+            "additionalContext": "inventory.csv E05: chave em memória"
+          },
+          {
+            "location": "crypto/plugin-api/src/main/java/org/hyperledger/besu/plugin/services/securitymodule/SecurityModule.java",
+            "line": 30,
+            "additionalContext": "inventory.csv E06: interface do módulo de segurança"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "E01,E02,E03,E04,E05,E06"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "e-chave-do-no"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "material de chave; algoritmos associados nas Tabelas 2 e 4 do IR 8547"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do projeto Besu"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/engine-jwt-secret",
+      "name": "engine-api-jwt-secret",
+      "description": "Segredo compartilhado do JWT HS256 da Engine API (mínimo de 32 bytes). Registrado sem análise.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "size": 256,
+          "algorithmRef": "crypto/hmac-sha-256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/EngineAuthService.java",
+            "line": 76,
+            "additionalContext": "inventory.csv R01: Engine API"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "R01"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "registro-sem-analise"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "simétrico ou hash (categoria separada); sem data de transição no IR 8547"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "exigência do protocolo Ethereum (não é escolha do Besu)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/rpc-jwt-rsa-keypair",
+      "name": "rpc-jwt-generated-rsa-keypair",
+      "description": "Par RSA de 2048 bits gerado em memória quando não há chave pública externa para o JWT.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "algorithmRef": "crypto/rsa-2048-rs256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/authentication/JWTAuthOptionsFactory.java",
+            "line": 108,
+            "additionalContext": "inventory.csv D12: JSON-RPC e WebSocket: par RSA gerado"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "D12"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "d-tls-e-autenticacao"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "chave pública: assinatura digital; IR 8547 Tabela 2; obsoleto (deprecated) após 2030, proibido (disallowed) após 2035"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do projeto Besu"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/rpc-tls-keystore",
+      "name": "rpc-tls-keystore",
+      "description": "Keystore do servidor TLS: PKCS#12 no JSON-RPC HTTP; JKS ou PEM no WebSocket. Algoritmo da chave definido pelo operador.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "other",
+          "format": "PKCS#12, JKS ou PEM"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/JsonRpcHttpService.java",
+            "line": 433,
+            "additionalContext": "inventory.csv D05: JSON-RPC HTTP: chave e certificado"
+          },
+          {
+            "location": "ethereum/api/src/main/java/org/hyperledger/besu/ethereum/api/jsonrpc/websocket/WebSocketService.java",
+            "line": 155,
+            "additionalContext": "inventory.csv D09: WebSocket: chave e certificado"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "hubstry:inventory:ids",
+          "value": "D05,D09"
+        },
+        {
+          "name": "hubstry:inventory:surfaces",
+          "value": "d-tls-e-autenticacao"
+        },
+        {
+          "name": "hubstry:nist-ir-8547:classification",
+          "value": "não avaliado: depende do certificado do operador"
+        },
+        {
+          "name": "hubstry:origin",
+          "value": "escolha do operador"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.bouncycastle:bcprov-jdk18on",
+      "group": "org.bouncycastle",
+      "name": "bcprov-jdk18on",
+      "version": "1.86",
+      "description": "ECDSA e ECDH em Java, Keccak-256, RIPEMD-160, AES, HMAC, SHA-256 do ECIES",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 166
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.bouncycastle:bcpkix-jdk18on",
+      "group": "org.bouncycastle",
+      "name": "bcpkix-jdk18on",
+      "version": "1.86",
+      "description": "estruturas PKIX; declarado em ethereum/api (runtimeOnly) e em util, sem importação direta no código de produção",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 165
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.hyperledger.besu:secp256k1",
+      "group": "org.hyperledger.besu",
+      "name": "secp256k1",
+      "version": "2.2.0",
+      "description": "besu-native: assinatura, verificação, recuperação e ECDH em secp256k1",
+      "purl": "pkg:maven/org.hyperledger.besu/secp256k1@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 176
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.hyperledger.besu:secp256r1",
+      "group": "org.hyperledger.besu",
+      "name": "secp256r1",
+      "version": "2.2.0",
+      "description": "besu-native: ECDSA em secp256r1",
+      "purl": "pkg:maven/org.hyperledger.besu/secp256r1@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 177
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.hyperledger.besu:boringssl",
+      "group": "org.hyperledger.besu",
+      "name": "boringssl",
+      "version": "2.2.0",
+      "description": "besu-native: precompile P256VERIFY",
+      "purl": "pkg:maven/org.hyperledger.besu/boringssl@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 178
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.hyperledger.besu:gnark",
+      "group": "org.hyperledger.besu",
+      "name": "gnark",
+      "version": "2.2.0",
+      "description": "besu-native: precompiles alt_bn128 e BLS12-381",
+      "purl": "pkg:maven/org.hyperledger.besu/gnark@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 175
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.hyperledger.besu:arithmetic",
+      "group": "org.hyperledger.besu",
+      "name": "arithmetic",
+      "version": "2.2.0",
+      "description": "besu-native: precompile MODEXP",
+      "purl": "pkg:maven/org.hyperledger.besu/arithmetic@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 173
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.hyperledger.besu:blake2bf",
+      "group": "org.hyperledger.besu",
+      "name": "blake2bf",
+      "version": "2.2.0",
+      "description": "besu-native: precompile BLAKE2b F",
+      "purl": "pkg:maven/org.hyperledger.besu/blake2bf@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 174
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.hyperledger.besu:besu-native-common",
+      "group": "org.hyperledger.besu",
+      "name": "besu-native-common",
+      "version": "2.2.0",
+      "description": "besu-native: carga das bibliotecas nativas",
+      "purl": "pkg:maven/org.hyperledger.besu/besu-native-common@2.2.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 172
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/io.consensys.tuweni:tuweni-crypto",
+      "group": "io.consensys.tuweni",
+      "name": "tuweni-crypto",
+      "version": "2.8.0",
+      "description": "Tuweni: verificação ECDSA secp256k1 na descoberta por DNS",
+      "purl": "pkg:maven/io.consensys.tuweni/tuweni-crypto@2.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 140
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/io.consensys.tuweni:tuweni-net",
+      "group": "io.consensys.tuweni",
+      "name": "tuweni-net",
+      "version": "2.8.0",
+      "description": "Tuweni: lista de clientes TLS conhecidos por impressão digital",
+      "purl": "pkg:maven/io.consensys.tuweni/tuweni-net@2.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 142
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/io.consensys.tuweni:tuweni-bytes",
+      "group": "io.consensys.tuweni",
+      "name": "tuweni-bytes",
+      "version": "2.8.0",
+      "description": "Tuweni: tipos de bytes usados em todo o código criptográfico",
+      "purl": "pkg:maven/io.consensys.tuweni/tuweni-bytes@2.8.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 137
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/io.vertx:vertx-stack-depchain",
+      "group": "io.vertx",
+      "name": "vertx-stack-depchain",
+      "version": "5.2.2",
+      "description": "Vert.x: servidores HTTP e WebSocket, opções de TLS, JWT (vertx-auth-jwt)",
+      "purl": "pkg:maven/io.vertx/vertx-stack-depchain@5.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 34
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/io.netty:netty-bom",
+      "group": "io.netty",
+      "name": "netty-bom",
+      "version": "4.2.19.Final",
+      "description": "Netty: transporte do RLPx e da descoberta; base de rede do Vert.x",
+      "purl": "pkg:maven/io.netty/netty-bom@4.2.19.Final",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 31
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/io.consensys.protocols:discovery",
+      "group": "io.consensys.protocols",
+      "name": "discovery",
+      "version": "26.12.1",
+      "description": "biblioteca de descoberta discv5 e de registros ENR; código não lido",
+      "purl": "pkg:maven/io.consensys.protocols/discovery@26.12.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 209
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/io.consensys.protocols:jc-kzg-4844",
+      "group": "io.consensys.protocols",
+      "name": "jc-kzg-4844",
+      "version": "2.1.8",
+      "description": "KZG (CKZG4844JNI): precompile 0x0a e ethereum/core/kzg",
+      "purl": "pkg:maven/io.consensys.protocols/jc-kzg-4844@2.1.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 207
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/org.springframework.security:spring-security-crypto",
+      "group": "org.springframework.security",
+      "name": "spring-security-crypto",
+      "version": "6.4.9",
+      "description": "bcrypt das senhas da API",
+      "purl": "pkg:maven/org.springframework.security/spring-security-crypto@6.4.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 198
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/net.java.dev.jna:jna",
+      "group": "net.java.dev.jna",
+      "name": "jna",
+      "version": "5.18.1",
+      "description": "JNA: ligação com bibliotecas nativas",
+      "purl": "pkg:maven/net.java.dev.jna/jna@5.18.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "platform/build.gradle",
+            "line": 151
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "besu",
+      "dependsOn": [
+        "crypto/aes-128-ctr",
+        "crypto/aes-256-ctr",
+        "crypto/bcrypt",
+        "crypto/concat-kdf-sha-256",
+        "crypto/ecdh-secp256k1",
+        "crypto/ecdsa-secp256k1",
+        "crypto/ecdsa-secp256r1",
+        "crypto/ecies-rlpx",
+        "crypto/engine-jwt-secret",
+        "crypto/hmac-sha-256",
+        "crypto/jdk-securerandom",
+        "crypto/keccak-256",
+        "crypto/node-private-key",
+        "crypto/protocol-discv4",
+        "crypto/protocol-discv5",
+        "crypto/protocol-rlpx",
+        "crypto/protocol-tls-1.2",
+        "crypto/protocol-tls-1.3",
+        "crypto/rlpx-frame-mac",
+        "crypto/rpc-jwt-rsa-keypair",
+        "crypto/rpc-tls-keystore",
+        "crypto/rsa-2048-rs256",
+        "crypto/sha-256",
+        "lib/io.consensys.protocols:discovery",
+        "lib/io.consensys.protocols:jc-kzg-4844",
+        "lib/io.consensys.tuweni:tuweni-bytes",
+        "lib/io.consensys.tuweni:tuweni-crypto",
+        "lib/io.consensys.tuweni:tuweni-net",
+        "lib/io.netty:netty-bom",
+        "lib/io.vertx:vertx-stack-depchain",
+        "lib/net.java.dev.jna:jna",
+        "lib/org.bouncycastle:bcpkix-jdk18on",
+        "lib/org.bouncycastle:bcprov-jdk18on",
+        "lib/org.hyperledger.besu:arithmetic",
+        "lib/org.hyperledger.besu:besu-native-common",
+        "lib/org.hyperledger.besu:blake2bf",
+        "lib/org.hyperledger.besu:boringssl",
+        "lib/org.hyperledger.besu:gnark",
+        "lib/org.hyperledger.besu:secp256k1",
+        "lib/org.hyperledger.besu:secp256r1",
+        "lib/org.springframework.security:spring-security-crypto"
+      ]
+    },
+    {
+      "ref": "lib/org.bouncycastle:bcprov-jdk18on",
+      "provides": [
+        "crypto/ecdsa-secp256k1",
+        "crypto/ecdsa-secp256r1",
+        "crypto/ecdh-secp256k1",
+        "crypto/aes-128-ctr",
+        "crypto/hmac-sha-256",
+        "crypto/sha-256",
+        "crypto/keccak-256"
+      ]
+    },
+    {
+      "ref": "lib/org.bouncycastle:bcpkix-jdk18on"
+    },
+    {
+      "ref": "lib/org.hyperledger.besu:secp256k1",
+      "provides": [
+        "crypto/ecdsa-secp256k1",
+        "crypto/ecdh-secp256k1"
+      ]
+    },
+    {
+      "ref": "lib/org.hyperledger.besu:secp256r1",
+      "provides": [
+        "crypto/ecdsa-secp256r1"
+      ]
+    },
+    {
+      "ref": "lib/org.hyperledger.besu:boringssl"
+    },
+    {
+      "ref": "lib/org.hyperledger.besu:gnark"
+    },
+    {
+      "ref": "lib/org.hyperledger.besu:arithmetic"
+    },
+    {
+      "ref": "lib/org.hyperledger.besu:blake2bf"
+    },
+    {
+      "ref": "lib/org.hyperledger.besu:besu-native-common"
+    },
+    {
+      "ref": "lib/io.consensys.tuweni:tuweni-crypto",
+      "provides": [
+        "crypto/ecdsa-secp256k1"
+      ]
+    },
+    {
+      "ref": "lib/io.consensys.tuweni:tuweni-net"
+    },
+    {
+      "ref": "lib/io.consensys.tuweni:tuweni-bytes"
+    },
+    {
+      "ref": "lib/io.vertx:vertx-stack-depchain"
+    },
+    {
+      "ref": "lib/io.netty:netty-bom"
+    },
+    {
+      "ref": "lib/io.consensys.protocols:discovery"
+    },
+    {
+      "ref": "lib/io.consensys.protocols:jc-kzg-4844"
+    },
+    {
+      "ref": "lib/org.springframework.security:spring-security-crypto",
+      "provides": [
+        "crypto/bcrypt"
+      ]
+    },
+    {
+      "ref": "lib/net.java.dev.jna:jna"
+    },
+    {
+      "ref": "crypto/protocol-rlpx",
+      "dependsOn": [
+        "crypto/ecies-rlpx",
+        "crypto/ecdh-secp256k1",
+        "crypto/ecdsa-secp256k1",
+        "crypto/aes-128-ctr",
+        "crypto/hmac-sha-256",
+        "crypto/concat-kdf-sha-256",
+        "crypto/keccak-256",
+        "crypto/aes-256-ctr",
+        "crypto/rlpx-frame-mac"
+      ]
+    },
+    {
+      "ref": "crypto/protocol-discv4",
+      "dependsOn": [
+        "crypto/ecdsa-secp256k1",
+        "crypto/keccak-256"
+      ]
+    },
+    {
+      "ref": "crypto/protocol-discv5",
+      "dependsOn": [
+        "crypto/ecdh-secp256k1",
+        "crypto/ecdsa-secp256k1",
+        "crypto/aes-128-ctr"
+      ]
+    }
+  ]
+}
