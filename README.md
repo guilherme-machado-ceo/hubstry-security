@@ -90,7 +90,7 @@ flowchart TD
 
 - Git 2.40+
 - Python 3.10+
-- For the PQC suite: liboqs 0.16.0 and liboqs-python 0.16.0. Without them the PQC suite is skipped locally; with `HUBSTRY_REQUIRE_PQC=1` (as in CI) a missing backend is a failure.
+- For the PQC suite: liboqs 0.16.0 and liboqs-python 0.16.0.2. Without them the PQC suite is skipped locally; with `HUBSTRY_REQUIRE_PQC=1` (as in CI) a missing backend is a failure.
 
 ### Clone and run
 

@@ -38,7 +38,7 @@ A usable real liboqs backend is mandatory. When it is unavailable, the command
 writes an error to standard error and exits with status `2`. There is no
 simulated cryptography, mock backend, or cryptographic fallback.
 
-The repository CI configures liboqs 0.16.0 and `liboqs-python` 0.16.0 for its
+The repository CI configures liboqs 0.16.0 and `liboqs-python` 0.16.0.2 for its
 PQC job. A local equivalent is:
 
 ```bash

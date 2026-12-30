@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 import tempfile
-from importlib.metadata import version
 from pathlib import Path
 
 
@@ -18,7 +17,7 @@ def provider():
     try:
         backend = PQCProvider()
         versions = backend.backend_metadata()
-        if versions["oqs_version"] != "0.16.0" or version("liboqs-python") != "0.16.0":
+        if versions["oqs_version"] != "0.16.0" or versions["liboqs_python_version"] != "0.16.0.2":
             raise ValueError("unexpected backend version")
     except (ImportError, RuntimeError, OSError, ValueError) as error:
         raise BackendUnavailable from error

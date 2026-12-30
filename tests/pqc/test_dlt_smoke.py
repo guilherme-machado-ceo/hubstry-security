@@ -20,4 +20,5 @@ def test_positive_campaign_and_deterministic_reanalysis(tmp_path):
     assert (output / "verdicts.json").read_bytes() == verdicts
     manifest = json.loads((output / "manifest.json").read_bytes())
     assert manifest["backend"]["oqs_version"] == "0.16.0"
+    assert manifest["backend"]["liboqs_python_version"] == "0.16.0.2"
     assert "No private keys" in (output / "secret-scan.txt").read_text()

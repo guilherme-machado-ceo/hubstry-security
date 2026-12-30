@@ -95,7 +95,7 @@ O demonstrador não escuta em interfaces públicas.
 
 ## Dependências e CI
 
-A execução positiva requer liboqs 0.16.0 e liboqs-python 0.16.0, conforme o
+A execução positiva requer liboqs 0.16.0 e liboqs-python 0.16.0.2, conforme o
 job PQC existente. Sem esse backend, a CLI falha explicitamente.
 
 Os testes independentes de backend ficam em:
