@@ -53,9 +53,19 @@ class Evidence(unittest.TestCase):
             self.assertEqual(row["calculated_bytes"], {k: count*v for k, v in sizes.items()})
         self.assertEqual(total, manifest["transactions"])
         self.assertEqual(manifest["calculated_bytes"], {k: total*v for k, v in sizes.items()})
-        for n, seals in (("4", 3), ("7", 5), ("21", 13)):
-            self.assertEqual(manifest["calculated_qbft_signatures_only"][n],
-                             dict(zip(sizes, [seals*v for v in (65, 2420, 3309, 7856)])))
+        sig = (65, 2420, 3309, 7856)
+        if "calculated_qbft_commit_seals" in manifest:
+            for n, besu, textbook in (("4", 3, 3), ("7", 5, 5), ("21", 14, 13)):
+                for case, seals in (("besu_quorum", besu), ("two_f_plus_one", textbook)):
+                    row = manifest["calculated_qbft_commit_seals"][n][case]
+                    self.assertEqual(row["seals"], seals)
+                    self.assertEqual(row["bytes"], dict(zip(sizes, [seals*v for v in sig])))
+        else:
+            # Evidence from the first cloud run, written before the Besu quorum was added:
+            # it holds the textbook 2f+1 count only.
+            for n, seals in (("4", 3), ("7", 5), ("21", 13)):
+                self.assertEqual(manifest["calculated_qbft_signatures_only"][n],
+                                 dict(zip(sizes, [seals*v for v in sig])))
         runner = read("runner.json")
         cpu = ((folder / "cpuinfo.txt").read_bytes() if folder is not None
                else bundled["cpuinfo"].encode())
@@ -75,6 +85,18 @@ class Evidence(unittest.TestCase):
                                  (q1, q3, q3-q1))
                 print(name, op, len(xs), "median_ns", row["median_ns"], "iqr_ns", q3-q1)
         print("PASS: 100 mainnet blocks,", total, "transactions, 8000 timings")
+
+
+class Quorum(unittest.TestCase):
+    def test_besu_quorum(self):
+        from bench.besu_pq.measure import quorum, qbft
+        # ceil(2n/3), as in Besu's BftHelpers, for every size up to 100 validators.
+        for n in range(1, 101):
+            q = quorum(n)
+            self.assertTrue(3*q >= 2*n and 3*(q - 1) < 2*n, n)
+        self.assertEqual([quorum(n) for n in (4, 7, 21)], [3, 5, 14])
+        self.assertEqual(qbft(21)["besu_quorum"]["bytes"]["ML-DSA-65"], 14*3309)
+        self.assertEqual(qbft(21)["two_f_plus_one"]["seals"], 13)
 
 
 if __name__ == "__main__":

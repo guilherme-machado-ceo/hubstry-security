@@ -56,9 +56,17 @@ def counts(n):
     return {name: n * (sig + key) for name, (sig, key) in SIZES.items()}
 
 
+def quorum(n):
+    """Commit seals Besu requires: ceil(2n/3) (BftHelpers.calculateRequiredValidatorQuorum)."""
+    return -(-2 * n // 3)
+
+
 def qbft(n):
+    """Signature bytes of the commit seals: Besu quorum first, textbook 2f+1 kept apart."""
     f = (n - 1) // 3
-    return {k: (2*f + 1)*sig for k, (sig, _) in SIZES.items()}
+    seals = {"besu_quorum": quorum(n), "two_f_plus_one": 2*f + 1}
+    return {case: {"seals": q, "bytes": {k: q*sig for k, (sig, _) in SIZES.items()}}
+            for case, q in seals.items()}
 
 
 def collect(out):
@@ -88,7 +96,7 @@ def collect(out):
           utc=datetime.now(timezone.utc).isoformat(), method="eth_getBlockByNumber",
           full_transactions=False, rows=rows, transactions=len(seen),
           calculated_bytes=counts(len(seen)),
-          calculated_qbft_signatures_only={n: qbft(n) for n in (4, 7, 21)}))
+          calculated_qbft_commit_seals={n: qbft(n) for n in (4, 7, 21)}))
 
 
 def summary(samples):

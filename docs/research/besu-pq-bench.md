@@ -22,9 +22,12 @@ Intel Xeon 2,90 GHz virtualizado, duas CPUs lógicas, Linux 6.1.155 x86_64,
 CPython 3.12.15. C nativo dos dois lados, via [coincurve 21.0.0](https://pypi.org/project/coincurve/21.0.0/)
 e [liboqs-python 0.16.0.2](https://pypi.org/project/liboqs-python/0.16.0.2/).
 [liboqs 0.16.0](https://github.com/open-quantum-safe/liboqs/tree/5a1a854b0dc9f2141bdc771c555ee60c37950183)
-Release compartilhada, sem OpenSSL, GCC 15.2.0. SLH usa a variante pura
-`SLH_DSA_PURE_SHA2_128S`. A biblioteca reconstruída pelo build teve o mesmo SHA-256
-do arquivo carregado, registrado em `runner.json`.
+Release compartilhada, sem OpenSSL. SLH usa a variante pura
+`SLH_DSA_PURE_SHA2_128S`. O SHA-256 da biblioteca carregada está em `runner.json`.
+Segundo o registro do executor, o compilador foi GCC 15.2.0 e uma reconstrução
+deu o mesmo SHA-256; o log dessa compilação não está no anexo, então essas duas
+informações não são verificáveis por este material. Na execução pelo workflow,
+`build.log` passa a registrar a compilação.
 
 O relógio `perf_counter_ns` inclui chamadas Python, travessia do binding, cópias
 e alocações internas. Não é tempo isolado do núcleo C. Ordem fixa da tabela,
@@ -77,21 +80,28 @@ O cálculo mantém o número de transações constante, sem testar se caberiam.
 
 ## CALCULATED: assinaturas no cabeçalho QBFT
 
-Cenário separado da mainnet. Para n validadores, f = piso((n − 1)/3),
-q = 2f + 1 e bytes = q × comprimento da assinatura. Somente selos de commit,
-com chaves conhecidas, sem listas, RLP, identificadores ou outros campos.
+Cenário separado da mainnet. Para n validadores, o Besu exige q = teto(2n/3)
+selos de commit (`BftHelpers.calculateRequiredValidatorQuorum` no commit
+`fd5c6b0`; [documentação do QBFT](https://docs.besu-eth.org/private-networks/how-to/configure/consensus/qbft)),
+e bytes = q × comprimento da assinatura. Somente selos de commit, com chaves
+conhecidas, sem listas, RLP, identificadores ou outros campos.
 
-| n | f | q | ECDSA (B) | ML-DSA-44 (B) | ML-DSA-65 (B) | SLH (B) |
-|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 1 | 3 | 195 | 7.260 | 9.927 | 23.568 |
-| 7 | 2 | 5 | 325 | 12.100 | 16.545 | 39.280 |
-| 21 | 6 | 13 | 845 | 31.460 | 43.017 | 102.128 |
+| n | q (Besu) | ECDSA (B) | ML-DSA-44 (B) | ML-DSA-65 (B) | SLH (B) |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 3 | 195 | 7.260 | 9.927 | 23.568 |
+| 7 | 5 | 325 | 12.100 | 16.545 | 39.280 |
+| 21 | 14 | 910 | 33.880 | 46.326 | 109.984 |
 
-Não usar 13 como quórum operacional de 21. O [Besu QBFT](https://docs.besu-eth.org/private-networks/how-to/configure/consensus/qbft)
-exige pelo menos dois terços: teto(2n/3) = 14 nesse caso. Para 14 selos o
-cálculo dá 910, 33.880, 46.326 e 109.984 bytes, respectivamente.
+Cenário teórico à parte: a fórmula clássica 2f + 1, com f = piso((n − 1)/3),
+coincide com o Besu para 4 e 7 validadores, mas dá 13 para 21 (845, 31.460,
+43.017 e 102.128 bytes). O anexo da primeira execução registra só esse cálculo
+clássico, porque foi gerado antes desta correção; execuções novas registram os
+dois em `calculated_qbft_commit_seals`.
 
 ## Reprodução e limites
+
+Os 100 corpos RPC brutos da primeira execução não estão no anexo, que guarda o manifesto com o SHA-256 de cada resposta. Sem eles, o teste padrão confere estatísticas e totais, mas não a unicidade das 20.816 transações. A execução pelo workflow guarda os 100 arquivos brutos no artefato, que deve ser versionado como evidência; com eles, `python3.12 -m bench.besu_pq.test_measure /caminho/extraido` confere também cada resposta. Os blocos 21.000.000, 21.000.050 e 21.000.099 foram conferidos num explorador público independente.
+
 
 Em Actions, selecionar **Besu transaction signature costs**, **Run workflow**,
 branch `main`. Apenas `workflow_dispatch`, job condicionado à main, leitura de
