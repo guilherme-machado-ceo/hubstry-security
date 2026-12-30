@@ -96,7 +96,7 @@ jobs:
           ninja -C ../liboqs-src/build install
 
       - name: Install Python dependencies
-        run: python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" pytest
+        run: python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" "cryptography==51.0.1" pytest
 
       - name: Record environment
         run: |
