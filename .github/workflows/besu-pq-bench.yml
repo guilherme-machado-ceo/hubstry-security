@@ -1,0 +1,51 @@
+name: Besu transaction signature costs
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  measure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Build native libraries and check wheels
+        run: |
+          mkdir results
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r bench/besu_pq/requirements.txt
+          .venv/bin/python -m pip check
+          bash bench/besu_pq/build.sh | tee results/build.log
+      - name: Collect consecutive mainnet blocks
+        run: .venv/bin/python -m bench.besu_pq.measure collect results
+      - name: Sign and verify in one process
+        run: |
+          export OQS_INSTALL_PATH="$PWD/.besu-build/oqs"
+          export LD_LIBRARY_PATH="$OQS_INSTALL_PATH/lib"
+          .venv/bin/python -m bench.besu_pq.measure time results
+      - name: Check evidence and seal manifest
+        run: |
+          .venv/bin/python -m bench.besu_pq.test_measure results | tee results/test.log
+          cd results
+          sha256sum *.json *.txt *.log blocks/*.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: besu-pq-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
