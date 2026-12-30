@@ -1,0 +1,3 @@
+# Additional Python binding only when hsl_auth_v3.py exists.
+# liboqs_python-0.16.0.2-py3-none-any.whl
+liboqs-python==0.16.0.2 --hash=sha256:8e80da56cd409600a8366c5cf5099acd08eea4c031e4af225b63ba0c53433d76
