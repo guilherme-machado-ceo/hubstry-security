@@ -15,7 +15,7 @@
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/hyperledger/besu/tree/26.12.1"
+          "url": "https://github.com/besu-eth/besu/tree/26.12.1"
         }
       ],
       "properties": [
@@ -1270,7 +1270,7 @@
       "type": "cryptographic-asset",
       "bom-ref": "crypto/node-private-key",
       "name": "besu-node-private-key",
-      "description": "Chave privada do nó: arquivo `key` no diretório de dados, texto hexadecimal, sem cifragem aplicada pelo Besu no módulo padrão; em memória no processo.",
+      "description": "Chave privada do nó: arquivo `key` no diretório de dados; no módulo padrão, serializada em texto hexadecimal. A proteção em repouso depende da configuração do ambiente e do mecanismo de armazenamento adotado. Em memória no processo.",
       "cryptoProperties": {
         "assetType": "related-crypto-material",
         "relatedCryptoMaterialProperties": {

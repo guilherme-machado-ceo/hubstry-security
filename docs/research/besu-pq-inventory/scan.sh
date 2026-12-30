@@ -12,7 +12,7 @@
 # Variável opcional: BESU_PQ_WORK (diretório de trabalho; padrão /tmp/besu-pq-inventory).
 set -euo pipefail
 
-BESU_REPO="https://github.com/hyperledger/besu.git"
+BESU_REPO="https://github.com/besu-eth/besu.git"
 BESU_TAG="26.12.1"
 BESU_SHA="fd5c6b04693880e79d4331ec2adc9e338b3d41fb"
 
@@ -79,9 +79,36 @@ cmd_clone() {
   echo "besu $BESU_TAG @ $got"
 }
 
+# ripgrep sai com 0 (achou), 1 (nada achou) ou 2+ (erro). Só 0 e 1 valem;
+# um erro não pode virar "zero ocorrências" no resumo.
+rg_run() {
+  local out="$1" id="$2" rc=0
+  shift 2
+  (cd "$SRC" && rg -n --no-heading --sort path "$@") > "$out" || rc=$?
+  if [ "$rc" -gt 1 ]; then
+    echo "erro: ripgrep falhou (código $rc) no padrão $id" >&2
+    exit 1
+  fi
+}
+
+# Confere o commit também quando search ou verify rodam sozinhos.
+check_commit() {
+  [ -d "$SRC" ] || { echo "erro: rode './scan.sh clone' antes" >&2; exit 2; }
+  if [ -d "$SRC/.git" ]; then
+    local got
+    got="$(git -C "$SRC" rev-parse HEAD)"
+    if [ "$got" != "$BESU_SHA" ]; then
+      echo "erro: o checkout está em $got, esperado $BESU_SHA" >&2
+      exit 1
+    fi
+  else
+    echo "aviso: $SRC não é checkout git; o commit não pôde ser conferido" >&2
+  fi
+}
+
 cmd_search() {
   need rg
-  [ -d "$SRC" ] || { echo "erro: rode './scan.sh clone' antes" >&2; exit 2; }
+  check_commit
   rm -rf "$HITS"
   mkdir -p "$HITS"
   local out="$WORK/search-summary.tsv"
@@ -90,11 +117,11 @@ cmd_search() {
   while IFS=$'\t' read -r id scope pat; do
     [ -n "$id" ] || continue
     if [ "$scope" = "java" ]; then
-      (cd "$SRC" && rg -n --no-heading --sort path -g '*.java' "${EXCLUDES[@]}" -e "$pat" . || true) \
-        | sed 's|^\./||' > "$HITS/$id.txt"
+      rg_run "$HITS/$id.raw" "$id" -g '*.java' "${EXCLUDES[@]}" -e "$pat" .
+      sed 's|^\./||' "$HITS/$id.raw" > "$HITS/$id.txt"
     else
-      (cd "$SRC" && rg -n --no-heading --with-filename --sort path -e "$pat" "$scope" || true) \
-        > "$HITS/$id.txt"
+      rg_run "$HITS/$id.raw" "$id" --with-filename -e "$pat" "$scope"
+      mv "$HITS/$id.raw" "$HITS/$id.txt"
     fi
     lines="$(wc -l < "$HITS/$id.txt" | tr -d ' ')"
     files="$(cut -d: -f1 "$HITS/$id.txt" | sort -u | wc -l | tr -d ' ')"
@@ -113,7 +140,7 @@ cmd_search() {
 
 cmd_verify() {
   need python3
-  [ -d "$SRC" ] || { echo "erro: rode './scan.sh clone' antes" >&2; exit 2; }
+  check_commit
   python3 - "$SRC" "$HERE" <<'PY'
 import csv, os, sys
 
