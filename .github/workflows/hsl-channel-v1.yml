@@ -1,0 +1,52 @@
+name: HSL Channel v1
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  channel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install channel dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/channel-env"
+          echo "$RUNNER_TEMP/channel-env/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/channel-env/bin/python" -m pip install --require-hashes --only-binary=:all: -r tests_channel/requirements.txt
+      - name: Build pinned liboqs and install binding for the real v3 handshake
+        if: hashFiles('hsl/hsl_auth_v3.py') != ''
+        env:
+          OQS_COMMIT: 5a1a854b0dc9f2141bdc771c555ee60c37950183
+        run: |
+          src="$RUNNER_TEMP/liboqs-src"
+          prefix="$RUNNER_TEMP/channel-oqs"
+          git clone --depth 1 --branch 0.16.0 https://github.com/open-quantum-safe/liboqs.git "$src"
+          test "$(git -C "$src" rev-parse HEAD)" = "$OQS_COMMIT"
+          cmake -S "$src" -B "$src/build" -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON -DOQS_USE_OPENSSL=OFF \
+            -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_INSTALL_LIBDIR=lib \
+            '-DOQS_MINIMAL_BUILD=KEM_ml_kem_768;SIG_ml_dsa_65'
+          cmake --build "$src/build" --target install --parallel 2
+          test -f "$prefix/lib/liboqs.so"
+          echo "OQS_INSTALL_PATH=$prefix" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$prefix/lib" >> "$GITHUB_ENV"
+          python -m pip install --require-hashes --only-binary=:all: -r tests_channel/requirements-v3.txt
+      - name: Record environment
+        run: |
+          python -VV
+          python -m pip check
+          python -m pip freeze
+      - name: Test channel and NIST vectors
+        run: python -m pytest -q -rs tests_channel
