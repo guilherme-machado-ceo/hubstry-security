@@ -2,12 +2,6 @@
 # The crypto under test is the OpenSSL package inside the pinned UBI 10 image.
 # The Ubuntu runner only starts the container and uploads the artifact.
 #
-# Out of scope, not changed here: .github/workflows/ci.yml builds liboqs
-# without -DOQS_USE_OPENSSL=OFF. The liboqs 0.16 CMake default is ON.
-# Next sprint: add -DOQS_USE_OPENSSL=OFF to the pqc job and fail if
-# liboqs.so NEEDED includes libcrypto. Do not change the channel minimal
-# build in that sprint; it does not exercise SLH-DSA.
-#
 # Image pin resolved 2026-12-31 from registry.access.redhat.com/ubi10/ubi.
 # amd64 manifest: sha256:4899a49568276cc5dfbf1e5baf0dab25668c9cedf8b4944963e1a872c8c8a02b
 # tag index observed at the same time:
