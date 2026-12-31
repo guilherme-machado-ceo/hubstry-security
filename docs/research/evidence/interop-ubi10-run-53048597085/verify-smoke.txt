@@ -1,0 +1,101 @@
+Este pacote não cobre ML-KEM.
+Este script usa somente /usr/bin/openssl e imprime a identificacao do sistema em que corre.
+Uma execucao neste host nao e o resultado da execucao no UBI 10.
+sistema: Red Hat Enterprise Linux release 10.3 (Coughlan)
+openssl: OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+rpm: openssl-3.5.10-1.el10_3.x86_64
+accept ML-DSA-65/round-00 valido
+crypto_reject ML-DSA-65/round-00 mensagem adulterada
+crypto_reject ML-DSA-65/round-00 assinatura adulterada
+crypto_reject ML-DSA-65/round-00 chave publica errada
+accept ML-DSA-65/round-01 valido
+crypto_reject ML-DSA-65/round-01 mensagem adulterada
+crypto_reject ML-DSA-65/round-01 assinatura adulterada
+crypto_reject ML-DSA-65/round-01 chave publica errada
+accept ML-DSA-65/round-02 valido
+crypto_reject ML-DSA-65/round-02 mensagem adulterada
+crypto_reject ML-DSA-65/round-02 assinatura adulterada
+crypto_reject ML-DSA-65/round-02 chave publica errada
+accept ML-DSA-65/round-03 valido
+crypto_reject ML-DSA-65/round-03 mensagem adulterada
+crypto_reject ML-DSA-65/round-03 assinatura adulterada
+crypto_reject ML-DSA-65/round-03 chave publica errada
+accept ML-DSA-65/round-04 valido
+crypto_reject ML-DSA-65/round-04 mensagem adulterada
+crypto_reject ML-DSA-65/round-04 assinatura adulterada
+crypto_reject ML-DSA-65/round-04 chave publica errada
+accept ML-DSA-65/round-05 valido
+crypto_reject ML-DSA-65/round-05 mensagem adulterada
+crypto_reject ML-DSA-65/round-05 assinatura adulterada
+crypto_reject ML-DSA-65/round-05 chave publica errada
+accept ML-DSA-65/round-06 valido
+crypto_reject ML-DSA-65/round-06 mensagem adulterada
+crypto_reject ML-DSA-65/round-06 assinatura adulterada
+crypto_reject ML-DSA-65/round-06 chave publica errada
+accept ML-DSA-65/round-07 valido
+crypto_reject ML-DSA-65/round-07 mensagem adulterada
+crypto_reject ML-DSA-65/round-07 assinatura adulterada
+crypto_reject ML-DSA-65/round-07 chave publica errada
+accept ML-DSA-65/round-08 valido
+crypto_reject ML-DSA-65/round-08 mensagem adulterada
+crypto_reject ML-DSA-65/round-08 assinatura adulterada
+crypto_reject ML-DSA-65/round-08 chave publica errada
+accept ML-DSA-65/round-09 valido
+crypto_reject ML-DSA-65/round-09 mensagem adulterada
+crypto_reject ML-DSA-65/round-09 assinatura adulterada
+crypto_reject ML-DSA-65/round-09 chave publica errada
+accept ML-DSA-65/round-10 valido
+crypto_reject ML-DSA-65/round-10 mensagem adulterada
+crypto_reject ML-DSA-65/round-10 assinatura adulterada
+crypto_reject ML-DSA-65/round-10 chave publica errada
+accept ML-DSA-65/round-11 valido
+crypto_reject ML-DSA-65/round-11 mensagem adulterada
+crypto_reject ML-DSA-65/round-11 assinatura adulterada
+crypto_reject ML-DSA-65/round-11 chave publica errada
+accept ML-DSA-65/round-12 valido
+crypto_reject ML-DSA-65/round-12 mensagem adulterada
+crypto_reject ML-DSA-65/round-12 assinatura adulterada
+crypto_reject ML-DSA-65/round-12 chave publica errada
+accept ML-DSA-65/round-13 valido
+crypto_reject ML-DSA-65/round-13 mensagem adulterada
+crypto_reject ML-DSA-65/round-13 assinatura adulterada
+crypto_reject ML-DSA-65/round-13 chave publica errada
+accept ML-DSA-65/round-14 valido
+crypto_reject ML-DSA-65/round-14 mensagem adulterada
+crypto_reject ML-DSA-65/round-14 assinatura adulterada
+crypto_reject ML-DSA-65/round-14 chave publica errada
+accept ML-DSA-65/round-15 valido
+crypto_reject ML-DSA-65/round-15 mensagem adulterada
+crypto_reject ML-DSA-65/round-15 assinatura adulterada
+crypto_reject ML-DSA-65/round-15 chave publica errada
+accept ML-DSA-65/round-16 valido
+crypto_reject ML-DSA-65/round-16 mensagem adulterada
+crypto_reject ML-DSA-65/round-16 assinatura adulterada
+crypto_reject ML-DSA-65/round-16 chave publica errada
+accept ML-DSA-65/round-17 valido
+crypto_reject ML-DSA-65/round-17 mensagem adulterada
+crypto_reject ML-DSA-65/round-17 assinatura adulterada
+crypto_reject ML-DSA-65/round-17 chave publica errada
+accept ML-DSA-65/round-18 valido
+crypto_reject ML-DSA-65/round-18 mensagem adulterada
+crypto_reject ML-DSA-65/round-18 assinatura adulterada
+crypto_reject ML-DSA-65/round-18 chave publica errada
+accept ML-DSA-65/round-19 valido
+crypto_reject ML-DSA-65/round-19 mensagem adulterada
+crypto_reject ML-DSA-65/round-19 assinatura adulterada
+crypto_reject ML-DSA-65/round-19 chave publica errada
+accept SLH-DSA-SHA2-128s/round-00 valido
+crypto_reject SLH-DSA-SHA2-128s/round-00 mensagem adulterada
+crypto_reject SLH-DSA-SHA2-128s/round-00 assinatura adulterada
+crypto_reject SLH-DSA-SHA2-128s/round-00 chave publica errada
+accept SLH-DSA-SHA2-128s/round-01 valido
+crypto_reject SLH-DSA-SHA2-128s/round-01 mensagem adulterada
+crypto_reject SLH-DSA-SHA2-128s/round-01 assinatura adulterada
+crypto_reject SLH-DSA-SHA2-128s/round-01 chave publica errada
+accept SLH-DSA-SHA2-128s/round-02 valido
+crypto_reject SLH-DSA-SHA2-128s/round-02 mensagem adulterada
+crypto_reject SLH-DSA-SHA2-128s/round-02 assinatura adulterada
+crypto_reject SLH-DSA-SHA2-128s/round-02 chave publica errada
+Este pacote não cobre ML-KEM.
+total: 92 de 92, falhas: 0
+

@@ -1,0 +1,2951 @@
+{
+  "accounting": {
+    "by_round": [
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 3
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 4
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 5
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 6
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 7
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 8
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 9
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 10
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 11
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 12
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 13
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 14
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 15
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 16
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 17
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 18
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "openssl_encaps_liboqs_decaps",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "valid_secret",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "tampered_ciphertext",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "case": "wrong_ciphertext_size",
+        "direction": "liboqs_encaps_openssl_decaps",
+        "result": "pass",
+        "round": 19
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 0
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 1
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "valid",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_message",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_signature",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "wrong_public_key",
+        "direction": "liboqs_signs_openssl_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "valid",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_message",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "tampered_signature",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "case": "wrong_public_key",
+        "direction": "openssl_signs_liboqs_verifies",
+        "result": "pass",
+        "round": 2
+      },
+      {
+        "algorithm": "package",
+        "case": "smoke",
+        "direction": "verify.sh",
+        "result": "pass",
+        "round": 0
+      }
+    ],
+    "each_event_exactly_once": true,
+    "equation": "160 + 120 + 24 + 1 = 305",
+    "lines": [
+      {
+        "algorithm": "ML-DSA-65",
+        "cases": 4,
+        "directions": 2,
+        "equation": "2 x 4 x 20 = 160",
+        "observed": 160,
+        "product": 160,
+        "rounds": 20,
+        "rounds_by_direction_and_case": {
+          "liboqs_signs_openssl_verifies/tampered_message": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "liboqs_signs_openssl_verifies/tampered_signature": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "liboqs_signs_openssl_verifies/valid": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "liboqs_signs_openssl_verifies/wrong_public_key": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "openssl_signs_liboqs_verifies/tampered_message": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "openssl_signs_liboqs_verifies/tampered_signature": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "openssl_signs_liboqs_verifies/valid": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "openssl_signs_liboqs_verifies/wrong_public_key": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      },
+      {
+        "algorithm": "ML-KEM-768",
+        "cases": 3,
+        "directions": 2,
+        "equation": "2 x 3 x 20 = 120",
+        "observed": 120,
+        "product": 120,
+        "rounds": 20,
+        "rounds_by_direction_and_case": {
+          "liboqs_encaps_openssl_decaps/tampered_ciphertext": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "liboqs_encaps_openssl_decaps/valid_secret": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "liboqs_encaps_openssl_decaps/wrong_ciphertext_size": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "openssl_encaps_liboqs_decaps/tampered_ciphertext": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "openssl_encaps_liboqs_decaps/valid_secret": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "openssl_encaps_liboqs_decaps/wrong_ciphertext_size": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      },
+      {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "cases": 4,
+        "directions": 2,
+        "equation": "2 x 4 x 3 = 24",
+        "observed": 24,
+        "product": 24,
+        "rounds": 3,
+        "rounds_by_direction_and_case": {
+          "liboqs_signs_openssl_verifies/tampered_message": [
+            0,
+            1,
+            2
+          ],
+          "liboqs_signs_openssl_verifies/tampered_signature": [
+            0,
+            1,
+            2
+          ],
+          "liboqs_signs_openssl_verifies/valid": [
+            0,
+            1,
+            2
+          ],
+          "liboqs_signs_openssl_verifies/wrong_public_key": [
+            0,
+            1,
+            2
+          ],
+          "openssl_signs_liboqs_verifies/tampered_message": [
+            0,
+            1,
+            2
+          ],
+          "openssl_signs_liboqs_verifies/tampered_signature": [
+            0,
+            1,
+            2
+          ],
+          "openssl_signs_liboqs_verifies/valid": [
+            0,
+            1,
+            2
+          ],
+          "openssl_signs_liboqs_verifies/wrong_public_key": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "algorithm": "package",
+        "cases": 1,
+        "directions": 1,
+        "equation": "1 x 1 x 1 = 1",
+        "observed": 1,
+        "product": 1,
+        "rounds": 1,
+        "rounds_by_direction_and_case": {
+          "verify.sh/smoke": [
+            0
+          ]
+        }
+      }
+    ],
+    "sum": 305
+  },
+  "execution": "UBI 10 container. This is not a separate RHEL 10.2 run.",
+  "failures": [],
+  "image_ref": "registry.access.redhat.com/ubi10/ubi@sha256:4899a49568276cc5dfbf1e5baf0dab25668c9cedf8b4944963e1a872c8c8a02b",
+  "implementations": {
+    "ML-DSA-65": {
+      "liboqs": {
+        "code_base": {
+          "declared_implementations": [
+            {
+              "default": true,
+              "upstream": "primary-upstream",
+              "upstream_id": "ref"
+            },
+            {
+              "upstream": "primary-upstream",
+              "upstream_id": "x86_64"
+            },
+            {
+              "upstream": "primary-upstream",
+              "upstream_id": "aarch64"
+            }
+          ],
+          "document": "docs/algorithms/sig/ml_dsa.yml",
+          "liboqs_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+          "optimized_upstreams": [],
+          "parameter_set": "ML-DSA-65",
+          "primary_upstream": "https://github.com/pq-code-package/mldsa-native/commit/9b0ee84f4cf399043eca59eca4e5f8531ca1d61b",
+          "source": "Read docs/algorithms/sig/ml_dsa.yml from the cloned liboqs tree at commit 5a1a854b0dc9f2141bdc771c555ee60c37950183",
+          "upstream_statement_url": "https://github.com/pq-code-package/mldsa-native"
+        },
+        "enabled_source": "oqs.get_enabled_kem_mechanisms() or oqs.get_enabled_sig_mechanisms(), and oqs.oqs_version(), on the loaded library",
+        "name": "ML-DSA-65",
+        "native_version": "0.16.0",
+        "runtime_selection": "The document may list more than one implementation of the same upstream and may switch on CPU features. This record is the declared upstream, not a claim about which CPU variant ran."
+      },
+      "openssl": {
+        "code_base": "OpenSSL default provider in the system RPM",
+        "excerpt": "    IDs: { 2.16.840.1.101.3.4.3.17, id-ml-dsa-44, ML-DSA-44, MLDSA44 } @ default\n  Name: OpenSSL ML-DSA-65 implementation\n    Type: Provider Algorithm\n    IDs: { 2.16.840.1.101.3.4.3.18, id-ml-dsa-65, ML-DSA-65, MLDSA65 } @ default\n  Name: OpenSSL ML-DSA-87 implementation",
+        "name": "OpenSSL ML-DSA-65 implementation",
+        "package": "openssl-3.5.10-1.el10_3.x86_64",
+        "provider": "default",
+        "source": "openssl list -public-key-algorithms, openssl list -providers, and rpm -q openssl, captured in this container"
+      }
+    },
+    "ML-KEM-768": {
+      "liboqs": {
+        "code_base": {
+          "declared_implementations": [
+            {
+              "default": true,
+              "upstream": "primary-upstream",
+              "upstream_id": "ref"
+            },
+            {
+              "upstream": "primary-upstream",
+              "upstream_id": "x86_64"
+            },
+            {
+              "upstream": "primary-upstream",
+              "upstream_id": "aarch64"
+            },
+            {
+              "upstream": "cupqc-cuda",
+              "upstream_id": "cuda"
+            }
+          ],
+          "document": "docs/algorithms/kem/ml_kem.yml",
+          "liboqs_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+          "optimized_upstreams": [
+            {
+              "name": "cupqc-cuda",
+              "source": "https://github.com/open-quantum-safe/liboqs-cupqc-meta/commit/b026f4e5475cd9c20c2082c7d9bad80e5b0ba89e"
+            },
+            {
+              "name": "icicle-icicle_cuda",
+              "source": "https://github.com/ingonyama-zk/icicle-liboqs/commit/4ea3e612ff26e3e72b5e5bcfff4cf3dda45dc0a8"
+            }
+          ],
+          "parameter_set": "ML-KEM-768",
+          "primary_upstream": "https://github.com/pq-code-package/mlkem-native/commit/0ba906cb14b1c241476134d7403a811b382ca498",
+          "source": "Read docs/algorithms/kem/ml_kem.yml from the cloned liboqs tree at commit 5a1a854b0dc9f2141bdc771c555ee60c37950183",
+          "upstream_statement_url": "https://github.com/pq-code-package/mlkem-native"
+        },
+        "enabled_source": "oqs.get_enabled_kem_mechanisms() or oqs.get_enabled_sig_mechanisms(), and oqs.oqs_version(), on the loaded library",
+        "name": "ML-KEM-768",
+        "native_version": "0.16.0",
+        "runtime_selection": "The document may list more than one implementation of the same upstream and may switch on CPU features. This record is the declared upstream, not a claim about which CPU variant ran."
+      },
+      "openssl": {
+        "code_base": "OpenSSL default provider in the system RPM",
+        "excerpt": "    IDs: { 2.16.840.1.101.3.4.4.1, id-alg-ml-kem-512, ML-KEM-512, MLKEM512 } @ default\n  Name: OpenSSL ML-KEM-768 implementation\n    Type: Provider Algorithm\n    IDs: { 2.16.840.1.101.3.4.4.2, id-alg-ml-kem-768, ML-KEM-768, MLKEM768 } @ default\n  Name: OpenSSL ML-KEM-1024 implementation",
+        "name": "OpenSSL ML-KEM-768 implementation",
+        "package": "openssl-3.5.10-1.el10_3.x86_64",
+        "provider": "default",
+        "source": "openssl list -public-key-algorithms, openssl list -providers, and rpm -q openssl, captured in this container"
+      }
+    },
+    "SLH-DSA-SHA2-128s": {
+      "liboqs": {
+        "code_base": {
+          "declared_implementations": [
+            {
+              "upstream": "primary-upstream",
+              "upstream_id": "slhdsa-c"
+            }
+          ],
+          "document": "docs/algorithms/sig/slh_dsa.yml",
+          "liboqs_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+          "optimized_upstreams": [],
+          "parameter_set": "SLH_DSA_PURE_SHA2_128S",
+          "primary_upstream": "https://github.com/pq-code-package/slhdsa-c/commit/a0fc1ff253930060d0246aebca06c2538eb92b88",
+          "source": "Read docs/algorithms/sig/slh_dsa.yml from the cloned liboqs tree at commit 5a1a854b0dc9f2141bdc771c555ee60c37950183",
+          "upstream_statement_url": null
+        },
+        "context": "provider calls Signature.sign(message) with no context argument; OpenSSL pkeyutl uses -rawin and omits context-string",
+        "enabled_source": "oqs.get_enabled_kem_mechanisms() or oqs.get_enabled_sig_mechanisms(), and oqs.oqs_version(), on the loaded library",
+        "name": "SLH_DSA_PURE_SHA2_128S",
+        "native_version": "0.16.0",
+        "runtime_selection": "The document may list more than one implementation of the same upstream and may switch on CPU features. This record is the declared upstream, not a claim about which CPU variant ran."
+      },
+      "openssl": {
+        "code_base": "OpenSSL default provider in the system RPM",
+        "excerpt": "    IDs: SecP384r1MLKEM1024 @ default\n  Name: OpenSSL SLH-DSA-SHA2-128s implementation\n    Type: Provider Algorithm\n    IDs: { 2.16.840.1.101.3.4.3.20, id-slh-dsa-sha2-128s, SLH-DSA-SHA2-128s } @ default\n  Name: OpenSSL SLH-DSA-SHA2-128f implementation",
+        "name": "OpenSSL SLH-DSA-SHA2-128s implementation",
+        "package": "openssl-3.5.10-1.el10_3.x86_64",
+        "provider": "default",
+        "source": "openssl list -public-key-algorithms, openssl list -providers, and rpm -q openssl, captured in this container"
+      }
+    }
+  },
+  "liboqs_cmake": "cmake -S /tmp/liboqs-src -B /tmp/liboqs-src/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON -DOQS_USE_OPENSSL=OFF -DCMAKE_INSTALL_PREFIX=/opt/liboqs -DCMAKE_INSTALL_LIBDIR=lib -DOQS_MINIMAL_BUILD=KEM_ml_kem_768\\;SIG_ml_dsa_65\\;SIG_slh_dsa_pure_sha2_128s",
+  "liboqs_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+  "liboqs_native": "0.16.0",
+  "liboqs_needed": "Dynamic section at offset 0x94d40 contains 25 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000e (SONAME)             Library soname: [liboqs.so.9]\n 0x000000000000000c (INIT)               0x8000\n 0x000000000000000d (FINI)               0x83388\n 0x0000000000000019 (INIT_ARRAY)         0x944b0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x944b8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x300\n 0x0000000000000005 (STRTAB)             0x1b28\n 0x0000000000000006 (SYMTAB)             0x868\n 0x000000000000000a (STRSZ)              5933 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x94fe8\n 0x0000000000000002 (PLTRELSZ)           1968 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x6e98\n 0x0000000000000007 (RELA)               0x3448\n 0x0000000000000008 (RELASZ)             14928 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x33e8\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x3256\n 0x000000006ffffff9 (RELACOUNT)          596\n 0x0000000000000000 (NULL)               0x0",
+  "liboqs_python": "0.16.0.2",
+  "limits": [
+    "Implicit rejection: only outside behaviour was observed (the operation completes, returns 32 bytes that differ from the original secret and repeat for the same input). This is partial functional evidence, not FIPS 203 conformance.",
+    "Wrong ciphertext size, liboqs side: the refusal comes from the provider's own size check, before liboqs is called.",
+    "Wrong ciphertext size, OpenSSL side: pkeyutl prints a generic refusal; the same command with the right size must succeed right after."
+  ],
+  "oids": {
+    "ML-DSA-65": "2.16.840.1.101.3.4.3.18",
+    "ML-KEM-768": "2.16.840.1.101.3.4.4.2",
+    "SLH-DSA-SHA2-128s": "2.16.840.1.101.3.4.3.20"
+  },
+  "openssl_invocation": {
+    "context_string": "omitted",
+    "decap": "pkeyutl -decap -secret",
+    "encap": "pkeyutl -encap -pubin -secret",
+    "sign": "pkeyutl -sign -rawin",
+    "spki_load": "openssl pkey -pubin -inform DER; this pkeyutl rejects -inform",
+    "verify": "pkeyutl -verify -rawin -pubin"
+  },
+  "openssl_packages": {
+    "after_dnf": [
+      "openssl-3.5.10-1.el10_3.x86_64",
+      "openssl-libs-3.5.10-1.el10_3.x86_64"
+    ],
+    "in_image_before_dnf": [
+      "package openssl is not installed",
+      "openssl-libs-3.5.10-1.el10_3.x86_64"
+    ],
+    "limitation": "The image digest pins the image, not the packages dnf installs afterwards."
+  },
+  "openssl_rpm": "openssl-3.5.10-1.el10_3.x86_64",
+  "provider_metadata": {
+    "algorithms": {
+      "FN-DSA-512": {
+        "available": false,
+        "backend_mechanism": "FN-DSA-512",
+        "identifier": "FN-DSA-512"
+      },
+      "HQC-128": {
+        "available": false,
+        "backend_mechanism": "HQC-128",
+        "identifier": "HQC-128"
+      },
+      "ML-DSA-65": {
+        "available": true,
+        "backend_mechanism": "ML-DSA-65",
+        "identifier": "ML-DSA-65"
+      },
+      "ML-KEM-768": {
+        "available": true,
+        "backend_mechanism": "ML-KEM-768",
+        "identifier": "ML-KEM-768"
+      },
+      "SLH-DSA-SHA2-128s": {
+        "available": true,
+        "backend_mechanism": "SLH_DSA_PURE_SHA2_128S",
+        "identifier": "SLH-DSA-SHA2-128s"
+      }
+    },
+    "liboqs_python_version": "0.16.0.2",
+    "oqs_version": "0.16.0",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python_version": "3.12.16"
+  },
+  "raw_lengths": {
+    "ML-DSA-65": 1952,
+    "ML-KEM-768": 1184,
+    "SLH-DSA-SHA2-128s": 32
+  },
+  "redhat_release": "Red Hat Enterprise Linux release 10.3 (Coughlan)",
+  "results": [
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "valid",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "tampered_message",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "tampered_signature",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "wrong_public_key",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "valid",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "tampered_message",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "tampered_signature",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "case": "wrong_public_key",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "case": "valid_secret",
+      "direction": "openssl_encaps_liboqs_decaps",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "case": "tampered_ciphertext",
+      "direction": "openssl_encaps_liboqs_decaps",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "case": "wrong_ciphertext_size",
+      "direction": "openssl_encaps_liboqs_decaps",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "case": "valid_secret",
+      "direction": "liboqs_encaps_openssl_decaps",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "case": "tampered_ciphertext",
+      "direction": "liboqs_encaps_openssl_decaps",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "ML-KEM-768",
+      "case": "wrong_ciphertext_size",
+      "direction": "liboqs_encaps_openssl_decaps",
+      "fail": 0,
+      "pass": 20,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "valid",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "tampered_message",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "tampered_signature",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "wrong_public_key",
+      "direction": "liboqs_signs_openssl_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "valid",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "tampered_message",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "tampered_signature",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "case": "wrong_public_key",
+      "direction": "openssl_signs_liboqs_verifies",
+      "fail": 0,
+      "pass": 3,
+      "skip": 0
+    },
+    {
+      "algorithm": "package",
+      "case": "smoke",
+      "direction": "verify.sh",
+      "fail": 0,
+      "pass": 1,
+      "skip": 0
+    }
+  ],
+  "rounds": {
+    "ML-DSA-65": 20,
+    "ML-KEM-768": 20,
+    "SLH-DSA-SHA2-128s": 3
+  },
+  "secret_scan": {
+    "covers": "Contiguous fragments of 31 bytes or more of the registered private keys, seeds and shared secrets, raw, in hex or in base64 (standard or URL alphabet, padded or not), and PEM private-key headers. Regression tests sweep fragment positions; see test_guards.py.",
+    "does_not_cover": "Fragments under 31 bytes, parts of a key that are also public, and compressed, encrypted or otherwise encoded material. It is a control, not a proof of absence.",
+    "own_tests": "tests_interop/test_guards.py, run before this script in the same container",
+    "status": "pass",
+    "tracked_windows": 35084
+  },
+  "statement": "interoperabilidade funcional entre bases de c\u00f3digo distintas",
+  "tested_sha": "d5f0b4627085e7dca16c5a31f1b2f4232cd5da1e",
+  "tested_sha_note": "On pull_request the workflow checks out github.event.pull_request.head.sha, not github.sha.",
+  "totals": {
+    "fail": 0,
+    "pass": 305,
+    "skip": 0
+  }
+}

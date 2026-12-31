@@ -34,6 +34,11 @@ A análise não acessou documentos privados, não buscou novos papers e não
 recalculou hashes, resultados ou provas. Um resultado de CI citado é um registro
 público daquele run, não uma nova execução desta missão.
 
+**Atualização de 2026-12-31:** acrescenta a seção 5.10 e altera a linha
+“Interoperabilidade” da tabela 5.9, com base em
+`74452f185076692f88808df8c139b9eedcbb5ed0`. O restante continua sendo a leitura
+de 2026-12-11 e não foi reavaliado.
+
 ## 3. Convenções de classificação
 
 ### Status permitidos
@@ -369,7 +374,7 @@ entrega final.
 | Qualificação formal | `PLANEJAMENTO` | `INCONCLUSIVO` | Não foi localizada decisão de qualificação formal. |
 | Segurança | `PLANEJAMENTO` | `INCONCLUSIVO` | Testes e CI não são prova, auditoria ou certificação. |
 | Ambiente representativo | `EXPERIMENTO` | `NÃO VERIFICADO` | MVPs usam ambiente local; loopback não é ambiente operacional. |
-| Interoperabilidade | `PLANEJAMENTO` | `NÃO VERIFICADO` | Não foi localizada evidência de outro implementador/ambiente. |
+| Interoperabilidade | `TESTE`, `CI` | `INTEGRADO` | Atualizado em 2026-12-31: interoperabilidade funcional de três algoritmos entre liboqs e OpenSSL, no escopo da seção 5.10. Interoperabilidade do protocolo HSL e com outro implementador do HSL segue sem evidência. Em 2026-12-11 constava `NÃO VERIFICADO`. |
 | Prontidão tecnológica / TRL | `PLANEJAMENTO` | `INCONCLUSIVO` | `docs/TRL.md` registra TRL 4 como alvo, não estabelecido. |
 | Gate A | `PLANEJAMENTO` | `PENDENTE` | M5d-00 registra Gate A pendente; resultados positivos reduzidos, reanálise histórica e CI não constituem qualificação. |
 | Gate B | `PLANEJAMENTO` | `NÃO APLICÁVEL` | Futuro; nenhuma campanha localizada. |
@@ -386,6 +391,36 @@ Evidência histórica não equivale a nova validação.
 Ausência de falha não equivale a prova de segurança.
 Teste positivo não equivale a certificação.
 ```
+
+### 5.10 Interoperabilidade liboqs × OpenSSL da Red Hat / PR #63
+
+Seção acrescentada em 2026-12-31.
+
+| Campo | Registro factual |
+| --- | --- |
+| Categoria | `CÓDIGO`, `TESTE`, `CI` |
+| Status | `INTEGRADO` |
+| PR/head | [PR #63](https://github.com/guilherme-machado-ceo/hubstry-security/pull/63), `d5f0b4627085e7dca16c5a31f1b2f4232cd5da1e` |
+| Merge | `f2709a3727b877e6c4f13c8e4747c8fae20c569f` |
+| CI/check confirmado | [run 53048597085](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/53048597085) no head; [run 53050093935](https://github.com/guilherme-machado-ceo/hubstry-security/actions/runs/53050093935) na `main` |
+| Evidência automatizada | [`evidence/interop-ubi10-run-53048597085/`](evidence/interop-ubi10-run-53048597085/PROVENANCE.md) |
+| Evidência manual | [`evidence/interop-rhel-10.2-manual-2026-12-31/`](evidence/interop-rhel-10.2-manual-2026-12-31/PROVENANCE.md) |
+
+**Automatizada, UBI 10 (release 10.3, OpenSSL 3.5.10):** 305 casos aprovados,
+nenhum reprovado e nenhum ignorado, entre a liboqs 0.16.0, compilada sem
+`libcrypto`, e o OpenSSL do sistema. ML-KEM-768, ML-DSA-65 e SLH-DSA-SHA2-128s,
+nos dois sentidos, com casos válidos e adulterados.
+
+**Manual, RHEL 10.2 no WSL 2 (OpenSSL 3.5.8):** 92 verificações aprovadas, só de
+assinaturas ML-DSA-65 e SLH-DSA-SHA2-128s feitas pela liboqs. Execução do
+proprietário, não reproduzida por CI.
+
+**Não demonstra:** conformidade integral com FIPS 203, 204 ou 205, certificação,
+homologação pela Red Hat, interoperabilidade do protocolo HSL, segurança de
+produção, ambiente representativo ou TRL 4. Na rejeição implícita do ML-KEM só
+foi observado o comportamento externo.
+
+**Pendências:** CLAIMS-01 ainda não tem formulação externa para este resultado.
 
 ## 6. Precedência para alegações externas
 
