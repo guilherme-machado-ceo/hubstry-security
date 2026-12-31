@@ -49,8 +49,7 @@ jobs:
           tar -C results -czf /tmp/results.tgz .
           echo "results.tgz sha256 $(sha256sum /tmp/results.tgz | cut -d' ' -f1)"
           echo "----BEGIN RESULTS TGZ BASE64----"
-          base64 -w 0 /tmp/results.tgz
-          echo
+          base64 -w 76 /tmp/results.tgz
           echo "----END RESULTS TGZ BASE64----"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
