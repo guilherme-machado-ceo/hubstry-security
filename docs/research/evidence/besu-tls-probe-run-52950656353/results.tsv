@@ -1,0 +1,9 @@
+probe	target	requested	forced_group	state	protocol	group	reason
+besu-tls13-default	besu	TLSv1.3		NEGOTIATED	TLSv1.3	X25519MLKEM768	
+besu-tls13-mlkem-only	besu	TLSv1.3	X25519MLKEM768	NEGOTIATED	TLSv1.3	X25519MLKEM768	
+besu-tls13-x25519-only	besu	TLSv1.3	X25519	NEGOTIATED	TLSv1.3	X25519	
+besu-tls12	besu	TLSv1.2		NEGOTIATED	TLSv1.2	X25519	
+proxy-tls13-default	proxy	TLSv1.3		NEGOTIATED	TLSv1.3	X25519MLKEM768	
+proxy-tls13-mlkem-only	proxy	TLSv1.3	X25519MLKEM768	NEGOTIATED	TLSv1.3	X25519MLKEM768	
+proxy-tls13-x25519-only	proxy	TLSv1.3	X25519	NEGOTIATED	TLSv1.3	X25519	
+proxy-tls12	proxy	TLSv1.2		REJECTED			TLS alert

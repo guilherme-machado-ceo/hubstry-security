@@ -1,0 +1,2 @@
+besu_ready=yes
+proxy_ready=yes

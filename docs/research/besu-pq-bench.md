@@ -43,6 +43,27 @@ Não se cronometra recuperação de remetente. As alternativas usam `sign` e
 esperado e, no aquecimento, falhar para outra mensagem. Geração de chave e rede
 ficam fora do relógio.
 
+## OBSERVED: segunda execução, pelo workflow
+
+Execução 52950653774 de `besu-pq-bench.yml`, na main em `aced48e`, em 31/12/2026,
+num runner `ubuntu-24.04` do GitHub (AMD EPYC 7763), com o mesmo método e os mesmos
+100 blocos (20.816 transações). As evidências, com os 100 corpos RPC brutos, estão em
+`docs/research/evidence/besu-pq-run-52950653774/`; o teste completo passa sobre elas.
+
+| Esquema | Assinar: mediana | IQR | Verificar: mediana | IQR |
+|---|---:|---:|---:|---:|
+| ECDSA secp256k1 | 33,488 | 4,291 | 45,019 | 5,530 |
+| ML-DSA-44 | 84,072 | 63,449 | 37,360 | 5,216 |
+| ML-DSA-65 | 131,461 | 99,803 | 66,615 | 1,302 |
+| SLH-DSA-SHA2-128s | 545.752,560 | 31.662,734 | 588,512 | 57,894 |
+
+Os valores absolutos mudam de uma máquina para outra. Nas duas execuções, a verificação
+de ML-DSA-44 teve mediana menor que a de ECDSA com chave conhecida. A de ML-DSA-65 ficou
+abaixo da de ECDSA na primeira execução e acima na segunda, de modo que essa comparação
+não se sustenta para ML-DSA-65. Os bytes por transação não dependem da máquina e
+coincidem nas duas execuções. O quórum de 14 selos (teto(2n/3)) aparece só na segunda
+execução: a primeira, anterior a essa correção, registrou apenas o cálculo teórico de 13.
+
 ## OBSERVED: amostra de mainnet
 
 Em 2026-12-30 às 20:14:37 UTC, a coleta no [RPC público Ethereum da PublicNode](https://ethereum-rpc.publicnode.com)
@@ -116,6 +137,9 @@ recalcula estatísticas e totais do anexo sem rede. Com o artefato extraído,
 `python3.12 -m bench.besu_pq.test_measure /caminho/extraido` confere também
 as respostas brutas. O teste com os 100 arquivos passou na nuvem.
 
-**NOT TESTED:** disparo e upload no GitHub Actions, integração no cliente
+O disparo manual e o upload no GitHub Actions foram testados na execução 52950653774
+(seção acima).
+
+**NOT TESTED:** integração no cliente
 Besu, rede QBFT real, recuperação de remetente, TPS, latência de consenso,
-gás e serialização integral. A execução em nuvem foi direta, não um run da CI.
+gás e serialização integral. A primeira execução, em nuvem, foi direta, não um run da CI.

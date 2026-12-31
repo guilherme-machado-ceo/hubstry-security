@@ -1,0 +1,9 @@
+ECDSA-secp256k1 sign 1000 median_ns 33488.0 iqr_ns 4290.5
+ECDSA-secp256k1 verify 1000 median_ns 45019.0 iqr_ns 5530.25
+ML-DSA-44 sign 1000 median_ns 84072.0 iqr_ns 63449.0
+ML-DSA-44 verify 1000 median_ns 37360.0 iqr_ns 5215.5
+ML-DSA-65 sign 1000 median_ns 131461.0 iqr_ns 99803.0
+ML-DSA-65 verify 1000 median_ns 66614.5 iqr_ns 1302.0
+SLH-DSA-SHA2-128s sign 1000 median_ns 545752559.5 iqr_ns 31662733.75
+SLH-DSA-SHA2-128s verify 1000 median_ns 588511.5 iqr_ns 57894.0
+PASS: 100 mainnet blocks, 20816 transactions, 8000 timings
