@@ -145,6 +145,12 @@ probe proxy-tls12             8443 -tls1_2
 python3 -I "$here/classify.py" "$out" "$besu_ready" "$proxy_ready" | tee "$out/summary.txt"
 status=${PIPESTATUS[0]}
 
+# Remove TLS session secrets (master key, session ID, ticket) before upload.
+python3 -I "$here/sanitize.py" "$out"/probe-*.txt >"$out/sanitize.txt"
+if grep -lE '^[[:space:]]*Master-Key: [0-9A-F]' "$out"/probe-*.txt >/dev/null 2>&1; then
+  fail "material de sessão TLS ainda presente nos resultados"
+fi
+
 # No key material may leave the runner.
 if grep -rlE -- '-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----' "$out" >/dev/null 2>&1 \
    || find "$out" -name '*.p12' -o -name '*.pem' | grep -q .; then

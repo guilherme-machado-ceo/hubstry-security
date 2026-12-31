@@ -73,5 +73,27 @@ class Classify(unittest.TestCase):
             self.assertEqual(c.main(["x", d, "yes", "yes"]), 1)
 
 
+class Sanitize(unittest.TestCase):
+    def test_removes_session_secrets_keeps_result(self):
+        from bench.besu_tls import sanitize as z
+        raw = text("besu-tls12") + (
+            "SSL-Session:\n    Protocol  : TLSv1.2\n"
+            "    Session-ID: F080218AC27FDF89\n    Session-ID-ctx: \n"
+            "    Master-Key: 01C03FF8F91DDB98D704D525B3282678\n"
+            "    PSK identity: None\n"
+            "    TLS session ticket lifetime hint: 86400 (seconds)\n"
+            "    TLS session ticket:\n"
+            "    0000 - 6e 2b 1a 9c 44 10 77 0e-12 34 56 78 9a bc de f0   n+..D.w..4Vx....\n"
+            "    0010 - 01 02 03 04 05 06 07 08-09 0a 0b 0c 0d 0e 0f 10   ................\n"
+            "\n    Start Time: 1767178093\n")
+        clean, n = z.sanitize(raw)
+        for secret in ("F080218AC27FDF89", "01C03FF8F91DDB98", "6e 2b 1a 9c"):
+            self.assertNotIn(secret, clean)
+        self.assertIn("Start Time", clean)
+        self.assertEqual(n, 5)
+        self.assertEqual(c.classify(raw, 0, True, "TLSv1.2", None)[:3],
+                         c.classify(clean, 0, True, "TLSv1.2", None)[:3])
+
+
 if __name__ == "__main__":
     unittest.main()

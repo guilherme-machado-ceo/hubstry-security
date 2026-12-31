@@ -1,0 +1,1479 @@
+{
+  "source": "https://ethereum-rpc.publicnode.com",
+  "chain_id": "0x1",
+  "chain_sha256": "208c0be5a34cd9b241311e625b3035aa89cb237969cbc1a0c9cbd8c8517087eb",
+  "utc": "2026-12-31T10:47:38.681197+00:00",
+  "method": "eth_getBlockByNumber",
+  "full_transactions": false,
+  "rows": [
+    {
+      "height": 21000000,
+      "hash": "0xf5e1d15a3e380006bd271e73c8eeed75fafc3ae6942b16f63c21361079bba709",
+      "parent": "0x215f1fa046ff46999f1a91973d7cc39c6d4e7aa64d3de3a40d31591f543c3386",
+      "file": "blocks/21000000.json",
+      "sha256": "48a6ab6a8307f25ece9d3eec9e3d9a61e1a03657289d1004f7a5b87fbd850f37",
+      "transactions": 181,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11765,
+        "ML-DSA-44": 675492,
+        "ML-DSA-65": 952241,
+        "SLH-DSA-SHA2-128s": 1427728
+      }
+    },
+    {
+      "height": 21000001,
+      "hash": "0x1872a84c2472ea39c9d5579d384813cfb3d2656a038784f24600604f1143ef6d",
+      "parent": "0xf5e1d15a3e380006bd271e73c8eeed75fafc3ae6942b16f63c21361079bba709",
+      "file": "blocks/21000001.json",
+      "sha256": "e3bf5f5b93a12fc7d2304b864874cf9af4e5fcbb5f7cd9270b10a8869843a268",
+      "transactions": 203,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13195,
+        "ML-DSA-44": 757596,
+        "ML-DSA-65": 1067983,
+        "SLH-DSA-SHA2-128s": 1601264
+      }
+    },
+    {
+      "height": 21000002,
+      "hash": "0xdada0512c9677ba862a2a09bbc2864dc337c3eb61a682d34d567861a496bfe7e",
+      "parent": "0x1872a84c2472ea39c9d5579d384813cfb3d2656a038784f24600604f1143ef6d",
+      "file": "blocks/21000002.json",
+      "sha256": "dd0c4161370667bbb03042351b0aaf5d8a6c5c06a1f2ef4ee45b0998eab3498b",
+      "transactions": 188,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12220,
+        "ML-DSA-44": 701616,
+        "ML-DSA-65": 989068,
+        "SLH-DSA-SHA2-128s": 1482944
+      }
+    },
+    {
+      "height": 21000003,
+      "hash": "0xb208dd36d0ebc76d6d09a7a9a8e8649485e40c6e443757dc42895c19e3afa4a6",
+      "parent": "0xdada0512c9677ba862a2a09bbc2864dc337c3eb61a682d34d567861a496bfe7e",
+      "file": "blocks/21000003.json",
+      "sha256": "ea0b37f6b912d49e88b94fc286ffdd9a747aab5619e03efa93c4a7cb2cba20af",
+      "transactions": 184,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11960,
+        "ML-DSA-44": 686688,
+        "ML-DSA-65": 968024,
+        "SLH-DSA-SHA2-128s": 1451392
+      }
+    },
+    {
+      "height": 21000004,
+      "hash": "0xca6dd5d2fe8b27a7212a2240b6dd39159e2193321220d539cbae8925c3d881ca",
+      "parent": "0xb208dd36d0ebc76d6d09a7a9a8e8649485e40c6e443757dc42895c19e3afa4a6",
+      "file": "blocks/21000004.json",
+      "sha256": "ccc69fe7d0263ff17fc4fe64a92fe6ff930bf1377ea72fbd4ada19654874cd1e",
+      "transactions": 153,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 9945,
+        "ML-DSA-44": 570996,
+        "ML-DSA-65": 804933,
+        "SLH-DSA-SHA2-128s": 1206864
+      }
+    },
+    {
+      "height": 21000005,
+      "hash": "0xa11d653e238bfccf431cc745caa3c1c0dabee553195ab1a377c504171e0153c0",
+      "parent": "0xca6dd5d2fe8b27a7212a2240b6dd39159e2193321220d539cbae8925c3d881ca",
+      "file": "blocks/21000005.json",
+      "sha256": "459923947e71f275962fbc73ac9851b0946053ae954769df4c00cb74c25166bd",
+      "transactions": 194,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12610,
+        "ML-DSA-44": 724008,
+        "ML-DSA-65": 1020634,
+        "SLH-DSA-SHA2-128s": 1530272
+      }
+    },
+    {
+      "height": 21000006,
+      "hash": "0x5f5ffdd6427ae83bc75335a1d91b7c93bf64c1b6b49d974da878cb2ec819401f",
+      "parent": "0xa11d653e238bfccf431cc745caa3c1c0dabee553195ab1a377c504171e0153c0",
+      "file": "blocks/21000006.json",
+      "sha256": "6a19ff819fb0fa24afec06d84ba366bd518d2da46baa39ddc9faea92bd5fde62",
+      "transactions": 321,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 20865,
+        "ML-DSA-44": 1197972,
+        "ML-DSA-65": 1688781,
+        "SLH-DSA-SHA2-128s": 2532048
+      }
+    },
+    {
+      "height": 21000007,
+      "hash": "0x12bb2ca118ae81b51582bfd57d57f92bdc866e82446623e4131b0267fac11383",
+      "parent": "0x5f5ffdd6427ae83bc75335a1d91b7c93bf64c1b6b49d974da878cb2ec819401f",
+      "file": "blocks/21000007.json",
+      "sha256": "17fb8176ca1cb280f8c2a17a15b3af2e1bccbf15d3b7dd2e60b77a7bede929f5",
+      "transactions": 109,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 7085,
+        "ML-DSA-44": 406788,
+        "ML-DSA-65": 573449,
+        "SLH-DSA-SHA2-128s": 859792
+      }
+    },
+    {
+      "height": 21000008,
+      "hash": "0x8cf14c0ece8086ed26c5325a094692ceae302f8d82205c7343f62e339a701efa",
+      "parent": "0x12bb2ca118ae81b51582bfd57d57f92bdc866e82446623e4131b0267fac11383",
+      "file": "blocks/21000008.json",
+      "sha256": "319d25b84b853f4757564efb95ab7116827a373f73108f29ceb52c3494c4b41f",
+      "transactions": 264,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 17160,
+        "ML-DSA-44": 985248,
+        "ML-DSA-65": 1388904,
+        "SLH-DSA-SHA2-128s": 2082432
+      }
+    },
+    {
+      "height": 21000009,
+      "hash": "0x8e7b9a85839e3447412960708dff6cf26c880538429f045e0b3cf3722f7b27c9",
+      "parent": "0x8cf14c0ece8086ed26c5325a094692ceae302f8d82205c7343f62e339a701efa",
+      "file": "blocks/21000009.json",
+      "sha256": "e5c81af02253f37167063acdacf214546c27c34da9167344ad1fa3ccc925839f",
+      "transactions": 204,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13260,
+        "ML-DSA-44": 761328,
+        "ML-DSA-65": 1073244,
+        "SLH-DSA-SHA2-128s": 1609152
+      }
+    },
+    {
+      "height": 21000010,
+      "hash": "0x2f51707c853546c05867cf4914f3864a47edfb2b1682e174c4d35896f36b4132",
+      "parent": "0x8e7b9a85839e3447412960708dff6cf26c880538429f045e0b3cf3722f7b27c9",
+      "file": "blocks/21000010.json",
+      "sha256": "59dc01a3a1dcef0f192e5c63950fb91cdc75320eb1abe42505b37008f0b9cef5",
+      "transactions": 225,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 14625,
+        "ML-DSA-44": 839700,
+        "ML-DSA-65": 1183725,
+        "SLH-DSA-SHA2-128s": 1774800
+      }
+    },
+    {
+      "height": 21000011,
+      "hash": "0x84575a4de8ca36fd085e1bce27a7a9c8de30315cfec669a4dd78c5be4671d9a0",
+      "parent": "0x2f51707c853546c05867cf4914f3864a47edfb2b1682e174c4d35896f36b4132",
+      "file": "blocks/21000011.json",
+      "sha256": "1c042107d34cb013ffe514cf04a308a5ac50d0fb2b228d0e33d38851a2520054",
+      "transactions": 160,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10400,
+        "ML-DSA-44": 597120,
+        "ML-DSA-65": 841760,
+        "SLH-DSA-SHA2-128s": 1262080
+      }
+    },
+    {
+      "height": 21000012,
+      "hash": "0x4cbb2f41996573fd46c39fb09d50b794eb242336ce015b4d1fed6fbd4f543375",
+      "parent": "0x84575a4de8ca36fd085e1bce27a7a9c8de30315cfec669a4dd78c5be4671d9a0",
+      "file": "blocks/21000012.json",
+      "sha256": "6372416fa061853551fdc4520c30fde76a6536280a222460504d0169219ceed1",
+      "transactions": 112,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 7280,
+        "ML-DSA-44": 417984,
+        "ML-DSA-65": 589232,
+        "SLH-DSA-SHA2-128s": 883456
+      }
+    },
+    {
+      "height": 21000013,
+      "hash": "0xde582a7284588a3d11d22faddf52a76c68e2214e3e9ad51767f029a087e56093",
+      "parent": "0x4cbb2f41996573fd46c39fb09d50b794eb242336ce015b4d1fed6fbd4f543375",
+      "file": "blocks/21000013.json",
+      "sha256": "960f8ef8e225c5a5e37bda477fa8ad8ce76453a02dce8c3d7c146a7b5c48aba0",
+      "transactions": 207,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13455,
+        "ML-DSA-44": 772524,
+        "ML-DSA-65": 1089027,
+        "SLH-DSA-SHA2-128s": 1632816
+      }
+    },
+    {
+      "height": 21000014,
+      "hash": "0xa73f4c5db142ac11787b6cde19d9873ad26ee6dba70e17759d07b319f70e4037",
+      "parent": "0xde582a7284588a3d11d22faddf52a76c68e2214e3e9ad51767f029a087e56093",
+      "file": "blocks/21000014.json",
+      "sha256": "89cc6a7c37eadb2d6b4c209b2b0ed404689db20087b6f51a87dffa29eb45b1d8",
+      "transactions": 224,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 14560,
+        "ML-DSA-44": 835968,
+        "ML-DSA-65": 1178464,
+        "SLH-DSA-SHA2-128s": 1766912
+      }
+    },
+    {
+      "height": 21000015,
+      "hash": "0x2119c6d332dfb178da90be1e3215718aa99e49739bd689d44ed5bc9f7b3912fa",
+      "parent": "0xa73f4c5db142ac11787b6cde19d9873ad26ee6dba70e17759d07b319f70e4037",
+      "file": "blocks/21000015.json",
+      "sha256": "afff19516a574c05016d521b1f6505be738a71ee7852ce64dd97e7911f8dd3b3",
+      "transactions": 153,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 9945,
+        "ML-DSA-44": 570996,
+        "ML-DSA-65": 804933,
+        "SLH-DSA-SHA2-128s": 1206864
+      }
+    },
+    {
+      "height": 21000016,
+      "hash": "0xaafa2d687434418d94f9d1eb943752074a4220f47946153c721e0b7e71dc371a",
+      "parent": "0x2119c6d332dfb178da90be1e3215718aa99e49739bd689d44ed5bc9f7b3912fa",
+      "file": "blocks/21000016.json",
+      "sha256": "63d2b74bb67d4160689cc4994ff0a0a771ee26e1dfc77a2756b6183feba8d25f",
+      "transactions": 198,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12870,
+        "ML-DSA-44": 738936,
+        "ML-DSA-65": 1041678,
+        "SLH-DSA-SHA2-128s": 1561824
+      }
+    },
+    {
+      "height": 21000017,
+      "hash": "0xfd650000563a25f950ebc6e800c4293079ac75f38f4d171c655df0f95723ab10",
+      "parent": "0xaafa2d687434418d94f9d1eb943752074a4220f47946153c721e0b7e71dc371a",
+      "file": "blocks/21000017.json",
+      "sha256": "9b01cc9158e9173d791a3f19d7e9c20e26f83aef5f3fb0cf5418d694ae8c2a67",
+      "transactions": 174,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11310,
+        "ML-DSA-44": 649368,
+        "ML-DSA-65": 915414,
+        "SLH-DSA-SHA2-128s": 1372512
+      }
+    },
+    {
+      "height": 21000018,
+      "hash": "0xc16082fcf2c2e66137b5b2223119f7080954be7788ada3c70a88defe3e959bce",
+      "parent": "0xfd650000563a25f950ebc6e800c4293079ac75f38f4d171c655df0f95723ab10",
+      "file": "blocks/21000018.json",
+      "sha256": "8b9aa4a332d4db1fd01d9ba4a618bc3273566306f5791f31f5518fa16e165f06",
+      "transactions": 179,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11635,
+        "ML-DSA-44": 668028,
+        "ML-DSA-65": 941719,
+        "SLH-DSA-SHA2-128s": 1411952
+      }
+    },
+    {
+      "height": 21000019,
+      "hash": "0x3eff48ed98c1ba5421917e3a522d9588daf0e1b1399e6d64c255bc7a657f3e39",
+      "parent": "0xc16082fcf2c2e66137b5b2223119f7080954be7788ada3c70a88defe3e959bce",
+      "file": "blocks/21000019.json",
+      "sha256": "a26b85e13b6e5c0bb08956bc7fe083a26efcd802239bf413625560d9caffc565",
+      "transactions": 291,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 18915,
+        "ML-DSA-44": 1086012,
+        "ML-DSA-65": 1530951,
+        "SLH-DSA-SHA2-128s": 2295408
+      }
+    },
+    {
+      "height": 21000020,
+      "hash": "0x7f988a9386064458f4e4d5b3850c29d51a25f71f5a9270e59acc3f7b8eb1567a",
+      "parent": "0x3eff48ed98c1ba5421917e3a522d9588daf0e1b1399e6d64c255bc7a657f3e39",
+      "file": "blocks/21000020.json",
+      "sha256": "1504701c37c9d98f9e941dcc4e16938065fa832e1c6807e18bd6b9b21a30cf9e",
+      "transactions": 229,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 14885,
+        "ML-DSA-44": 854628,
+        "ML-DSA-65": 1204769,
+        "SLH-DSA-SHA2-128s": 1806352
+      }
+    },
+    {
+      "height": 21000021,
+      "hash": "0x189494e7016a5ead4948382cff2c2b91055d5dc94c4447126a2700d8e1103e7c",
+      "parent": "0x7f988a9386064458f4e4d5b3850c29d51a25f71f5a9270e59acc3f7b8eb1567a",
+      "file": "blocks/21000021.json",
+      "sha256": "7882a945dbbeaa8515a2c91bce390e71d6527564e7c4e5be410abec980488e08",
+      "transactions": 156,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10140,
+        "ML-DSA-44": 582192,
+        "ML-DSA-65": 820716,
+        "SLH-DSA-SHA2-128s": 1230528
+      }
+    },
+    {
+      "height": 21000022,
+      "hash": "0x2fed1d44cf39bfa864874807807866fb8c5d9b551f424ccc265279de7fb84233",
+      "parent": "0x189494e7016a5ead4948382cff2c2b91055d5dc94c4447126a2700d8e1103e7c",
+      "file": "blocks/21000022.json",
+      "sha256": "cf74eaefc3cdf1a138d973b153f165a36c057bac4ce8329c3accfedfcd7c1f83",
+      "transactions": 187,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12155,
+        "ML-DSA-44": 697884,
+        "ML-DSA-65": 983807,
+        "SLH-DSA-SHA2-128s": 1475056
+      }
+    },
+    {
+      "height": 21000023,
+      "hash": "0x872459aba3f377532b06f44884e90f81106ab3738860b9d7e8614ca1270b7469",
+      "parent": "0x2fed1d44cf39bfa864874807807866fb8c5d9b551f424ccc265279de7fb84233",
+      "file": "blocks/21000023.json",
+      "sha256": "322790728089df7c936ae89d490e39195e9e70652258ad940e5112211f1af5d6",
+      "transactions": 147,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 9555,
+        "ML-DSA-44": 548604,
+        "ML-DSA-65": 773367,
+        "SLH-DSA-SHA2-128s": 1159536
+      }
+    },
+    {
+      "height": 21000024,
+      "hash": "0x0a904574d134dc01823f3758d392258e4e802062df6740e783ad5363b381e728",
+      "parent": "0x872459aba3f377532b06f44884e90f81106ab3738860b9d7e8614ca1270b7469",
+      "file": "blocks/21000024.json",
+      "sha256": "2ab008fffda4faf93805776962ce4dcf6a411f1ef382982446a3698aded89ae9",
+      "transactions": 176,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11440,
+        "ML-DSA-44": 656832,
+        "ML-DSA-65": 925936,
+        "SLH-DSA-SHA2-128s": 1388288
+      }
+    },
+    {
+      "height": 21000025,
+      "hash": "0x06c2964c5cf9a1da15ae4ffc3ff64f5edd166fe2709978dac33b93ef302b33df",
+      "parent": "0x0a904574d134dc01823f3758d392258e4e802062df6740e783ad5363b381e728",
+      "file": "blocks/21000025.json",
+      "sha256": "01bd60fe6a1e4d4071786ada3a15d0290e8bca87df6e05d3524dd6e32946e282",
+      "transactions": 186,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12090,
+        "ML-DSA-44": 694152,
+        "ML-DSA-65": 978546,
+        "SLH-DSA-SHA2-128s": 1467168
+      }
+    },
+    {
+      "height": 21000026,
+      "hash": "0x7131d0e74c202488b22c265feaca26b7059dc19b325712c1cd43626d912605f4",
+      "parent": "0x06c2964c5cf9a1da15ae4ffc3ff64f5edd166fe2709978dac33b93ef302b33df",
+      "file": "blocks/21000026.json",
+      "sha256": "a2d906e338ca207f0646ceeada1a2eff53d49aaf1d1153441f41301751dfca8e",
+      "transactions": 136,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 8840,
+        "ML-DSA-44": 507552,
+        "ML-DSA-65": 715496,
+        "SLH-DSA-SHA2-128s": 1072768
+      }
+    },
+    {
+      "height": 21000027,
+      "hash": "0x55d61e6f753d1888c5198f6bff80d1b989f499cf3b43cdf659fa126855542e35",
+      "parent": "0x7131d0e74c202488b22c265feaca26b7059dc19b325712c1cd43626d912605f4",
+      "file": "blocks/21000027.json",
+      "sha256": "e62e2deb34dff915bcf40d67d28ad739ca8e941bd09f193f892c57ec126b0ebd",
+      "transactions": 171,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11115,
+        "ML-DSA-44": 638172,
+        "ML-DSA-65": 899631,
+        "SLH-DSA-SHA2-128s": 1348848
+      }
+    },
+    {
+      "height": 21000028,
+      "hash": "0xdba20455ffa356992e4b2d245db503f752ba0d9ac15bdddf4d1ffff0570b9f89",
+      "parent": "0x55d61e6f753d1888c5198f6bff80d1b989f499cf3b43cdf659fa126855542e35",
+      "file": "blocks/21000028.json",
+      "sha256": "831447b8b289b6a019ff2b8454defbe697057af5186a99803d52462ded547653",
+      "transactions": 281,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 18265,
+        "ML-DSA-44": 1048692,
+        "ML-DSA-65": 1478341,
+        "SLH-DSA-SHA2-128s": 2216528
+      }
+    },
+    {
+      "height": 21000029,
+      "hash": "0x06eabef1452d4d464544c391b60730df3cfeeefb2a72c1e7d87a40799a13e2b8",
+      "parent": "0xdba20455ffa356992e4b2d245db503f752ba0d9ac15bdddf4d1ffff0570b9f89",
+      "file": "blocks/21000029.json",
+      "sha256": "e154689289062efbc6967c1298fdda5b72d9ab7be5791fb78c1db0e4bf3085b5",
+      "transactions": 325,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 21125,
+        "ML-DSA-44": 1212900,
+        "ML-DSA-65": 1709825,
+        "SLH-DSA-SHA2-128s": 2563600
+      }
+    },
+    {
+      "height": 21000030,
+      "hash": "0x7258487dc2398f518dd07fdc4877715b91f0c2ce2deda339472b495bebdb6cbd",
+      "parent": "0x06eabef1452d4d464544c391b60730df3cfeeefb2a72c1e7d87a40799a13e2b8",
+      "file": "blocks/21000030.json",
+      "sha256": "175402ad868c18ad67e3415be9cdb96a08de8cfd0f324c3df52c79698f3b9d10",
+      "transactions": 145,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 9425,
+        "ML-DSA-44": 541140,
+        "ML-DSA-65": 762845,
+        "SLH-DSA-SHA2-128s": 1143760
+      }
+    },
+    {
+      "height": 21000031,
+      "hash": "0x739283ea7816419c93b30248b5cb98e26b04f5357331c1c33764827b8a46e538",
+      "parent": "0x7258487dc2398f518dd07fdc4877715b91f0c2ce2deda339472b495bebdb6cbd",
+      "file": "blocks/21000031.json",
+      "sha256": "64ed72edf9ccce27dacc12dca71cd52f873cd7bdb15379bd8a095eb3a14e3ddf",
+      "transactions": 150,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 9750,
+        "ML-DSA-44": 559800,
+        "ML-DSA-65": 789150,
+        "SLH-DSA-SHA2-128s": 1183200
+      }
+    },
+    {
+      "height": 21000032,
+      "hash": "0xc78d1046819b22c67b60f8297c5e109b398e33834e02a053ae8d055736ea9a77",
+      "parent": "0x739283ea7816419c93b30248b5cb98e26b04f5357331c1c33764827b8a46e538",
+      "file": "blocks/21000032.json",
+      "sha256": "cf135714d3599ad1553ff002e3e620ecce6bded0933ebd82b6f8fc3781194747",
+      "transactions": 250,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 16250,
+        "ML-DSA-44": 933000,
+        "ML-DSA-65": 1315250,
+        "SLH-DSA-SHA2-128s": 1972000
+      }
+    },
+    {
+      "height": 21000033,
+      "hash": "0x0e7f2c859d5b8c879a62de495d20a23e21d0963bdce42e7cd0d646708c25bc91",
+      "parent": "0xc78d1046819b22c67b60f8297c5e109b398e33834e02a053ae8d055736ea9a77",
+      "file": "blocks/21000033.json",
+      "sha256": "ef369edb6a5419a1b92410e28660784aed46b8af0c5eb6502a61c55aec70ad56",
+      "transactions": 214,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13910,
+        "ML-DSA-44": 798648,
+        "ML-DSA-65": 1125854,
+        "SLH-DSA-SHA2-128s": 1688032
+      }
+    },
+    {
+      "height": 21000034,
+      "hash": "0x68fd16944117d0048475d9b37a792d3666e2ce45668e87f65e662184c046e858",
+      "parent": "0x0e7f2c859d5b8c879a62de495d20a23e21d0963bdce42e7cd0d646708c25bc91",
+      "file": "blocks/21000034.json",
+      "sha256": "f13bb49f32afb6fa18feb5646e7c4e1af4148c64b0c5bfbd4dc9cbc54360d6b6",
+      "transactions": 246,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15990,
+        "ML-DSA-44": 918072,
+        "ML-DSA-65": 1294206,
+        "SLH-DSA-SHA2-128s": 1940448
+      }
+    },
+    {
+      "height": 21000035,
+      "hash": "0xf9adb04c89c389ce38a75f6063ff4f150551b0f1ee03111e6ccc107aa3f28930",
+      "parent": "0x68fd16944117d0048475d9b37a792d3666e2ce45668e87f65e662184c046e858",
+      "file": "blocks/21000035.json",
+      "sha256": "e592754eac338bdd7fb706bb45ac76831884a03860c226532e75ecf048e9f3e3",
+      "transactions": 276,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 17940,
+        "ML-DSA-44": 1030032,
+        "ML-DSA-65": 1452036,
+        "SLH-DSA-SHA2-128s": 2177088
+      }
+    },
+    {
+      "height": 21000036,
+      "hash": "0x282bb2f0700d3c16ec418eeffb6a517fa7f2f6a2140e6c400a9f1f2a3f61b559",
+      "parent": "0xf9adb04c89c389ce38a75f6063ff4f150551b0f1ee03111e6ccc107aa3f28930",
+      "file": "blocks/21000036.json",
+      "sha256": "f92cc2e03822a38e78c595a35a03c81d011a3325b83e3da2de82a4e2bc58c8fa",
+      "transactions": 100,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 6500,
+        "ML-DSA-44": 373200,
+        "ML-DSA-65": 526100,
+        "SLH-DSA-SHA2-128s": 788800
+      }
+    },
+    {
+      "height": 21000037,
+      "hash": "0xf55e0998a3c0cc39b3d00ae68a18f23080d6c08b34a139c31112113da0b80523",
+      "parent": "0x282bb2f0700d3c16ec418eeffb6a517fa7f2f6a2140e6c400a9f1f2a3f61b559",
+      "file": "blocks/21000037.json",
+      "sha256": "f6923bcc2f920ce43fb06c8115a83ed8ed9247c9096d1afefcc2a0f2f6857072",
+      "transactions": 246,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15990,
+        "ML-DSA-44": 918072,
+        "ML-DSA-65": 1294206,
+        "SLH-DSA-SHA2-128s": 1940448
+      }
+    },
+    {
+      "height": 21000038,
+      "hash": "0x7372a7bd776c9e4d25f5bb8a355c9e2d647d83a66b11204fcaf66fe19b49ba8a",
+      "parent": "0xf55e0998a3c0cc39b3d00ae68a18f23080d6c08b34a139c31112113da0b80523",
+      "file": "blocks/21000038.json",
+      "sha256": "3571600874718e9b74b074c514ba52a7906b388f1306279e2c2b04bf63ff99c5",
+      "transactions": 131,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 8515,
+        "ML-DSA-44": 488892,
+        "ML-DSA-65": 689191,
+        "SLH-DSA-SHA2-128s": 1033328
+      }
+    },
+    {
+      "height": 21000039,
+      "hash": "0x4c092b8fd334eda29e01de422caebe81047a4d7ff890032c2a78097df76d7b5b",
+      "parent": "0x7372a7bd776c9e4d25f5bb8a355c9e2d647d83a66b11204fcaf66fe19b49ba8a",
+      "file": "blocks/21000039.json",
+      "sha256": "7d73987b61f8a6c155e375991f385bc959bd735df1f834fc629c2f009ecabb12",
+      "transactions": 214,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13910,
+        "ML-DSA-44": 798648,
+        "ML-DSA-65": 1125854,
+        "SLH-DSA-SHA2-128s": 1688032
+      }
+    },
+    {
+      "height": 21000040,
+      "hash": "0x5ef3ffe226182574931218926392fcc3ab9e48d311c1964cce2c25d61164cbee",
+      "parent": "0x4c092b8fd334eda29e01de422caebe81047a4d7ff890032c2a78097df76d7b5b",
+      "file": "blocks/21000040.json",
+      "sha256": "fc0aa78fec1ad3baf39af42a10b3f6e9cbfa5cbf68e611c8e84275417ef7aca3",
+      "transactions": 118,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 7670,
+        "ML-DSA-44": 440376,
+        "ML-DSA-65": 620798,
+        "SLH-DSA-SHA2-128s": 930784
+      }
+    },
+    {
+      "height": 21000041,
+      "hash": "0xf1d7560872e9fa33dffa9868431490de488c23c249f6103edc1b4c57ceb6708a",
+      "parent": "0x5ef3ffe226182574931218926392fcc3ab9e48d311c1964cce2c25d61164cbee",
+      "file": "blocks/21000041.json",
+      "sha256": "92da3488089766d5d8c4dd6248e35634460e7547747f9cac85c1b833042c5a84",
+      "transactions": 263,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 17095,
+        "ML-DSA-44": 981516,
+        "ML-DSA-65": 1383643,
+        "SLH-DSA-SHA2-128s": 2074544
+      }
+    },
+    {
+      "height": 21000042,
+      "hash": "0x783288cf4c5f4b9707877b35264a1e0524d867c751bd37de3aa27eacd23f6f3c",
+      "parent": "0xf1d7560872e9fa33dffa9868431490de488c23c249f6103edc1b4c57ceb6708a",
+      "file": "blocks/21000042.json",
+      "sha256": "0bdb0a98856175672f334838425a737e4abe90d27eb753ccfc3924e42afba40f",
+      "transactions": 222,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 14430,
+        "ML-DSA-44": 828504,
+        "ML-DSA-65": 1167942,
+        "SLH-DSA-SHA2-128s": 1751136
+      }
+    },
+    {
+      "height": 21000043,
+      "hash": "0x8dd1b71fd7d82f436637a6402b459c4005044811c5be7a8546fdb44244ffa93e",
+      "parent": "0x783288cf4c5f4b9707877b35264a1e0524d867c751bd37de3aa27eacd23f6f3c",
+      "file": "blocks/21000043.json",
+      "sha256": "d18c468f00e48a66d4c1ecf224b7b4a45e64d6a78f45d1aceecf1a1db3bde83b",
+      "transactions": 164,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10660,
+        "ML-DSA-44": 612048,
+        "ML-DSA-65": 862804,
+        "SLH-DSA-SHA2-128s": 1293632
+      }
+    },
+    {
+      "height": 21000044,
+      "hash": "0x788dbae95d483c225f45d7c785b535e2ad284cf3f14609ceccd146392f38a9b9",
+      "parent": "0x8dd1b71fd7d82f436637a6402b459c4005044811c5be7a8546fdb44244ffa93e",
+      "file": "blocks/21000044.json",
+      "sha256": "cd9dc45d8e94a8b18db8bb7f78e16c51d42f0d5911cd2861bb67435a63ef7acb",
+      "transactions": 267,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 17355,
+        "ML-DSA-44": 996444,
+        "ML-DSA-65": 1404687,
+        "SLH-DSA-SHA2-128s": 2106096
+      }
+    },
+    {
+      "height": 21000045,
+      "hash": "0xf82ed7d4f9ea0af51d72145c9c89c3baf052c0b7d7f9804c619e647c222766c9",
+      "parent": "0x788dbae95d483c225f45d7c785b535e2ad284cf3f14609ceccd146392f38a9b9",
+      "file": "blocks/21000045.json",
+      "sha256": "d965a681cac04052916258c168f9c650561b10854a35b4abbd86a9ad45e6961c",
+      "transactions": 161,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10465,
+        "ML-DSA-44": 600852,
+        "ML-DSA-65": 847021,
+        "SLH-DSA-SHA2-128s": 1269968
+      }
+    },
+    {
+      "height": 21000046,
+      "hash": "0xc57932cdd84f4658e6d67820aa8622bad4a7a42d4d7497def162f182d34103f1",
+      "parent": "0xf82ed7d4f9ea0af51d72145c9c89c3baf052c0b7d7f9804c619e647c222766c9",
+      "file": "blocks/21000046.json",
+      "sha256": "ee35c936e6b02f9ea68c8745f05dee9796cec4ccdc01c2cecb9688dbad08258f",
+      "transactions": 223,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 14495,
+        "ML-DSA-44": 832236,
+        "ML-DSA-65": 1173203,
+        "SLH-DSA-SHA2-128s": 1759024
+      }
+    },
+    {
+      "height": 21000047,
+      "hash": "0xf6e15afd53bab3cda8c4ed711817252a5203d52607c6d2c749ef4f2dfaed9a31",
+      "parent": "0xc57932cdd84f4658e6d67820aa8622bad4a7a42d4d7497def162f182d34103f1",
+      "file": "blocks/21000047.json",
+      "sha256": "f5bdc99f1b292b345d52f15b297d6fbf6687747d2c03dd0bd7ae5e03560d95f8",
+      "transactions": 200,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13000,
+        "ML-DSA-44": 746400,
+        "ML-DSA-65": 1052200,
+        "SLH-DSA-SHA2-128s": 1577600
+      }
+    },
+    {
+      "height": 21000048,
+      "hash": "0xfe3929a2a5f8831f8a04d5ce2c28e6afc38c51290de5f891c145670ebb2d40dc",
+      "parent": "0xf6e15afd53bab3cda8c4ed711817252a5203d52607c6d2c749ef4f2dfaed9a31",
+      "file": "blocks/21000048.json",
+      "sha256": "0b083269ef5c53bb2a86f2b96bb9c38fa4fbcb970fe6ab93548911088a12964d",
+      "transactions": 167,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10855,
+        "ML-DSA-44": 623244,
+        "ML-DSA-65": 878587,
+        "SLH-DSA-SHA2-128s": 1317296
+      }
+    },
+    {
+      "height": 21000049,
+      "hash": "0xc6435bda0520f3f52d63fed1e7add3e53dd03cce3bff721cf1826a9ceb40877b",
+      "parent": "0xfe3929a2a5f8831f8a04d5ce2c28e6afc38c51290de5f891c145670ebb2d40dc",
+      "file": "blocks/21000049.json",
+      "sha256": "79bc679948754936c8c0e7671a09be000eedb5503a40acbeefee5250ea23c962",
+      "transactions": 138,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 8970,
+        "ML-DSA-44": 515016,
+        "ML-DSA-65": 726018,
+        "SLH-DSA-SHA2-128s": 1088544
+      }
+    },
+    {
+      "height": 21000050,
+      "hash": "0x7626ef2d9a03168db79f13e2018d16ee8140c9e11b22ad5c15ee49f419956e8c",
+      "parent": "0xc6435bda0520f3f52d63fed1e7add3e53dd03cce3bff721cf1826a9ceb40877b",
+      "file": "blocks/21000050.json",
+      "sha256": "f1665f7efe23aca8dd952626af1ed675ac3605a835160b095faffdd7d40f7983",
+      "transactions": 112,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 7280,
+        "ML-DSA-44": 417984,
+        "ML-DSA-65": 589232,
+        "SLH-DSA-SHA2-128s": 883456
+      }
+    },
+    {
+      "height": 21000051,
+      "hash": "0x355330b928c6bf2c1ea3fb305ca732ada21ada06b773df3ad6ad329324d3234d",
+      "parent": "0x7626ef2d9a03168db79f13e2018d16ee8140c9e11b22ad5c15ee49f419956e8c",
+      "file": "blocks/21000051.json",
+      "sha256": "f008c7f8ebbf0cfbfee7884278792258ecf0aa39956ddcca2d66aac18c5d987a",
+      "transactions": 263,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 17095,
+        "ML-DSA-44": 981516,
+        "ML-DSA-65": 1383643,
+        "SLH-DSA-SHA2-128s": 2074544
+      }
+    },
+    {
+      "height": 21000052,
+      "hash": "0xed9c33d3046902ab824e6240ac90aee5a5723483ad074c49bdd861ac80d35ccb",
+      "parent": "0x355330b928c6bf2c1ea3fb305ca732ada21ada06b773df3ad6ad329324d3234d",
+      "file": "blocks/21000052.json",
+      "sha256": "4dde0e82958712f36dafff318b5929e99989cb3140f708a83eb07e79b9b6b483",
+      "transactions": 415,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 26975,
+        "ML-DSA-44": 1548780,
+        "ML-DSA-65": 2183315,
+        "SLH-DSA-SHA2-128s": 3273520
+      }
+    },
+    {
+      "height": 21000053,
+      "hash": "0x40de5498bc51730909efffeb631290880da0919a376dc830d1469681b899257b",
+      "parent": "0xed9c33d3046902ab824e6240ac90aee5a5723483ad074c49bdd861ac80d35ccb",
+      "file": "blocks/21000053.json",
+      "sha256": "f1da657e32801c1b16766830f3b2a5d08aa1fec2764d1fb14158ca833a5cae7c",
+      "transactions": 211,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13715,
+        "ML-DSA-44": 787452,
+        "ML-DSA-65": 1110071,
+        "SLH-DSA-SHA2-128s": 1664368
+      }
+    },
+    {
+      "height": 21000054,
+      "hash": "0xe0ede79dcf354e38db118b5441411368ced1d821a1290119bc70aec4242842a4",
+      "parent": "0x40de5498bc51730909efffeb631290880da0919a376dc830d1469681b899257b",
+      "file": "blocks/21000054.json",
+      "sha256": "4440fae93ad4528ae6fc4543d5527ba296e779cd95915d82614bac567639a3b4",
+      "transactions": 194,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12610,
+        "ML-DSA-44": 724008,
+        "ML-DSA-65": 1020634,
+        "SLH-DSA-SHA2-128s": 1530272
+      }
+    },
+    {
+      "height": 21000055,
+      "hash": "0xa74afd59fb31a7bc9aa94e4d590c8c482a8a44a112c0e21216dd594f9d24a1c5",
+      "parent": "0xe0ede79dcf354e38db118b5441411368ced1d821a1290119bc70aec4242842a4",
+      "file": "blocks/21000055.json",
+      "sha256": "3633d654c782f868a33b4ef158008e28eff37b85987e3cfc22db8b997c1807b1",
+      "transactions": 193,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12545,
+        "ML-DSA-44": 720276,
+        "ML-DSA-65": 1015373,
+        "SLH-DSA-SHA2-128s": 1522384
+      }
+    },
+    {
+      "height": 21000056,
+      "hash": "0x10f1785675764ed8f9e5323836f5cc2eee220da8a439aa18f1158a33e7e9eb98",
+      "parent": "0xa74afd59fb31a7bc9aa94e4d590c8c482a8a44a112c0e21216dd594f9d24a1c5",
+      "file": "blocks/21000056.json",
+      "sha256": "761db7ee618ad2b1c97f32231ea6f20300a99da49d7179bd10cb6e40a63576e1",
+      "transactions": 245,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15925,
+        "ML-DSA-44": 914340,
+        "ML-DSA-65": 1288945,
+        "SLH-DSA-SHA2-128s": 1932560
+      }
+    },
+    {
+      "height": 21000057,
+      "hash": "0x5f893f9112be25a163f26bc77b32673696043bd51a632c263bdaf59520b02564",
+      "parent": "0x10f1785675764ed8f9e5323836f5cc2eee220da8a439aa18f1158a33e7e9eb98",
+      "file": "blocks/21000057.json",
+      "sha256": "de4f72a47ef51b8dce4524aae318c4565cc86db7697c755587d67b129ec63b67",
+      "transactions": 236,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15340,
+        "ML-DSA-44": 880752,
+        "ML-DSA-65": 1241596,
+        "SLH-DSA-SHA2-128s": 1861568
+      }
+    },
+    {
+      "height": 21000058,
+      "hash": "0x6bd46b34a085681d38cdaa1fd56509eaf50ef1166b8627639ff327353b341b95",
+      "parent": "0x5f893f9112be25a163f26bc77b32673696043bd51a632c263bdaf59520b02564",
+      "file": "blocks/21000058.json",
+      "sha256": "074757676acb598cd12b8c107d253bba8811c801e276f5177473d7e93509351f",
+      "transactions": 192,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12480,
+        "ML-DSA-44": 716544,
+        "ML-DSA-65": 1010112,
+        "SLH-DSA-SHA2-128s": 1514496
+      }
+    },
+    {
+      "height": 21000059,
+      "hash": "0x0bd2b97524dd22e705718d60eaa0466686e9639e00ed8f2926ac3c38b2871d15",
+      "parent": "0x6bd46b34a085681d38cdaa1fd56509eaf50ef1166b8627639ff327353b341b95",
+      "file": "blocks/21000059.json",
+      "sha256": "e1fe5fdafc62ede175ebf6a55b180281dd7f3c3d366854203671dd38c235d321",
+      "transactions": 235,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15275,
+        "ML-DSA-44": 877020,
+        "ML-DSA-65": 1236335,
+        "SLH-DSA-SHA2-128s": 1853680
+      }
+    },
+    {
+      "height": 21000060,
+      "hash": "0xb1ac2aa826045d2aadba7db078eb52547ce38d9e95a3bbe597167788a55a4082",
+      "parent": "0x0bd2b97524dd22e705718d60eaa0466686e9639e00ed8f2926ac3c38b2871d15",
+      "file": "blocks/21000060.json",
+      "sha256": "d3cc44f1a17261043465058333b943a51f30057955d36098fc9ee848ec0e3149",
+      "transactions": 268,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 17420,
+        "ML-DSA-44": 1000176,
+        "ML-DSA-65": 1409948,
+        "SLH-DSA-SHA2-128s": 2113984
+      }
+    },
+    {
+      "height": 21000061,
+      "hash": "0xc49d6a59360c928fb882ad2c9281a7045c61740ee108d56667d3f402064cf36b",
+      "parent": "0xb1ac2aa826045d2aadba7db078eb52547ce38d9e95a3bbe597167788a55a4082",
+      "file": "blocks/21000061.json",
+      "sha256": "3240dbddd1b48164e29fe5040b0ad4032b9750b9582f589df2c31c359c486e8a",
+      "transactions": 445,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 28925,
+        "ML-DSA-44": 1660740,
+        "ML-DSA-65": 2341145,
+        "SLH-DSA-SHA2-128s": 3510160
+      }
+    },
+    {
+      "height": 21000062,
+      "hash": "0x1e2f5b6221358b30a7d7717296a9a901e6c64829927344b6af4fcf0f1d50b4be",
+      "parent": "0xc49d6a59360c928fb882ad2c9281a7045c61740ee108d56667d3f402064cf36b",
+      "file": "blocks/21000062.json",
+      "sha256": "d6631f92ed10c79e999c466e0fa7393de81f866159c8bcd62f1f6dced69f2f54",
+      "transactions": 191,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 12415,
+        "ML-DSA-44": 712812,
+        "ML-DSA-65": 1004851,
+        "SLH-DSA-SHA2-128s": 1506608
+      }
+    },
+    {
+      "height": 21000063,
+      "hash": "0x11b414dbd1f7e0accbc9324ec57f466531ee5c97db9cda0fd87f2f33e962359e",
+      "parent": "0x1e2f5b6221358b30a7d7717296a9a901e6c64829927344b6af4fcf0f1d50b4be",
+      "file": "blocks/21000063.json",
+      "sha256": "3010b689ab31a4c07a5bf8100ff7cf4a407e32e5bad425440ab3cc35b8a3d508",
+      "transactions": 178,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11570,
+        "ML-DSA-44": 664296,
+        "ML-DSA-65": 936458,
+        "SLH-DSA-SHA2-128s": 1404064
+      }
+    },
+    {
+      "height": 21000064,
+      "hash": "0xb7d8656f50e174738d58c7988a29f00ba2651a6dab99e38bf25e10c86675b7dd",
+      "parent": "0x11b414dbd1f7e0accbc9324ec57f466531ee5c97db9cda0fd87f2f33e962359e",
+      "file": "blocks/21000064.json",
+      "sha256": "392e53dae0b3dcf0fe61212aab1b3430d956cf432d2a4f9be65bb1ac38f9060a",
+      "transactions": 164,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10660,
+        "ML-DSA-44": 612048,
+        "ML-DSA-65": 862804,
+        "SLH-DSA-SHA2-128s": 1293632
+      }
+    },
+    {
+      "height": 21000065,
+      "hash": "0x8532cb4bb3f15cfdacc97a81bc85a2ca59732f9ed2bc3c3d3c729d3e6464bff6",
+      "parent": "0xb7d8656f50e174738d58c7988a29f00ba2651a6dab99e38bf25e10c86675b7dd",
+      "file": "blocks/21000065.json",
+      "sha256": "d1400a2275c4157b64f9617bc78a389914f31b2a3f1f38795ac9340dcc3f5c84",
+      "transactions": 210,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13650,
+        "ML-DSA-44": 783720,
+        "ML-DSA-65": 1104810,
+        "SLH-DSA-SHA2-128s": 1656480
+      }
+    },
+    {
+      "height": 21000066,
+      "hash": "0x636ede1ef95d4424ef0018807e712efaa3bf82cfba0f2f2e0d7d59088a15ef6c",
+      "parent": "0x8532cb4bb3f15cfdacc97a81bc85a2ca59732f9ed2bc3c3d3c729d3e6464bff6",
+      "file": "blocks/21000066.json",
+      "sha256": "114ad1b8813d15849b7ca8bee75a09802f1ba69517bdf1d39fc74478e3f4b7d0",
+      "transactions": 132,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 8580,
+        "ML-DSA-44": 492624,
+        "ML-DSA-65": 694452,
+        "SLH-DSA-SHA2-128s": 1041216
+      }
+    },
+    {
+      "height": 21000067,
+      "hash": "0xe67589fff5dbc479b0d0d7fd70656bc19c394c98cc06df6455e06b091ecfad21",
+      "parent": "0x636ede1ef95d4424ef0018807e712efaa3bf82cfba0f2f2e0d7d59088a15ef6c",
+      "file": "blocks/21000067.json",
+      "sha256": "508e99f6d11ff08f8bc9bcd6dcdff0391945c1a7752de6de68c4b78791fa4ef5",
+      "transactions": 166,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10790,
+        "ML-DSA-44": 619512,
+        "ML-DSA-65": 873326,
+        "SLH-DSA-SHA2-128s": 1309408
+      }
+    },
+    {
+      "height": 21000068,
+      "hash": "0xf3a91708c744b01dbd7396d22ea2e660cb502d13d9dacfd88f7f42e62b128d66",
+      "parent": "0xe67589fff5dbc479b0d0d7fd70656bc19c394c98cc06df6455e06b091ecfad21",
+      "file": "blocks/21000068.json",
+      "sha256": "17c1ef6cbe6d84e627c6408a2243ad1dfefca7133b52736225caa942ec499bf8",
+      "transactions": 297,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 19305,
+        "ML-DSA-44": 1108404,
+        "ML-DSA-65": 1562517,
+        "SLH-DSA-SHA2-128s": 2342736
+      }
+    },
+    {
+      "height": 21000069,
+      "hash": "0xabda4c862f4b12a3d764c8861d44c4762c5add1a8996c6a0cebba678ad365fa2",
+      "parent": "0xf3a91708c744b01dbd7396d22ea2e660cb502d13d9dacfd88f7f42e62b128d66",
+      "file": "blocks/21000069.json",
+      "sha256": "b67f2deaa8dddb4e67518e75c59d547b0f8ae90df0acbe89cc9f010aca3da68c",
+      "transactions": 176,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11440,
+        "ML-DSA-44": 656832,
+        "ML-DSA-65": 925936,
+        "SLH-DSA-SHA2-128s": 1388288
+      }
+    },
+    {
+      "height": 21000070,
+      "hash": "0x53f8508657c797600d4ded4fa25a7d510a445abba62f0eef0e3a28bc0b262a5d",
+      "parent": "0xabda4c862f4b12a3d764c8861d44c4762c5add1a8996c6a0cebba678ad365fa2",
+      "file": "blocks/21000070.json",
+      "sha256": "87de8bb5f3e9a68765900ada9a320c08553edf632b8be1f7c1c27cc1c2703e3e",
+      "transactions": 179,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11635,
+        "ML-DSA-44": 668028,
+        "ML-DSA-65": 941719,
+        "SLH-DSA-SHA2-128s": 1411952
+      }
+    },
+    {
+      "height": 21000071,
+      "hash": "0x4e3fd681ea1c02f4d02ead094c58e1592cc0700902ca422be3c1295a92e83f1a",
+      "parent": "0x53f8508657c797600d4ded4fa25a7d510a445abba62f0eef0e3a28bc0b262a5d",
+      "file": "blocks/21000071.json",
+      "sha256": "23daccaba5e3f5236c30c1a08d0e247df15de3842feeaa23cb5ab56c20396d36",
+      "transactions": 175,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11375,
+        "ML-DSA-44": 653100,
+        "ML-DSA-65": 920675,
+        "SLH-DSA-SHA2-128s": 1380400
+      }
+    },
+    {
+      "height": 21000072,
+      "hash": "0xe25e826dd7a86a4eb84f981b2e1e6e6e1c8c5cd843a5259d93c8ea93385195c1",
+      "parent": "0x4e3fd681ea1c02f4d02ead094c58e1592cc0700902ca422be3c1295a92e83f1a",
+      "file": "blocks/21000072.json",
+      "sha256": "3e814f98409ecceb0a19d4da40d42d44ee51376229c1cef6ec6747af11408c81",
+      "transactions": 297,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 19305,
+        "ML-DSA-44": 1108404,
+        "ML-DSA-65": 1562517,
+        "SLH-DSA-SHA2-128s": 2342736
+      }
+    },
+    {
+      "height": 21000073,
+      "hash": "0x6a0afa0c800a6ef29545dddb41b71da9e0e7bf147986573017140677ef0a2b3f",
+      "parent": "0xe25e826dd7a86a4eb84f981b2e1e6e6e1c8c5cd843a5259d93c8ea93385195c1",
+      "file": "blocks/21000073.json",
+      "sha256": "df57a607cd21c6eb3a65109bc0d3e9426d4b191853a582f48927eb4afdd217d9",
+      "transactions": 170,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11050,
+        "ML-DSA-44": 634440,
+        "ML-DSA-65": 894370,
+        "SLH-DSA-SHA2-128s": 1340960
+      }
+    },
+    {
+      "height": 21000074,
+      "hash": "0x4e4e4ff8267ce0cda0982500cb140ef3a0168aa92b71c2f1c9b5857d788903d9",
+      "parent": "0x6a0afa0c800a6ef29545dddb41b71da9e0e7bf147986573017140677ef0a2b3f",
+      "file": "blocks/21000074.json",
+      "sha256": "77c06a4d269fd97390d839787002a6ffafb76ff4db075736d6038ba8663a903a",
+      "transactions": 240,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15600,
+        "ML-DSA-44": 895680,
+        "ML-DSA-65": 1262640,
+        "SLH-DSA-SHA2-128s": 1893120
+      }
+    },
+    {
+      "height": 21000075,
+      "hash": "0xdd1263190b3c89ff63c115304f884b47680753584022069e1e2d7eebcd87b96e",
+      "parent": "0x4e4e4ff8267ce0cda0982500cb140ef3a0168aa92b71c2f1c9b5857d788903d9",
+      "file": "blocks/21000075.json",
+      "sha256": "7968fd9045a6ee8520deab42bf4fa3d902e66f6ba508e0a0a8a52d67bc5fba2f",
+      "transactions": 247,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 16055,
+        "ML-DSA-44": 921804,
+        "ML-DSA-65": 1299467,
+        "SLH-DSA-SHA2-128s": 1948336
+      }
+    },
+    {
+      "height": 21000076,
+      "hash": "0x56e845f9cc7d894fbe2fca7184c8c0f67bd07fa929c4e81e094d5bdec014552b",
+      "parent": "0xdd1263190b3c89ff63c115304f884b47680753584022069e1e2d7eebcd87b96e",
+      "file": "blocks/21000076.json",
+      "sha256": "d45eac4cc725970ef4b11bc72d9e1c4daacb44338feb16d417a1d5090d93c75b",
+      "transactions": 229,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 14885,
+        "ML-DSA-44": 854628,
+        "ML-DSA-65": 1204769,
+        "SLH-DSA-SHA2-128s": 1806352
+      }
+    },
+    {
+      "height": 21000077,
+      "hash": "0x09b4a86095b96de0320c303340ecb16c08150b08c38649233c7d0bc9373484d1",
+      "parent": "0x56e845f9cc7d894fbe2fca7184c8c0f67bd07fa929c4e81e094d5bdec014552b",
+      "file": "blocks/21000077.json",
+      "sha256": "35c04941e7a14ddb4ed26246e22b6bdbcd26587768e1e7251f1d8f84bf8e7052",
+      "transactions": 235,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15275,
+        "ML-DSA-44": 877020,
+        "ML-DSA-65": 1236335,
+        "SLH-DSA-SHA2-128s": 1853680
+      }
+    },
+    {
+      "height": 21000078,
+      "hash": "0x77d426c13381655ad2302251846f071e92de57f6834945467c56323b14bd5fff",
+      "parent": "0x09b4a86095b96de0320c303340ecb16c08150b08c38649233c7d0bc9373484d1",
+      "file": "blocks/21000078.json",
+      "sha256": "b8c05000db4fea1ff523928d9cc639801cc1dc4df4e9bf413099e1e104026064",
+      "transactions": 204,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13260,
+        "ML-DSA-44": 761328,
+        "ML-DSA-65": 1073244,
+        "SLH-DSA-SHA2-128s": 1609152
+      }
+    },
+    {
+      "height": 21000079,
+      "hash": "0x2c42d2ed876d5e74f7d9c709842d1a7e4e9a0e933d1ebebe23be8b4332835af9",
+      "parent": "0x77d426c13381655ad2302251846f071e92de57f6834945467c56323b14bd5fff",
+      "file": "blocks/21000079.json",
+      "sha256": "302fd877de98db1bb00f2c976aa9c778d195ae34f5b2df29e022afc47d86aa4e",
+      "transactions": 284,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 18460,
+        "ML-DSA-44": 1059888,
+        "ML-DSA-65": 1494124,
+        "SLH-DSA-SHA2-128s": 2240192
+      }
+    },
+    {
+      "height": 21000080,
+      "hash": "0x53c90aac876bea6afd444bf4c2003e2d0f316c9c26f5e56b874b0bf23522c9fe",
+      "parent": "0x2c42d2ed876d5e74f7d9c709842d1a7e4e9a0e933d1ebebe23be8b4332835af9",
+      "file": "blocks/21000080.json",
+      "sha256": "5e3c9a1c11cdae9b6518ab9fb80f350ba883cb139fe97d9d92edaa958ef9e752",
+      "transactions": 238,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15470,
+        "ML-DSA-44": 888216,
+        "ML-DSA-65": 1252118,
+        "SLH-DSA-SHA2-128s": 1877344
+      }
+    },
+    {
+      "height": 21000081,
+      "hash": "0x740a4f84510c06bc9f588b8b350c1eb1c7e94889332026a1044ff91e276b8b2a",
+      "parent": "0x53c90aac876bea6afd444bf4c2003e2d0f316c9c26f5e56b874b0bf23522c9fe",
+      "file": "blocks/21000081.json",
+      "sha256": "86d8a3bd6aff0638de50aadd6e5528875a101f30df0bd32f0f8903837ff6a65b",
+      "transactions": 149,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 9685,
+        "ML-DSA-44": 556068,
+        "ML-DSA-65": 783889,
+        "SLH-DSA-SHA2-128s": 1175312
+      }
+    },
+    {
+      "height": 21000082,
+      "hash": "0x78a3373b68c3cc6128261f072649ef58c82867698daf69e899ce447682f3f429",
+      "parent": "0x740a4f84510c06bc9f588b8b350c1eb1c7e94889332026a1044ff91e276b8b2a",
+      "file": "blocks/21000082.json",
+      "sha256": "8cf024ed0c912c0eb5ece9ff61012e5d058a7aa983c1278f384f24f2469c677e",
+      "transactions": 435,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 28275,
+        "ML-DSA-44": 1623420,
+        "ML-DSA-65": 2288535,
+        "SLH-DSA-SHA2-128s": 3431280
+      }
+    },
+    {
+      "height": 21000083,
+      "hash": "0x2663831780795a79fb0890444fbd2f4a730bb1e3b2a1e4225a6050d53bcfa264",
+      "parent": "0x78a3373b68c3cc6128261f072649ef58c82867698daf69e899ce447682f3f429",
+      "file": "blocks/21000083.json",
+      "sha256": "b7ec4f321ab838256f1675a2000805c49a0e029e345978384cf6fc09ec81abf8",
+      "transactions": 131,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 8515,
+        "ML-DSA-44": 488892,
+        "ML-DSA-65": 689191,
+        "SLH-DSA-SHA2-128s": 1033328
+      }
+    },
+    {
+      "height": 21000084,
+      "hash": "0xc3484283b243d93da6ce98a462e339458113a2306ee946c5d5c18eef4f98a783",
+      "parent": "0x2663831780795a79fb0890444fbd2f4a730bb1e3b2a1e4225a6050d53bcfa264",
+      "file": "blocks/21000084.json",
+      "sha256": "4cde76b3113445228a535cf11125b9959e8cdaa34c28e7e778e1df5e47745559",
+      "transactions": 161,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10465,
+        "ML-DSA-44": 600852,
+        "ML-DSA-65": 847021,
+        "SLH-DSA-SHA2-128s": 1269968
+      }
+    },
+    {
+      "height": 21000085,
+      "hash": "0xdae662d4d23e0acc796e81f56ea68e9f5f0c3874375628cf1ca93480d18ebdce",
+      "parent": "0xc3484283b243d93da6ce98a462e339458113a2306ee946c5d5c18eef4f98a783",
+      "file": "blocks/21000085.json",
+      "sha256": "ef2dc1203a534de137280f2e0552ab7d7e69286a486fecc4dc597f6175900cf1",
+      "transactions": 200,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13000,
+        "ML-DSA-44": 746400,
+        "ML-DSA-65": 1052200,
+        "SLH-DSA-SHA2-128s": 1577600
+      }
+    },
+    {
+      "height": 21000086,
+      "hash": "0x3d3a5d4185cb5b6b3d4852ee774738e6383684125cc214c65350235320e1a59d",
+      "parent": "0xdae662d4d23e0acc796e81f56ea68e9f5f0c3874375628cf1ca93480d18ebdce",
+      "file": "blocks/21000086.json",
+      "sha256": "d19e821e7b08bcf1036773eedae1c5a150e7bae506ff7537d6634b01dff6eb81",
+      "transactions": 201,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 13065,
+        "ML-DSA-44": 750132,
+        "ML-DSA-65": 1057461,
+        "SLH-DSA-SHA2-128s": 1585488
+      }
+    },
+    {
+      "height": 21000087,
+      "hash": "0x7856f820746cb67e13e12b1441be9d5159f56309266536787c417082f3be52a4",
+      "parent": "0x3d3a5d4185cb5b6b3d4852ee774738e6383684125cc214c65350235320e1a59d",
+      "file": "blocks/21000087.json",
+      "sha256": "4663714e64bc126da30371e6c2baecc16155a4e5c3047252a0671a3f4f88666f",
+      "transactions": 229,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 14885,
+        "ML-DSA-44": 854628,
+        "ML-DSA-65": 1204769,
+        "SLH-DSA-SHA2-128s": 1806352
+      }
+    },
+    {
+      "height": 21000088,
+      "hash": "0x30dfcca2413694425fffad4d950bb5d2873d33bdac8dd7973fd8256b3af8b3fa",
+      "parent": "0x7856f820746cb67e13e12b1441be9d5159f56309266536787c417082f3be52a4",
+      "file": "blocks/21000088.json",
+      "sha256": "3303c4ca180c7e26bca9aff4527f79dfbba174c2018cff936295505d38e51c94",
+      "transactions": 138,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 8970,
+        "ML-DSA-44": 515016,
+        "ML-DSA-65": 726018,
+        "SLH-DSA-SHA2-128s": 1088544
+      }
+    },
+    {
+      "height": 21000089,
+      "hash": "0xc9d7228978bbfc4a314ed1e1b536ec5a7a3ac8f749d4e5238ed6e9de1fbd64d3",
+      "parent": "0x30dfcca2413694425fffad4d950bb5d2873d33bdac8dd7973fd8256b3af8b3fa",
+      "file": "blocks/21000089.json",
+      "sha256": "d13e2eedcdbb33a44445d5e8f8eef2eb4f56de2da385406d9fde10a03cd2431a",
+      "transactions": 460,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 29900,
+        "ML-DSA-44": 1716720,
+        "ML-DSA-65": 2420060,
+        "SLH-DSA-SHA2-128s": 3628480
+      }
+    },
+    {
+      "height": 21000090,
+      "hash": "0xfcc25568c78c60c29ef327fd5ccac4624dd9a6e7f3e4787aca4f5ae4d8b60744",
+      "parent": "0xc9d7228978bbfc4a314ed1e1b536ec5a7a3ac8f749d4e5238ed6e9de1fbd64d3",
+      "file": "blocks/21000090.json",
+      "sha256": "0677829095558a61290c42f93abf312774f6081281d651d9e3bc7220caa8b380",
+      "transactions": 366,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 23790,
+        "ML-DSA-44": 1365912,
+        "ML-DSA-65": 1925526,
+        "SLH-DSA-SHA2-128s": 2887008
+      }
+    },
+    {
+      "height": 21000091,
+      "hash": "0x9a859601d3f267984007e5d1274264d20cfd7de511ef4b7bc20de747f370fc82",
+      "parent": "0xfcc25568c78c60c29ef327fd5ccac4624dd9a6e7f3e4787aca4f5ae4d8b60744",
+      "file": "blocks/21000091.json",
+      "sha256": "3797e8503a02b38c1dc94ecdb8abca74511544cbf141824ad4b1d35519644388",
+      "transactions": 155,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10075,
+        "ML-DSA-44": 578460,
+        "ML-DSA-65": 815455,
+        "SLH-DSA-SHA2-128s": 1222640
+      }
+    },
+    {
+      "height": 21000092,
+      "hash": "0x6fc0848339bc965654a1e53b2b4fe660401628a9a34eb3a2964e2a68929efdf0",
+      "parent": "0x9a859601d3f267984007e5d1274264d20cfd7de511ef4b7bc20de747f370fc82",
+      "file": "blocks/21000092.json",
+      "sha256": "485512b1c38778e8f0d14bc460e97d3b130ee6e03abc6fb31fa9d04c8a7a2723",
+      "transactions": 92,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 5980,
+        "ML-DSA-44": 343344,
+        "ML-DSA-65": 484012,
+        "SLH-DSA-SHA2-128s": 725696
+      }
+    },
+    {
+      "height": 21000093,
+      "hash": "0xe9a51eecbf49dccdcc5e4cec91356f0bb1b6f06f5f0813626a2d1fcb3a504ded",
+      "parent": "0x6fc0848339bc965654a1e53b2b4fe660401628a9a34eb3a2964e2a68929efdf0",
+      "file": "blocks/21000093.json",
+      "sha256": "3a040a28d24e525a66b253bf2f3a612d781e538e86494abc6d55ff09274c05e7",
+      "transactions": 184,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11960,
+        "ML-DSA-44": 686688,
+        "ML-DSA-65": 968024,
+        "SLH-DSA-SHA2-128s": 1451392
+      }
+    },
+    {
+      "height": 21000094,
+      "hash": "0x2043536919ddad0a71d911a3f04bd021897874640e3483cbdfd44c5dba7b8486",
+      "parent": "0xe9a51eecbf49dccdcc5e4cec91356f0bb1b6f06f5f0813626a2d1fcb3a504ded",
+      "file": "blocks/21000094.json",
+      "sha256": "33301ba7c23aa96e9262c6b97383467691733afcb4742d9f71d38e4e2ef8df90",
+      "transactions": 267,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 17355,
+        "ML-DSA-44": 996444,
+        "ML-DSA-65": 1404687,
+        "SLH-DSA-SHA2-128s": 2106096
+      }
+    },
+    {
+      "height": 21000095,
+      "hash": "0xf8b39b908c5617bb00403bb708dd5c74670ed0b1fa1c704731a699ee4627164e",
+      "parent": "0x2043536919ddad0a71d911a3f04bd021897874640e3483cbdfd44c5dba7b8486",
+      "file": "blocks/21000095.json",
+      "sha256": "65561dd4601c06a1a916cb6b61be73268270df67456b1b7bdacd500a3ac03035",
+      "transactions": 126,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 8190,
+        "ML-DSA-44": 470232,
+        "ML-DSA-65": 662886,
+        "SLH-DSA-SHA2-128s": 993888
+      }
+    },
+    {
+      "height": 21000096,
+      "hash": "0x4fd3aa52d9c85a0577a9dcf7d4c34aa00b5864b1823356dcf221e47e1a6358dd",
+      "parent": "0xf8b39b908c5617bb00403bb708dd5c74670ed0b1fa1c704731a699ee4627164e",
+      "file": "blocks/21000096.json",
+      "sha256": "888b88c9636a3ee24a61dd8ed1c69c0001eb44bf5cec726415744205310c603e",
+      "transactions": 105,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 6825,
+        "ML-DSA-44": 391860,
+        "ML-DSA-65": 552405,
+        "SLH-DSA-SHA2-128s": 828240
+      }
+    },
+    {
+      "height": 21000097,
+      "hash": "0x03742449167f0a66632b0ba60bf1aebd1572bc753f26297d3b812d72cb4b05c3",
+      "parent": "0x4fd3aa52d9c85a0577a9dcf7d4c34aa00b5864b1823356dcf221e47e1a6358dd",
+      "file": "blocks/21000097.json",
+      "sha256": "4f5a1160e2ad12cfed9af58e7f8cd3689990cb5f94c75bc61c0677ffe85ebb12",
+      "transactions": 176,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 11440,
+        "ML-DSA-44": 656832,
+        "ML-DSA-65": 925936,
+        "SLH-DSA-SHA2-128s": 1388288
+      }
+    },
+    {
+      "height": 21000098,
+      "hash": "0x0cb4b24d33788dc8e01460d10ca11f0caa546e4805f292304e301c33c059c100",
+      "parent": "0x03742449167f0a66632b0ba60bf1aebd1572bc753f26297d3b812d72cb4b05c3",
+      "file": "blocks/21000098.json",
+      "sha256": "57625d93ee26821cad71c917eb22df61843434511d606a83cbc2c8dc3caa2a6a",
+      "transactions": 169,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 10985,
+        "ML-DSA-44": 630708,
+        "ML-DSA-65": 889109,
+        "SLH-DSA-SHA2-128s": 1333072
+      }
+    },
+    {
+      "height": 21000099,
+      "hash": "0x4334aa15d92a15a71b774326d0df1d0e6d2b661d2ee1a40f04621cf3b3349b13",
+      "parent": "0x0cb4b24d33788dc8e01460d10ca11f0caa546e4805f292304e301c33c059c100",
+      "file": "blocks/21000099.json",
+      "sha256": "2c0ec75104d9683759aaafe0fdfb6f58ebc99c953d1b62649ac83e4389b60626",
+      "transactions": 238,
+      "calculated_bytes": {
+        "ECDSA-secp256k1": 15470,
+        "ML-DSA-44": 888216,
+        "ML-DSA-65": 1252118,
+        "SLH-DSA-SHA2-128s": 1877344
+      }
+    }
+  ],
+  "transactions": 20816,
+  "calculated_bytes": {
+    "ECDSA-secp256k1": 1353040,
+    "ML-DSA-44": 77685312,
+    "ML-DSA-65": 109512976,
+    "SLH-DSA-SHA2-128s": 164196608
+  },
+  "calculated_qbft_commit_seals": {
+    "4": {
+      "besu_quorum": {
+        "seals": 3,
+        "bytes": {
+          "ECDSA-secp256k1": 195,
+          "ML-DSA-44": 7260,
+          "ML-DSA-65": 9927,
+          "SLH-DSA-SHA2-128s": 23568
+        }
+      },
+      "two_f_plus_one": {
+        "seals": 3,
+        "bytes": {
+          "ECDSA-secp256k1": 195,
+          "ML-DSA-44": 7260,
+          "ML-DSA-65": 9927,
+          "SLH-DSA-SHA2-128s": 23568
+        }
+      }
+    },
+    "7": {
+      "besu_quorum": {
+        "seals": 5,
+        "bytes": {
+          "ECDSA-secp256k1": 325,
+          "ML-DSA-44": 12100,
+          "ML-DSA-65": 16545,
+          "SLH-DSA-SHA2-128s": 39280
+        }
+      },
+      "two_f_plus_one": {
+        "seals": 5,
+        "bytes": {
+          "ECDSA-secp256k1": 325,
+          "ML-DSA-44": 12100,
+          "ML-DSA-65": 16545,
+          "SLH-DSA-SHA2-128s": 39280
+        }
+      }
+    },
+    "21": {
+      "besu_quorum": {
+        "seals": 14,
+        "bytes": {
+          "ECDSA-secp256k1": 910,
+          "ML-DSA-44": 33880,
+          "ML-DSA-65": 46326,
+          "SLH-DSA-SHA2-128s": 109984
+        }
+      },
+      "two_f_plus_one": {
+        "seals": 13,
+        "bytes": {
+          "ECDSA-secp256k1": 845,
+          "ML-DSA-44": 31460,
+          "ML-DSA-65": 43017,
+          "SLH-DSA-SHA2-128s": 102128
+        }
+      }
+    }
+  }
+}

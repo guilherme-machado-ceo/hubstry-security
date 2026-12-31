@@ -1,0 +1,2 @@
+hyperledger/besu:26.12.1 hyperledger/besu@sha256:48f37aeb4881bb69394928ae383b3255d0a5026158a83af37469ba32ad6350e3 pinned=no
+nginx:alpine nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 pinned=no

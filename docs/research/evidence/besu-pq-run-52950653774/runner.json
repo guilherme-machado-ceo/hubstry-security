@@ -1,0 +1,13 @@
+{
+  "versions": {
+    "liboqs": "0.16.0",
+    "binding": "0.16.0.2",
+    "coincurve": "21.0.0"
+  },
+  "pid": 4527,
+  "utc": "2026-12-31T10:47:39.049958+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "cpuinfo_sha256": "fece04d6055ae5c2eed5ac8d136feec2be82b06c8807cc410c9fdf3cf13dd4b4",
+  "liboqs_sha256": "ef92d7a8e1471ac101a1ca1260e9ae1ca2d884fddd683f05cf491d356ead8b96"
+}

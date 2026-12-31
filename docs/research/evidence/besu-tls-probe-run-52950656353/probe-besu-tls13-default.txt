@@ -1,0 +1,47 @@
+Connecting to 127.0.0.1
+depth=0 CN=localhost
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=localhost
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=localhost
+   i:CN=localhost
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 31 10:47:52 2026 GMT; NotAfter: Jan  1 10:47:52 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBaDCCAQ2gAwIBAgIUVaXRNBjhAsSdglBRYF8MeHwvIpowCgYIKoZIzj0EAwIw
+FDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI2MTIzMTEwNDc1MloXDTI3MDEwMTEw
+NDc1MlowFDESMBAGA1UEAwwJbG9jYWxob3N0MFkwEwYHKoZIzj0CAQYIKoZIzj0D
+AQcDQgAE/9cugIzqEgWPG5AkpWqJGoc7gRtARoQP8WWr9FeOyZ1iiDQOMnPnogEl
+crytFBpyawn/+pSj785B6nYb/LbCwaM9MDswGgYDVR0RBBMwEYIJbG9jYWxob3N0
+hwR/AAABMB0GA1UdDgQWBBRrNXuNek2l+1QCJX5GKJQzyBgzCTAKBggqhkjOPQQD
+AgNJADBGAiEAlqeXONGHsSYTNhLuc3xDXKhlilKeeVnkFFL9xGMA/zICIQDoCp1V
+ujyF6mPEUNfsdDlSH7AiF85J2PjMs3s4t5HwZg==
+-----END CERTIFICATE-----
+subject=CN=localhost
+issuer=CN=localhost
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 1802 bytes and written 1549 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+DONE
