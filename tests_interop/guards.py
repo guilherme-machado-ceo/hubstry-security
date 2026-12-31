@@ -114,17 +114,20 @@ def _views(data: bytes):
             yield "hex", bytes.fromhex(part[:len(part) // 2 * 2].decode())
     for run in _B64_RUN.findall(flat):
         chars = re.sub(rb"\s", b"", run).translate(bytes.maketrans(b"-_", b"+/"))
-        for start in range(4):
-            part = chars[start:]
-            yield "base64", base64.b64decode(part[:len(part) // 4 * 4])
+        # Fill both ends instead of cutting them: a run may start or stop in
+        # the middle of a 4-character group and still carry whole bytes there.
+        for lead in range(4):
+            padded = b"A" * lead + chars
+            yield "base64", base64.b64decode(padded + b"A" * (-len(padded) % 4))
 
 
 class SecretVault:
     """Knows the private material of the run and looks for pieces of it.
 
     Material is cut in aligned 16-byte windows and files are read at every
-    offset, so any fragment of 31 bytes or more is found, raw, in hex or in
-    base64. Windows that are also public (rho in ML-DSA, ek in ML-KEM,
+    offset, so a contiguous fragment of 31 bytes or more is found, raw, in hex
+    or in base64 (standard or URL alphabet, padded or not, wrapped or cut).
+    A smaller fragment may be missed. Windows that are also public (rho in ML-DSA, ek in ML-KEM,
     PK.seed and PK.root in SLH-DSA) are left out. Compression, encryption or
     another encoding of the material is not covered.
     """
@@ -137,6 +140,7 @@ class SecretVault:
         if len(blob) < WINDOW:
             raise RuntimeError("private value too short to be tracked")
         self._windows.update(blob[i:i + WINDOW] for i in range(0, len(blob) - WINDOW + 1, WINDOW))
+        self._windows.add(blob[-WINDOW:])  # the tail, when the size is not a multiple
 
     def add_public(self, blob: bytes) -> None:
         self._public.update(_slices(blob))

@@ -676,11 +676,10 @@ def main() -> int:
         payload["accounting"] = {"error": str(exc), "observed_events": len(log.events)}
         payload["totals"]["fail"] += 1
     payload["secret_scan"] = {
-        "status": "pass",
-        "note": "Written before the final scan. The artifact is published only if that scan and the allow-list pass.",
+        "status": "pending",
         "tracked_windows": vault.tracked,
-        "covers": "Fragments of 31 bytes or more of the registered private keys, seeds and shared secrets, raw, hex or base64, and PEM private-key headers.",
-        "does_not_cover": "Compressed, encrypted or otherwise encoded material. It is a control, not a proof of absence.",
+        "covers": "Contiguous fragments of 31 bytes or more of the registered private keys, seeds and shared secrets, raw, in hex or in base64 (standard or URL alphabet, padded or not), and PEM private-key headers. Regression tests sweep fragment positions; see test_guards.py.",
+        "does_not_cover": "Fragments under 31 bytes, parts of a key that are also public, and compressed, encrypted or otherwise encoded material. It is a control, not a proof of absence.",
         "own_tests": "tests_interop/test_guards.py, run before this script in the same container",
     }
     write_evidence(payload)
@@ -691,6 +690,12 @@ def main() -> int:
         "accounting": payload["accounting"].get("error"),
     }
     clean = not any(problems.values()) and payload["totals"]["fail"] == 0 and payload["totals"]["skip"] == 0
+    if clean:
+        # The decision is taken; record it, then check the only file it changed.
+        payload["secret_scan"]["status"] = "pass"
+        write_evidence(payload)
+        problems["secret_hits"] = vault.scan(OUT)
+        clean = not problems["secret_hits"]
     summary = {"totals": payload["totals"], "publish": clean}
     if not clean:
         summary["problems"] = problems

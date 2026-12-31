@@ -79,6 +79,30 @@ class SecretScan(TempCase):
             with self.subTest(algorithm=algorithm, form="31-byte fragment"):
                 self.assertTrue(vault.find(b"zz" + secret_start[offset:offset + 31]))
 
+    def test_every_31_byte_fragment_position_is_found(self) -> None:
+        for size in (4032, 1000):  # a multiple of the window, and not
+            secret = os.urandom(size)
+            vault = guards.SecretVault()
+            vault.add(secret)
+            whole = base64.b64encode(secret).rstrip(b"=")
+            # 48 consecutive positions: every pair of window and base64 alignment
+            for start in (*range(48), *range(size - 31 - 47, size - 30)):
+                piece = secret[start:start + 31]
+                encoded = base64.b64encode(piece)
+                forms = {
+                    "raw": piece,
+                    "hex": piece.hex().encode(),
+                    "base64": encoded,
+                    "base64 without padding": encoded.rstrip(b"="),
+                    "base64url": base64.urlsafe_b64encode(piece),
+                    "base64 wrapped": encoded[:20] + b"\n" + encoded[20:],
+                    "base64 glued to text": b"key" + encoded.rstrip(b"=") + b"end",
+                    "cut out of a longer base64": whole[start * 4 // 3:-(-(start + 31) * 4 // 3)],
+                }
+                for name, blob in forms.items():
+                    with self.subTest(size=size, start=start, form=name):
+                        self.assertTrue(vault.find(b"value: " + blob + b";"))
+
     def test_public_key_is_not_reported(self) -> None:
         for algorithm in ALGORITHMS:
             vault, _, der = self.vault(algorithm)
@@ -187,8 +211,8 @@ class VerifyScript(TempCase):
             for index in range(1, rounds):
                 shutil.copytree(first, self.package / algorithm / f"round-{index:02d}")
 
-    def run_script(self) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(["bash", str(self.package / "verify.sh")], capture_output=True, text=True, check=False)
+    def run_script(self, package: Path | None = None) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(["bash", str((package or self.package) / "verify.sh")], capture_output=True, text=True, check=False)
 
     def test_complete_package_passes(self) -> None:
         run = self.run_script()
@@ -196,19 +220,29 @@ class VerifyScript(TempCase):
         self.assertIn("total: 92 de 92", run.stdout)
 
     def test_incomplete_or_altered_package_fails(self) -> None:
-        dsa, slh = self.package / "ML-DSA-65", self.package / "SLH-DSA-SHA2-128s"
-        changes = {
-            "one round missing": lambda: shutil.rmtree(dsa / "round-19"),
-            "extra round": lambda: shutil.copytree(slh / "round-00", slh / "round-03"),
-            "file missing": lambda: (slh / "round-02" / "signature.bin").unlink(),
-            "tampered file equals the valid one": lambda: shutil.copy(
-                dsa / "round-04" / "message.bin", dsa / "round-04" / "message.tampered.bin"),
-            "family missing": lambda: shutil.rmtree(slh),
+        def altered_copy(package: Path) -> None:
+            first = package / "ML-DSA-65" / "round-04"
+            shutil.copy(first / "message.bin", first / "message.tampered.bin")
+
+        # change, checks that still pass, problems reported
+        scenarios = {
+            "one round missing": (lambda p: shutil.rmtree(p / "ML-DSA-65" / "round-19"), 12, 1),
+            "extra round": (lambda p: shutil.copytree(p / "SLH-DSA-SHA2-128s" / "round-00", p / "SLH-DSA-SHA2-128s" / "round-03"), 80, 1),
+            "file missing": (lambda p: (p / "SLH-DSA-SHA2-128s" / "round-02" / "signature.bin").unlink(), 88, 1),
+            "extra file": (lambda p: (p / "ML-DSA-65" / "round-00" / "note.txt").write_text("x"), 88, 1),
+            "tampered file equals the valid one": (altered_copy, 91, 1),
+            "family missing": (lambda p: shutil.rmtree(p / "SLH-DSA-SHA2-128s"), 80, 1),
         }
-        for name, change in changes.items():  # cumulative: the package only gets worse
-            change()
-            with self.subTest(change=name):
-                self.assertNotEqual(self.run_script().returncode, 0)
+        for index, (name, (change, passed, failed)) in enumerate(scenarios.items()):
+            package = self.dir / f"scenario-{index}"
+            shutil.copytree(self.package, package)
+            with self.subTest(change=name, step="intact copy"):
+                self.assertEqual(self.run_script(package).returncode, 0)
+            change(package)
+            with self.subTest(change=name, step="after the change"):
+                run = self.run_script(package)
+                self.assertEqual(run.returncode, 1)
+                self.assertIn(f"total: {passed} de 92, falhas: {failed}", run.stdout)
 
 
 if __name__ == "__main__":
