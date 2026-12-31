@@ -1,88 +1,101 @@
 #!/bin/bash
 # Package for a later run on the operator's own machine.
 # Uses only /usr/bin/openssl. Does not cover ML-KEM.
+# Success needs the complete package: 23 rounds, 4 checks each, 92 in total.
 set -u
+export LC_ALL=C
+
+openssl_bin=/usr/bin/openssl
+families="ML-DSA-65:20 SLH-DSA-SHA2-128s:3"
+expected_total=92
+files="message.bin message.tampered.bin public.spki.der signature.bin signature.tampered.bin wrong-public.spki.der"
 
 echo "Este pacote não cobre ML-KEM."
-echo "Este script usa somente /usr/bin/openssl e imprime a identificacao do sistema em que corre."
+echo "Este script usa somente $openssl_bin e imprime a identificacao do sistema em que corre."
 echo "Uma execucao neste host nao e o resultado da execucao no UBI 10."
 
-if [[ ! -x /usr/bin/openssl ]]; then
-  echo "openssl do sistema ausente em /usr/bin/openssl" >&2
+if [[ ! -x $openssl_bin ]]; then
+  echo "openssl do sistema ausente em $openssl_bin" >&2
   exit 1
 fi
-
 if [[ -r /etc/redhat-release ]]; then
   echo "sistema: $(cat /etc/redhat-release)"
 else
   echo "sistema: /etc/redhat-release ausente"
 fi
-echo "openssl: $(/usr/bin/openssl version)"
+echo "openssl: $("$openssl_bin" version)"
 if command -v rpm >/dev/null 2>&1; then
   echo "rpm: $(rpm -q openssl 2>/dev/null || echo ausente)"
 else
   echo "rpm: comando ausente"
 fi
 
-root=$(cd "$(dirname "$0")" && pwd)
-fail=0
+root=$(cd "$(dirname "$0")" && pwd) || exit 1
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+passed=0
+failed=0
 
-check_verify() {
-  local expect="$1"
-  local key="$2"
-  local message="$3"
-  local signature="$4"
-  local label="$5"
-  local out rc pem
-  pem=$(mktemp)
-  if ! /usr/bin/openssl pkey -pubin -inform DER -in "$key" -out "$pem" >/dev/null 2>&1; then
-    rm -f "$pem"
-    echo "falha de formato ao ler SPKI DER $label" >&2
-    fail=1
-    return
-  fi
-  set +e
-  out=$(/usr/bin/openssl pkeyutl -verify -rawin -pubin \
-    -inkey "$pem" -in "$message" -sigfile "$signature" 2>&1)
-  rc=$?
-  set -e
-  rm -f "$pem"
-  if [[ "$expect" == accept ]]; then
-    if [[ $rc -eq 0 && "$out" == *"Signature Verified Successfully"* && "$out" != *"Signature Verification Failure"* ]]; then
-      echo "aceito $label"
-      return
-    fi
-  elif [[ "$expect" == reject ]]; then
-    if [[ $rc -ne 0 && "$out" == *"Signature Verification Failure"* && "$out" != *"Signature Verified Successfully"* ]]; then
-      echo "recusado $label"
-      return
-    fi
-  fi
-  echo "falha $label exit=$rc" >&2
-  fail=1
+problem() {
+  echo "falha: $1" >&2
+  failed=$((failed + 1))
 }
 
-shopt -s nullglob
-found=0
-for alg in ML-DSA-65 SLH-DSA-SHA2-128s; do
-  for round in "$root/$alg"/round-*; do
-    found=1
-    name="$alg/$(basename "$round")"
-    check_verify accept "$round/public.spki.der" "$round/message.bin" \
-      "$round/signature.bin" "$name valido"
-    check_verify reject "$round/public.spki.der" "$round/message.tampered.bin" \
-      "$round/signature.bin" "$name mensagem adulterada"
-    check_verify reject "$round/public.spki.der" "$round/message.bin" \
-      "$round/signature.tampered.bin" "$name assinatura adulterada"
-    check_verify reject "$round/wrong-public.spki.der" "$round/message.bin" \
-      "$round/signature.bin" "$name chave publica errada"
+# Same rule as classify_verify in guards.py: anything besides the verdict
+# and the provider's signature-failure reason is an operational error.
+verdict() {
+  local rc=0 out err
+  if ! "$openssl_bin" pkey -pubin -inform DER -in "$1" -out "$work/key.pem" >/dev/null 2>&1; then
+    echo operational_error
+    return
+  fi
+  "$openssl_bin" pkeyutl -verify -rawin -pubin -inkey "$work/key.pem" \
+    -in "$2" -sigfile "$3" >"$work/out" 2>"$work/err" || rc=$?
+  out=$(cat "$work/out")
+  err=$(cat "$work/err")
+  if [[ $rc -eq 0 && $out == "Signature Verified Successfully" && -z $err ]]; then
+    echo accept
+  elif [[ $rc -eq 1 && $out == "Signature Verification Failure" && -n $err ]] &&
+    ! grep -qvE '^[0-9A-F]+:error:[0-9A-F]+:digital envelope routines:[^:]*:provider signature failure:' "$work/err"; then
+    echo crypto_reject
+  else
+    echo operational_error
+  fi
+}
+
+check() {
+  local expect=$1 label=$2 got
+  got=$(verdict "$3" "$4" "$5")
+  if [[ $got == "$expect" ]]; then
+    echo "$got $label"
+    passed=$((passed + 1))
+  else
+    problem "$label: esperado $expect, obtido $got"
+  fi
+}
+
+for family in $families; do
+  alg=${family%:*}
+  rounds=${family#*:}
+  want=$(for ((i = 0; i < rounds; i++)); do printf 'round-%02d\n' "$i"; done)
+  have=$(ls -A "$root/$alg" 2>/dev/null)
+  if [[ $have != "$want" ]]; then
+    problem "$alg: rodadas diferentes das $rounds esperadas"
+    continue
+  fi
+  for name in $want; do
+    dir=$root/$alg/$name
+    if [[ $(ls -A "$dir" | tr '\n' ' ') != "$files " ]]; then
+      problem "$alg/$name: arquivos diferentes dos esperados"
+      continue
+    fi
+    check accept "$alg/$name valido" "$dir/public.spki.der" "$dir/message.bin" "$dir/signature.bin"
+    check crypto_reject "$alg/$name mensagem adulterada" "$dir/public.spki.der" "$dir/message.tampered.bin" "$dir/signature.bin"
+    check crypto_reject "$alg/$name assinatura adulterada" "$dir/public.spki.der" "$dir/message.bin" "$dir/signature.tampered.bin"
+    check crypto_reject "$alg/$name chave publica errada" "$dir/wrong-public.spki.der" "$dir/message.bin" "$dir/signature.bin"
   done
 done
 
-if [[ $found -eq 0 ]]; then
-  echo "nenhum vetor de assinatura encontrado" >&2
-  exit 1
-fi
-
 echo "Este pacote não cobre ML-KEM."
-exit "$fail"
+echo "total: $passed de $expected_total, falhas: $failed"
+[[ $passed -eq $expected_total && $failed -eq 0 ]]

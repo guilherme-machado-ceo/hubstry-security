@@ -5,17 +5,16 @@ set -euo pipefail
 umask 077
 
 src="${SRC_DIR:-/src}"
-out="${OUT_DIR:-/out}"
+# Results stay in a directory of the container. Only a clean run copies them
+# to the mounted directory that the workflow uploads.
+out=/tmp/interop-staging
+publish="${PUBLISH_DIR:-/out}"
 prefix=/opt/liboqs
 commit=5a1a854b0dc9f2141bdc771c555ee60c37950183
 minimal='KEM_ml_kem_768;SIG_ml_dsa_65;SIG_slh_dsa_pure_sha2_128s'
 
 mkdir -p "$out" /tmp/interop-home
 export HOME=/tmp/interop-home
-chmod_out() {
-  chmod -R a+rX "$out" || true
-}
-trap chmod_out EXIT
 
 if [[ -f /host-ca/ca-certificates.crt ]]; then
   cp /host-ca/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt
@@ -36,7 +35,7 @@ dnf install -y \
 
 test -x /usr/bin/openssl
 test "$(command -v openssl)" = /usr/bin/openssl
-test "$(readlink -f "$(command -v openssl)")" = /usr/bin/openssl || true
+test "$(readlink -f /usr/bin/openssl)" = /usr/bin/openssl
 
 cat /etc/redhat-release | tee "$out/redhat-release.txt"
 rpm -q openssl | tee "$out/openssl-rpm.txt"
@@ -118,4 +117,9 @@ out.mkdir(exist_ok=True)
 for path in sorted(root.glob("*.py")):
     py_compile.compile(path, cfile=out / f"{path.name}c", doraise=True)
 PY
-python3 "$src/tests_interop/run_interop.py"
+(cd "$src/tests_interop" && python3 -m unittest -v test_guards)
+OUT_DIR="$out" python3 "$src/tests_interop/run_interop.py"
+
+# Reached only when every case, the allow-list and the secret scan passed.
+cp -r "$out/." "$publish/"
+chmod -R a+rX "$publish"

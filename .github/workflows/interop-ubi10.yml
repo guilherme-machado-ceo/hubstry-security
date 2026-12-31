@@ -71,7 +71,8 @@ jobs:
             bash /src/tests_interop/run_in_ubi.sh
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
+        # Default condition, success(): a failed run publishes nothing. Its
+        # diagnosis is the job log, which holds labels and never tool output.
         with:
           name: interop-ubi10-evidence
           path: ${{ runner.temp }}/interop-out
