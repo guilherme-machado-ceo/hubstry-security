@@ -34,3 +34,4 @@ venv/
 # bench/tls_compare build and results
 .tls-build/
 results/
+.besu-build/
