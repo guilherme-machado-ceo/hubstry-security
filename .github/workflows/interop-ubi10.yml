@@ -1,0 +1,79 @@
+# Interoperabilidade funcional entre bases de código distintas.
+# The crypto under test is the OpenSSL package inside the pinned UBI 10 image.
+# The Ubuntu runner only starts the container and uploads the artifact.
+#
+# Out of scope, not changed here: .github/workflows/ci.yml builds liboqs
+# without -DOQS_USE_OPENSSL=OFF. The liboqs 0.16 CMake default is ON.
+# Next sprint: add -DOQS_USE_OPENSSL=OFF to the pqc job and fail if
+# liboqs.so NEEDED includes libcrypto. Do not change the channel minimal
+# build in that sprint; it does not exercise SLH-DSA.
+#
+# Image pin resolved 2026-12-31 from registry.access.redhat.com/ubi10/ubi.
+# amd64 manifest: sha256:4899a49568276cc5dfbf1e5baf0dab25668c9cedf8b4944963e1a872c8c8a02b
+# tag index observed at the same time:
+# sha256:ed981255cbea5a1bab30f599846805f28e16c15eb56a8c3d780978cf2fa0c552
+# The job pins the amd64 manifest so the tested layers stay fixed.
+# /etc/redhat-release inside that image is recorded by the runner.
+# That string is the image's own identification. It is not a separate
+# RHEL 10.2 execution.
+
+name: Interop UBI 10
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: interop-ubi10-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UBI_IMAGE: registry.access.redhat.com/ubi10/ubi@sha256:4899a49568276cc5dfbf1e5baf0dab25668c9cedf8b4944963e1a872c8c8a02b
+
+jobs:
+  interop:
+    name: UBI 10 system OpenSSL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # pull_request github.sha is the temporary merge commit. Test the head.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Record tested commit
+        run: |
+          set -euo pipefail
+          tested="$(git rev-parse HEAD)"
+          echo "TESTED_SHA=${tested}" >> "$GITHUB_ENV"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            test "$tested" = "${{ github.event.pull_request.head.sha }}"
+          fi
+
+      - name: Run inside pinned UBI 10
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/interop-out"
+          docker pull "$UBI_IMAGE"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            -v "$RUNNER_TEMP/interop-out:/out" \
+            -e TESTED_SHA \
+            -e IMAGE_REF="$UBI_IMAGE" \
+            -e GITHUB_EVENT_NAME="${{ github.event_name }}" \
+            "$UBI_IMAGE" \
+            bash /src/tests_interop/run_in_ubi.sh
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        # Default condition, success(): a failed run publishes nothing. Its
+        # diagnosis is the job log, which holds labels and never tool output.
+        with:
+          name: interop-ubi10-evidence
+          path: ${{ runner.temp }}/interop-out
+          if-no-files-found: error
