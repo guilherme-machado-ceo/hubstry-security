@@ -1,0 +1,19 @@
+library,version,file,line,anchor,role,purl
+org.bouncycastle:bcprov-jdk18on,1.86,platform/build.gradle,166,api 'org.bouncycastle:bcprov-jdk18on:1.86',"ECDSA e ECDH em Java, Keccak-256, RIPEMD-160, AES, HMAC, SHA-256 do ECIES",pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86
+org.bouncycastle:bcpkix-jdk18on,1.86,platform/build.gradle,165,api 'org.bouncycastle:bcpkix-jdk18on:1.86',"estruturas PKIX; declarado em ethereum/api (runtimeOnly) e em util, sem importação direta no código de produção",pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86
+org.hyperledger.besu:secp256k1,2.2.0,platform/build.gradle,176,api 'org.hyperledger.besu:secp256k1:2.2.0',"besu-native: assinatura, verificação, recuperação e ECDH em secp256k1",pkg:maven/org.hyperledger.besu/secp256k1@2.2.0
+org.hyperledger.besu:secp256r1,2.2.0,platform/build.gradle,177,api 'org.hyperledger.besu:secp256r1:2.2.0',besu-native: ECDSA em secp256r1,pkg:maven/org.hyperledger.besu/secp256r1@2.2.0
+org.hyperledger.besu:boringssl,2.2.0,platform/build.gradle,178,api 'org.hyperledger.besu:boringssl:2.2.0',besu-native: precompile P256VERIFY,pkg:maven/org.hyperledger.besu/boringssl@2.2.0
+org.hyperledger.besu:gnark,2.2.0,platform/build.gradle,175,api 'org.hyperledger.besu:gnark:2.2.0',besu-native: precompiles alt_bn128 e BLS12-381,pkg:maven/org.hyperledger.besu/gnark@2.2.0
+org.hyperledger.besu:arithmetic,2.2.0,platform/build.gradle,173,api 'org.hyperledger.besu:arithmetic:2.2.0',besu-native: precompile MODEXP,pkg:maven/org.hyperledger.besu/arithmetic@2.2.0
+org.hyperledger.besu:blake2bf,2.2.0,platform/build.gradle,174,api 'org.hyperledger.besu:blake2bf:2.2.0',besu-native: precompile BLAKE2b F,pkg:maven/org.hyperledger.besu/blake2bf@2.2.0
+org.hyperledger.besu:besu-native-common,2.2.0,platform/build.gradle,172,api 'org.hyperledger.besu:besu-native-common:2.2.0',besu-native: carga das bibliotecas nativas,pkg:maven/org.hyperledger.besu/besu-native-common@2.2.0
+io.consensys.tuweni:tuweni-crypto,2.8.0,platform/build.gradle,140,api 'io.consensys.tuweni:tuweni-crypto:2.8.0',Tuweni: verificação ECDSA secp256k1 na descoberta por DNS,pkg:maven/io.consensys.tuweni/tuweni-crypto@2.8.0
+io.consensys.tuweni:tuweni-net,2.8.0,platform/build.gradle,142,api 'io.consensys.tuweni:tuweni-net:2.8.0',Tuweni: lista de clientes TLS conhecidos por impressão digital,pkg:maven/io.consensys.tuweni/tuweni-net@2.8.0
+io.consensys.tuweni:tuweni-bytes,2.8.0,platform/build.gradle,137,api 'io.consensys.tuweni:tuweni-bytes:2.8.0',Tuweni: tipos de bytes usados em todo o código criptográfico,pkg:maven/io.consensys.tuweni/tuweni-bytes@2.8.0
+io.vertx:vertx-stack-depchain,5.2.2,platform/build.gradle,34,api platform('io.vertx:vertx-stack-depchain:5.2.2'),"Vert.x: servidores HTTP e WebSocket, opções de TLS, JWT (vertx-auth-jwt)",pkg:maven/io.vertx/vertx-stack-depchain@5.2.2
+io.netty:netty-bom,4.2.19.Final,platform/build.gradle,31,api platform('io.netty:netty-bom:4.2.19.Final'),Netty: transporte do RLPx e da descoberta; base de rede do Vert.x,pkg:maven/io.netty/netty-bom@4.2.19.Final
+io.consensys.protocols:discovery,26.12.1,platform/build.gradle,209,api 'io.consensys.protocols:discovery:26.12.1',biblioteca de descoberta discv5 e de registros ENR; código não lido,pkg:maven/io.consensys.protocols/discovery@26.12.1
+io.consensys.protocols:jc-kzg-4844,2.1.8,platform/build.gradle,207,api 'io.consensys.protocols:jc-kzg-4844:2.1.8',KZG (CKZG4844JNI): precompile 0x0a e ethereum/core/kzg,pkg:maven/io.consensys.protocols/jc-kzg-4844@2.1.8
+org.springframework.security:spring-security-crypto,6.4.9,platform/build.gradle,198,api 'org.springframework.security:spring-security-crypto:6.4.9',bcrypt das senhas da API,pkg:maven/org.springframework.security/spring-security-crypto@6.4.9
+net.java.dev.jna:jna,5.18.1,platform/build.gradle,151,api 'net.java.dev.jna:jna:5.18.1',JNA: ligação com bibliotecas nativas,pkg:maven/net.java.dev.jna/jna@5.18.1
