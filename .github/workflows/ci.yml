@@ -100,7 +100,10 @@ jobs:
       # Runs on a cache hit as well.
       - name: Check that liboqs does not link to OpenSSL
         run: |
-          needed="$(readelf -d "${OQS_INSTALL_PATH}/lib/liboqs.so" | grep NEEDED)"
+          set -euo pipefail
+          # No pipe around readelf: its own failure must stop the job.
+          dynamic="$(readelf -d "${OQS_INSTALL_PATH}/lib/liboqs.so")"
+          needed="$(grep NEEDED <<<"$dynamic")"
           echo "$needed"
           if grep -qE 'libcrypto|libssl' <<<"$needed"; then
             echo "liboqs.so depends on OpenSSL" >&2
@@ -115,8 +118,16 @@ jobs:
           echo "LD_LIBRARY_PATH=${OQS_INSTALL_PATH}/lib" >> "$GITHUB_ENV"
           export LD_LIBRARY_PATH="${OQS_INSTALL_PATH}/lib"
           python - <<'PY'
-          import importlib.metadata as md, platform
+          import importlib.metadata as md, os, platform
+          from pathlib import Path
           import oqs
+          # The library in use must be the file checked in the previous step.
+          loaded = {line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines()
+                    if "liboqs" in line}
+          checked = str(Path(os.environ["OQS_INSTALL_PATH"], "lib", "liboqs.so").resolve())
+          if loaded != {checked}:
+              raise SystemExit(f"loaded liboqs {sorted(loaded)}, checked {checked}")
+          print("loaded liboqs :", checked)
           print("python        :", platform.python_version())
           print("os            :", platform.platform())
           print("architecture  :", platform.machine())
