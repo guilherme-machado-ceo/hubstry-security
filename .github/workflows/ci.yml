@@ -4,8 +4,9 @@
 # "the whole repository is valid":
 #   syntax         compileall over every Python package directory
 #   general-tests  pytest tests/ (excluding the PQC suite)
-#   pqc            liboqs 0.16.0 built from source + tests/pqc with
-#                  HUBSTRY_REQUIRE_PQC=1 (missing backend = failure)
+#   pqc            liboqs 0.16.0 built from source, without OpenSSL, +
+#                  tests/pqc with HUBSTRY_REQUIRE_PQC=1 (missing backend =
+#                  failure); a liboqs linked to libcrypto is a failure too
 #
 # Security posture: read-only token, pull_request (never
 # pull_request_target), no secrets used.
@@ -81,7 +82,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.OQS_INSTALL_PATH }}
-          key: liboqs-${{ runner.os }}-${{ runner.arch }}-${{ env.LIBOQS_VERSION }}-${{ env.LIBOQS_COMMIT }}
+          # Build options are part of the key: an older cache was linked to libcrypto.
+          key: liboqs-noopenssl-${{ runner.os }}-${{ runner.arch }}-${{ env.LIBOQS_VERSION }}-${{ env.LIBOQS_COMMIT }}
 
       - name: Build liboqs from source
         if: steps.liboqs-cache.outputs.cache-hit != 'true'
@@ -91,9 +93,22 @@ jobs:
           git clone --depth 1 --branch "${LIBOQS_VERSION}" https://github.com/open-quantum-safe/liboqs.git ../liboqs-src
           test "$(git -C ../liboqs-src rev-parse HEAD)" = "${LIBOQS_COMMIT}"
           cmake -S ../liboqs-src -B ../liboqs-src/build -GNinja \
-            -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON \
+            -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON -DOQS_USE_OPENSSL=OFF \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${OQS_INSTALL_PATH}"
           ninja -C ../liboqs-src/build install
+
+      # Runs on a cache hit as well.
+      - name: Check that liboqs does not link to OpenSSL
+        run: |
+          set -euo pipefail
+          # No pipe around readelf: its own failure must stop the job.
+          dynamic="$(readelf -d "${OQS_INSTALL_PATH}/lib/liboqs.so")"
+          needed="$(grep NEEDED <<<"$dynamic")"
+          echo "$needed"
+          if grep -qE 'libcrypto|libssl' <<<"$needed"; then
+            echo "liboqs.so depends on OpenSSL" >&2
+            exit 1
+          fi
 
       - name: Install Python dependencies
         run: python -m pip install "liboqs-python==${LIBOQS_PYTHON_VERSION}" "cryptography==51.0.1" pytest
@@ -103,8 +118,16 @@ jobs:
           echo "LD_LIBRARY_PATH=${OQS_INSTALL_PATH}/lib" >> "$GITHUB_ENV"
           export LD_LIBRARY_PATH="${OQS_INSTALL_PATH}/lib"
           python - <<'PY'
-          import importlib.metadata as md, platform
+          import importlib.metadata as md, os, platform
+          from pathlib import Path
           import oqs
+          # The library in use must be the file checked in the previous step.
+          loaded = {line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines()
+                    if "liboqs" in line}
+          checked = str(Path(os.environ["OQS_INSTALL_PATH"], "lib", "liboqs.so").resolve())
+          if loaded != {checked}:
+              raise SystemExit(f"loaded liboqs {sorted(loaded)}, checked {checked}")
+          print("loaded liboqs :", checked)
           print("python        :", platform.python_version())
           print("os            :", platform.platform())
           print("architecture  :", platform.machine())
