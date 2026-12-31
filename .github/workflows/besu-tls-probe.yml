@@ -35,14 +35,15 @@ jobs:
           mkdir -p results
           bash bench/tls_compare/build.sh ssl | tee results/build.log
       - name: Test the probe classifier offline
-        run: python3 -m unittest bench.besu_tls.test_classify
+        run: python3 -m unittest bench.besu_tls.test_classify bench.besu_tls.test_probe_flow
       - name: Probe Besu and an OpenSSL proxy
         env:
           BESU_IMAGE: ${{ inputs.besu_image }}
           NGINX_IMAGE: ${{ inputs.nginx_image }}
         run: bash bench/besu_tls/probe.sh results
       - name: Copy results into the job log
-        if: always()
+        # Only after finalize.sh sanitized the outputs and found no key material.
+        if: always() && hashFiles('results/publish.ok') != ''
         run: |
           # Lets the results be read through the jobs/logs API, where artifact
           # downloads are not reachable. Same files as the artifact.
@@ -52,7 +53,8 @@ jobs:
           base64 -w 76 /tmp/results.tgz
           echo "----END RESULTS TGZ BASE64----"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
+        # Only after finalize.sh sanitized the outputs and found no key material.
+        if: always() && hashFiles('results/publish.ok') != ''
         with:
           name: besu-tls-probe-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/

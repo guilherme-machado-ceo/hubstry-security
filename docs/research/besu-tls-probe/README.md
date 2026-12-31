@@ -40,7 +40,7 @@ A probe through nginx observes only the connection from the client to nginx. ngi
 
 ## Session data in the outputs
 
-`openssl s_client` prints the session's master key, session ID and session ticket. They belong to a throwaway test session and are not needed to read the result. `bench/besu_tls/sanitize.py` replaces them with `[removed]` after classification and before the results are uploaded, and `test_classify.py` checks that the classification of a sanitized output is unchanged.
+`openssl s_client` prints the session's master key, session ID and session ticket. They belong to a throwaway test session and are not needed to read the result. `bench/besu_tls/finalize.sh` runs on every exit of `probe.sh`, including a failed or inconclusive run: it calls `sanitize.py`, which replaces them with `[removed]`, then checks that no session master key or private key is left. Only then does it write `results/publish.ok`, and the workflow copies or uploads the results only when that file exists. `test_classify.py` checks that sanitizing does not change any classification; `test_probe_flow.py` runs `probe.sh` with stub tools, services down and a leaked master key, and checks that the run fails, the outputs are sanitized, and nothing is published when key material is present.
 
 ## Reproducibility
 

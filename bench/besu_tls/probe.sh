@@ -15,7 +15,9 @@
 set -euo pipefail
 out=$(realpath -m "${1:-results}")
 mkdir -p "$out"
-ossl="$PWD/.tls-build/ssl/bin/openssl"
+ossl=${OSSL:-$PWD/.tls-build/ssl/bin/openssl}
+besu_tries=${BESU_READY_TRIES:-90}
+proxy_tries=${PROXY_READY_TRIES:-30}
 # The built OpenSSL has no openssl.cnf; run it without one, as tls_compare does.
 export OPENSSL_CONF=/dev/null
 besu_image=${BESU_IMAGE:-hyperledger/besu:26.12.1}
@@ -33,7 +35,10 @@ cleanup() {
   docker logs proxy >"$out/proxy.log" 2>&1 || true
   docker rm -f besu proxy >/dev/null 2>&1 || true
   rm -rf "$work"
+  # Always sanitize and check, whatever happened before; writes publish.ok.
+  bash "$here/finalize.sh" "$out" || true
 }
+rm -f "$out/publish.ok"
 trap cleanup EXIT
 
 fail() { echo "erro: $*" >&2; exit 1; }
@@ -96,7 +101,7 @@ wait_rpc() { # port file tries pause
   echo no
 }
 
-besu_ready=$(wait_rpc 8545 "$out/besu-rpc.json" 90 2)
+besu_ready=$(wait_rpc 8545 "$out/besu-rpc.json" "$besu_tries" 2)
 echo "besu_ready=$besu_ready" | tee "$out/status.txt"
 timeout 30 docker exec besu sh -c 'java -version 2>&1; besu --version 2>&1' >"$out/besu-runtime.txt" 2>&1 \
   || fail "não foi possível registrar java e besu"
@@ -123,7 +128,7 @@ docker run -d --name proxy --network host -v "$work:/tls:ro" \
   -v "$work/nginx.conf:/etc/nginx/nginx.conf:ro" "$nginx_image" >/dev/null
 timeout 30 docker exec proxy nginx -V >"$out/proxy-runtime.txt" 2>&1 || fail "não foi possível registrar nginx -V"
 grep -q 'built with OpenSSL' "$out/proxy-runtime.txt" || fail "nginx -V não mostra a versão do OpenSSL"
-proxy_ready=$(wait_rpc 8443 "$out/proxy-rpc.json" 30 1)
+proxy_ready=$(wait_rpc 8443 "$out/proxy-rpc.json" "$proxy_tries" 1)
 echo "proxy_ready=$proxy_ready" | tee -a "$out/status.txt"
 
 probe() { # name port openssl-args...
@@ -142,18 +147,8 @@ probe proxy-tls13-mlkem-only  8443 -tls1_3 -groups X25519MLKEM768
 probe proxy-tls13-x25519-only 8443 -tls1_3 -groups X25519
 probe proxy-tls12             8443 -tls1_2
 
-python3 -I "$here/classify.py" "$out" "$besu_ready" "$proxy_ready" | tee "$out/summary.txt"
-status=${PIPESTATUS[0]}
-
-# Remove TLS session secrets (master key, session ID, ticket) before upload.
-python3 -I "$here/sanitize.py" "$out"/probe-*.txt >"$out/sanitize.txt"
-if grep -lE '^[[:space:]]*Master-Key: [0-9A-F]' "$out"/probe-*.txt >/dev/null 2>&1; then
-  fail "material de sessão TLS ainda presente nos resultados"
-fi
-
-# No key material may leave the runner.
-if grep -rlE -- '-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----' "$out" >/dev/null 2>&1 \
-   || find "$out" -name '*.p12' -o -name '*.pem' | grep -q .; then
-  fail "material de chave encontrado em $out"
-fi
+# A failed classification must not skip the sanitizing done on exit.
+status=0
+python3 -I "$here/classify.py" "$out" "$besu_ready" "$proxy_ready" >"$out/summary.txt" || status=$?
+cat "$out/summary.txt"
 exit "$status"
