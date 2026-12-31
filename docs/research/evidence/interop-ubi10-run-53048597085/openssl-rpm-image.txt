@@ -1,0 +1,2 @@
+package openssl is not installed
+openssl-libs-3.5.10-1.el10_3.x86_64

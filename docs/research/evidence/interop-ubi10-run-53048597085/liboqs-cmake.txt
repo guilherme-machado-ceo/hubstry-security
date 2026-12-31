@@ -1,0 +1,1 @@
+cmake -S /tmp/liboqs-src -B /tmp/liboqs-src/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DOQS_BUILD_ONLY_LIB=ON -DOQS_USE_OPENSSL=OFF -DCMAKE_INSTALL_PREFIX=/opt/liboqs -DCMAKE_INSTALL_LIBDIR=lib -DOQS_MINIMAL_BUILD=KEM_ml_kem_768\;SIG_ml_dsa_65\;SIG_slh_dsa_pure_sha2_128s 
